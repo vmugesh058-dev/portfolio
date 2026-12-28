@@ -429,7 +429,8 @@
   .scene.rev .beam{background:linear-gradient(248deg,rgba(77,130,255,.14),rgba(77,130,255,.03) 34%,transparent 56%)}
   .scene .dev{position:relative;z-index:2;display:block;
     transform:translate3d(0,calc(var(--py,0) * -8px),0);will-change:transform;
-    perspective:820px;perspective-origin:50% 62%;
+    perspective:820px;perspective-origin:calc(50% + var(--po,0px)) 62%;
+    transition:perspective-origin 1.2s cubic-bezier(.65,0,.35,1);
     filter:drop-shadow(0 28px 38px rgba(0,0,0,.78))}
   .scene .dev > *{margin-left:auto;margin-right:auto}
   .scene .refl{position:absolute;left:50%;bottom:10px;width:64%;height:26px;z-index:1;
@@ -939,7 +940,7 @@
   .rep b{display:block;font-size:14px;color:#16233a;margin-top:2px}
   .rep-note{font-size:8px;color:#6b7a92;margin-top:6px}
   @media (max-width:860px){
-    .pp-grid{grid-template-columns:1fr;align-content:start;overflow-y:auto;gap:20px;padding-top:20px}
+    .pp-body{grid-template-columns:1fr;align-content:start;overflow-y:auto;gap:20px;padding-top:20px}
     .pp-stage{order:-1}
     .pp-copy h2{font-size:clamp(24px,7vw,32px)}
   }
@@ -965,17 +966,14 @@
   }
 
   /* ---- v9: the laptop is planted, the camera walks around the desk ---- */
-  .scene{perspective:900px;perspective-origin:calc(50% + var(--po,0px)) 46%;
-    transition:perspective-origin 1.1s cubic-bezier(.19,1,.22,1)}
+  .scene{perspective:900px;perspective-origin:50% 46%}
   .scene .world{transform:none}
-  .scene .desk{transition:transform 1.1s cubic-bezier(.19,1,.22,1);transform:translate3d(calc(var(--po,0px) * -.62),0,0)}
-  .scene .props{transition:transform 1.1s cubic-bezier(.19,1,.22,1);transform:translate3d(calc(var(--po,0px) * -.44),0,0)}
+  .scene .desk{transform:none;transition:none}
+  .scene .props{transform:none;transition:none;transform-style:flat}
   .scene .dev{transform:none!important;transform-style:preserve-3d}
   .scene .desk{left:-38%;right:-38%;bottom:-14%;height:44%}
-  .scene .props{left:-16%;right:-16%;transform-style:preserve-3d}
-  .scene .props .mug{transform:translateZ(40px)}
-  .scene .props .cable{transform:translateZ(16px) rotate(-3deg)}
-  .scene .props .kb{transform:translateX(-50%) perspective(300px) rotateX(56deg) translateZ(-8px)}
+  .scene .props{left:-16%;right:-16%}
+  .scene .props .kb{transform:translateX(-50%) perspective(300px) rotateX(56deg)}
 
   .floorbar{position:absolute;left:6%;right:6%;top:6%;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:#2a3a52}
   .floorbar b{font-size:10px;color:#16233a}
@@ -1003,20 +1001,52 @@
   .comps .cp-n{font-size:7.5px;color:#6b7a92;line-height:1.4}
   .scene .screens.lap .mini{flex:0 0 37%;max-height:70%}
 
-  .props .lamp{position:absolute;left:5%;bottom:24%;width:9px;height:52px;border-radius:2px;background:linear-gradient(180deg,#2b3546,#141a24)}
-  .props .lamp:after{content:"";position:absolute;left:-15px;top:-15px;width:40px;height:19px;border-radius:50% 50% 4px 4px;background:linear-gradient(180deg,#3b4759,#1b2230);box-shadow:0 0 46px 12px rgba(255,214,150,.16)}
-  .props .lamp:before{content:"";position:absolute;left:-40px;top:-6px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.16),transparent 70%);filter:blur(6px)}
-  .props .plant{position:absolute;right:5%;bottom:10%;width:24px;height:24px;border-radius:2px 2px 6px 6px;background:linear-gradient(180deg,#3b3026,#221a13)}
-  .pp .scene .props{left:0;right:0}
-.pp .scene .props .lamp{left:2%}
-.pp .scene .props .plant{right:2%}
-.pp .sheetwin.lap .stackwrap{position:absolute;inset:0}
-.pp .sheetwin.lap .pane{transform:scale(.93);transform-origin:0 0;width:calc(100% / .93)}
-.props .plant:after{content:"";position:absolute;left:-7px;top:-20px;width:38px;height:24px;border-radius:52% 48% 42% 58%;background:radial-gradient(circle at 46% 62%,rgba(38,116,78,.9),rgba(16,62,40,.95))}
+  /* ---- desk set: one static group. No transform, no perspective, no
+     per-scene offsets. Every prop is placed in % of this box, so the set is
+     identical in every scene and every feature view, at every width. ---- */
+  .scene .props{left:0;right:0}
+  .props .lamp,.props .mug,.props .plant,.props .cable,.props .kb{position:absolute}
+  .props .lamp{left:8%;bottom:24%;width:1.4%;height:46%;border-radius:3px 3px 1px 1px;
+    background:linear-gradient(90deg,#465468,#222b3a 55%,#141a24)}
+  /* shade sits on the stem, tilted down toward the desk */
+  .props .lamp::before{content:"";position:absolute;left:50%;top:-2%;width:760%;height:26%;
+    transform:translate(-72%,0) rotate(16deg);transform-origin:90% 100%;
+    background:linear-gradient(180deg,#63738c,#232c3c);
+    clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);
+    box-shadow:0 8px 20px rgba(0,0,0,.6)}
+  /* warm pool the lamp throws onto the desk */
+  .props .lamp::after{content:"";position:absolute;left:50%;bottom:-6%;width:2200%;height:120%;
+    transform:translateX(-50%);pointer-events:none;filter:blur(10px);
+    background:radial-gradient(ellipse at 40% 40%,rgba(255,206,142,.34),rgba(255,206,142,.12) 46%,transparent 74%)}
+  .props .mug{right:16%;bottom:15%;width:4.2%;height:30%;border-radius:8% 8% 22% 22%;
+    background:linear-gradient(180deg,#b3bcc9,#6d7787 42%,#333b47);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.35),0 6px 12px rgba(0,0,0,.65)}
+  .props .mug::before{content:"";position:absolute;left:8%;right:8%;top:4%;height:14%;
+    border-radius:50%;background:linear-gradient(180deg,#20262f,#4a525e)}
+  .props .mug::after{content:"";position:absolute;right:-42%;top:22%;width:52%;height:44%;
+    border:0.5em solid #8b95a6;border-left:0;border-radius:0 50% 50% 0;
+    box-shadow:2px 0 4px rgba(0,0,0,.35)}
+  .props .plant{right:5%;bottom:12%;width:5%;height:24%;border-radius:8% 8% 26% 26%;
+    background:linear-gradient(180deg,#5b4632,#2a1e14);box-shadow:inset 0 2px 2px rgba(255,255,255,.16),0 6px 13px rgba(0,0,0,.6)}
+  .props .plant::before{content:"";position:absolute;left:50%;bottom:78%;width:300%;height:210%;
+    transform:translateX(-50%) rotate(-8deg);
+    background:radial-gradient(ellipse at 50% 70%,rgba(52,142,94,.95),rgba(20,74,48,.9) 62%,transparent 76%);
+    clip-path:polygon(50% 100%,0 62%,18% 40%,42% 56%,50% 0,60% 58%,84% 38%,100% 60%)}
+  .props .plant::after{content:"";position:absolute;left:50%;bottom:82%;width:230%;height:150%;
+    transform:translateX(-50%) rotate(12deg);
+    background:radial-gradient(ellipse at 50% 70%,rgba(38,120,80,.9),rgba(16,62,40,.85) 60%,transparent 78%);
+    clip-path:polygon(50% 100%,4% 54%,26% 44%,46% 62%,52% 0,62% 60%,88% 46%,98% 62%)}
+  .props .cable{left:34%;bottom:5%;width:34%;height:10%;
+    border-bottom:1.4% solid #2b3546;border-right:1.4% solid #2b3546;border-radius:0 0 60% 0;opacity:.85}
+  .props .kb{left:50%;bottom:3%;width:42%;height:15%;border-radius:3px;
+    transform:translateX(-50%) perspective(300px) rotateX(56deg);
+    background:linear-gradient(180deg,#1c2634,#0d131c);box-shadow:0 9px 16px rgba(0,0,0,.55)}
+
+  /* ---- project-page screen fitting (accounting sheet must not clip) ---- */
+  .pp .sheetwin.lap .stackwrap{position:absolute;inset:0}
+  .pp .sheetwin.lap .pane{transform:scale(.93);transform-origin:0 0;width:calc(100% / .93)}
 
   /* ============ motion: one easing language ============ */
-  .scene{transition:perspective-origin 1.2s cubic-bezier(.65,0,.35,1)}
-  .scene .desk,.scene .props{transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
   .pp .scene{transform:none;opacity:1;transition:none}
   /* page chrome arrives in beats: bar, then copy, then the rows */
   .pp-bar,.pp-copy h2,.pp-copy p,.pp-feats li{opacity:0;transform:translate3d(0,14px,0);
@@ -1658,7 +1688,8 @@
       group.forEach(function(cyc, i){ cyc.classList.toggle('on', i === n); });
     });
     var angle = CAMERA.angles[Math.min(n, CAMERA.angles.length - 1)];
-    this.el.style.setProperty('--po', (angle * CAMERA.pxPerDegree) + 'px');
+    var dev = this.el.querySelector('.dev');
+    if (dev) dev.style.setProperty('--po', (angle * CAMERA.pxPerDegree) + 'px');
     this.rows.forEach(function(row, i){ row.classList.toggle('on', i === n); });
   };
 
