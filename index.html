@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mugi · AI automation and agent orchestration</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23040919'/%3E%3Cpath d='M7 24.5V9.5l6.5 8.6 6.5-8.6v15' fill='none' stroke='%23eaf1fb' stroke-width='3.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='22.6' y='20.3' width='4.4' height='4.4' fill='%234d82ff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#040919">
 <meta name="description" content="Mugi builds AI automation and agent orchestration that keeps running after handover: an Android assistant, a document pipeline, a bill intake tool.">
 <style>
 @font-face {
@@ -135,8 +137,8 @@
   .avail{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
   .avail i{width:6px;height:6px;border-radius:50%;background:#14cf7f;box-shadow:0 0 12px rgba(20,207,127,.8)}
   /* hero */
-  .hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.06fr .94fr;align-items:end;
-        padding:120px 0 44px;overflow:hidden}
+  .hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;
+        padding:120px max(44px,calc((100vw - 1240px)/2 + 44px)) 44px;overflow:hidden}
   .hero-copy{position:relative;z-index:2;padding-bottom:22px}
   .hero-copy .label{display:block;margin-bottom:26px;opacity:0;animation:fade .9s .15s forwards}
   h1{font-family:var(--disp);font-weight:800;font-size:clamp(64px,13vw,188px);line-height:.82;letter-spacing:-.02em;margin:0}
@@ -174,8 +176,8 @@
   .portrait .win i{position:absolute;top:0;bottom:0;width:1px;background:rgba(200,225,255,.20);filter:blur(1px)}
   .portrait .floor{position:absolute;z-index:0;left:6%;right:6%;bottom:-4%;height:34%;pointer-events:none;
     background:radial-gradient(ellipse at 52% 100%,rgba(77,130,255,.26),transparent 70%);filter:blur(26px)}
-  .portrait{ -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 14%,#000 40%);
-             mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 14%,#000 40%)}
+  .portrait{ -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 14%,#000 40%,#000 90%,transparent 100%);
+             mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 14%,#000 40%,#000 90%,transparent 100%)}
   .portrait .stage{position:relative;z-index:2;height:100%;display:flex;align-items:flex-end;justify-content:center;
                    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 9%,#000 22%);
                    mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 9%,#000 22%);
@@ -392,7 +394,7 @@
   .js .rv.d1{transition-delay:.12s}
   /* group stagger: the container itself does not move, its children come in one after another */
   .js .rv.stg:not(.rv-in),.js .rv.stg.rv-in{opacity:1;transform:none}
-  .stg > *{transition:opacity .72s cubic-bezier(.19,1,.22,1),transform .72s cubic-bezier(.19,1,.22,1)}
+  .stg > *{transition:opacity .95s cubic-bezier(.19,1,.22,1),transform 1.05s cubic-bezier(.19,1,.22,1)}
   .js .stg:not(.rv-in) > *{opacity:0;transform:translateY(16px)}
   .js .stg.rv-in > *{opacity:1;transform:none}
   .js .stg.rv-in > *:nth-child(2){transition-delay:.09s}
@@ -409,10 +411,12 @@
   /* ---------- staged scenes ---------- */
   .scene{position:relative;isolation:isolate;overflow:hidden;perspective:820px;perspective-origin:50% 44%;border-radius:18px;padding:30px 26px 36px;
     background:
-      radial-gradient(115% 80% at 78% 10%, rgba(77,130,255,.20), transparent 60%),
-      radial-gradient(90% 70% at 10% 92%, rgba(20,207,127,.10), transparent 72%),
-      linear-gradient(180deg,#090c19,#060914 58%,#0b0d19);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 46px 100px -56px #000,0 0 0 1px rgba(255,255,255,.03);
+      radial-gradient(120% 78% at 74% 12%, rgba(77,130,255,.22), transparent 62%),
+      radial-gradient(85% 62% at 12% 88%, rgba(20,207,127,.09), transparent 70%),
+      linear-gradient(180deg,#080d1a,#060a15 58%,#040919);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 46px 100px -56px #000;
+    -webkit-mask-image:radial-gradient(150% 122% at 50% 44%,#000 46%,rgba(0,0,0,.55) 76%,transparent 100%);
+    mask-image:radial-gradient(150% 122% at 50% 44%,#000 46%,rgba(0,0,0,.55) 76%,transparent 100%);
     transform:translateZ(0);
     transition:transform .8s cubic-bezier(.19,1,.22,1),box-shadow .8s ease}
   .scene:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;
@@ -430,7 +434,7 @@
   .scene .dev{position:relative;z-index:2;display:block;
     transform:translate3d(0,calc(var(--py,0) * -8px),0);will-change:transform;
     perspective:820px;perspective-origin:calc(50% + var(--po,0px)) 62%;
-    transition:perspective-origin 1.2s cubic-bezier(.65,0,.35,1);
+    transition:perspective-origin 1.55s cubic-bezier(.22,1,.36,1);
     filter:drop-shadow(0 28px 38px rgba(0,0,0,.78))}
   .scene .dev > *{margin-left:auto;margin-right:auto}
   .scene .refl{position:absolute;left:50%;bottom:10px;width:64%;height:26px;z-index:1;
@@ -657,9 +661,11 @@
     .grain{opacity:.03}
   }
   /* ================= LIGHT UI ON EVERY SCREEN ================= */
-  .phone .scr{background:#f5f7fb;border-color:#dde5f0}
+  .phone .scr{background:#e2e8f2;border-color:#c9d4e4;border-radius:4px;
+    filter:brightness(.92) contrast(1.04) saturate(1.02);
+    box-shadow:inset 0 0 52px rgba(12,24,44,.22),inset 0 1px 0 rgba(255,255,255,.65),0 0 34px rgba(150,190,255,.22)}
   .p-top{color:#8a97ad}
-  .p-head{background:#fff;border-bottom:1px solid #e7edf5}
+  .p-head{background:#fafbfe;border-bottom:1px solid #e2e8f2}
   .p-head .t{color:#0f1b2d}
   .p-head .s{color:#7f8da5}
   .bub.me{background:#e7efff;color:#12203a}
@@ -835,10 +841,10 @@
     transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translate3d(var(--tx,0px),var(--ty,0px),0);
     transition:transform 1.15s cubic-bezier(.19,1,.22,1)}
   .scene .dev{filter:none}
-  .scene .dev > .lap{position:relative;width:min(580px,100%);aspect-ratio:16/10;border-radius:14px;
-    padding:11px 11px 14px;background:linear-gradient(160deg,#1b2334,#0a0f18 74%);
-    border:1px solid rgba(255,255,255,.13);overflow:visible;
-    box-shadow:0 40px 78px -34px rgba(0,0,0,.96),inset 0 1px 0 rgba(255,255,255,.12),0 0 60px rgba(120,165,255,.10)}
+  .scene .dev > .lap{position:relative;width:min(640px,100%);aspect-ratio:16/10;border-radius:14px;
+    padding:22px 22px 30px;background:linear-gradient(160deg,#2a3446,#0d1219 70%);
+    border:1px solid rgba(255,255,255,.20);overflow:visible;
+    box-shadow:0 40px 78px -34px rgba(0,0,0,.96),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.10),0 0 70px rgba(120,165,255,.14)}
   .scene .dev > .lap::before{content:"";position:absolute;left:50%;top:4.5px;width:5px;height:5px;margin-left:-2.5px;
     border-radius:50%;background:#04070c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
   .scene .dev > .lap::after{content:"";position:absolute;left:-16px;right:-16px;top:100%;height:58px;
@@ -1096,7 +1102,7 @@
 </nav>
 
 <header class="hero">
-  <div class="hero-copy" style="padding-left:max(44px,calc((100vw - 1240px)/2 + 44px))">
+  <div class="hero-copy">
     <span class="rule"></span>
     <span class="label">AI automation · Agent orchestration</span>
     <h1><span class="ln"><span class="wm"><i>M</i><i>u</i><i>g</i><i>i</i><span class="sq"></span></span></span></h1>
@@ -1659,7 +1665,7 @@
      --------------------------------------------------------------- */
   var CAMERA = {
     angles: [0, -15, 15, -27, 9],
-    pxPerDegree: 15,
+    pxPerDegree: 26,
     settle: 'cubic-bezier(.65, 0, .35, 1)'
   };
 
