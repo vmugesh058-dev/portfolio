@@ -828,6 +828,77 @@
   .contact .cta a{background:#f2f5fa!important;color:#0a1320!important;border-color:transparent!important}
   .contact .cta a+a{background:transparent!important;color:#dfe7f4!important;border:1px solid rgba(255,255,255,.22)!important}
   @media (max-width:860px){.contact footer{max-width:none}}
+
+  /* ============ v7: laptop body, camera world, click-driven screens ============ */
+  .scene .world{position:relative;z-index:2;transform-style:preserve-3d;
+    transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translate3d(var(--tx,0px),var(--ty,0px),0);
+    transition:transform 1.15s cubic-bezier(.19,1,.22,1)}
+  .scene .dev{filter:none}
+  .scene .dev > .lap{position:relative;width:min(580px,100%);aspect-ratio:16/10;border-radius:14px;
+    padding:11px 11px 14px;background:linear-gradient(160deg,#1b2334,#0a0f18 74%);
+    border:1px solid rgba(255,255,255,.13);overflow:visible;
+    box-shadow:0 40px 78px -34px rgba(0,0,0,.96),inset 0 1px 0 rgba(255,255,255,.12),0 0 60px rgba(120,165,255,.10)}
+  .scene .dev > .lap::before{content:"";position:absolute;left:50%;top:4.5px;width:5px;height:5px;margin-left:-2.5px;
+    border-radius:50%;background:#04070c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+  .scene .dev > .lap::after{content:"";position:absolute;left:-16px;right:-16px;top:100%;height:58px;
+    transform:rotateX(73deg);transform-origin:50% 0;transform-style:preserve-3d;
+    border:1px solid rgba(255,255,255,.10);border-top:0;border-radius:2px 2px 13px 13px;
+    background:
+      radial-gradient(24% 30% at 50% 84%,rgba(255,255,255,.085),transparent 72%) no-repeat,
+      repeating-linear-gradient(90deg,rgba(255,255,255,.105) 0 3px,transparent 3px 7px) center 34%/74% 40% no-repeat,
+      repeating-linear-gradient(180deg,rgba(255,255,255,.075) 0 3px,transparent 3px 6px) center 34%/74% 40% no-repeat,
+      linear-gradient(180deg,#242e40,#141a26 58%,#090d15);
+    box-shadow:0 30px 56px -20px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.14)}
+  .scene .phone.lap{aspect-ratio:16/10}
+  .scene .phone.lap > .scr{position:absolute;inset:11px 11px 14px;border-radius:6px;background:#fff;padding:0;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),0 0 46px rgba(130,175,255,.18)}
+  .scene .phone.lap .p-top{display:none}
+  .scene .phone.lap .cyc{position:absolute;inset:0;display:flex;flex-direction:column}
+  .scene .phone.lap .p-head{padding:16px clamp(16px,8%,52px) 6px}
+  .scene .phone.lap .p-body{flex:1;min-height:0;padding:6px clamp(16px,8%,52px) 16px}
+  .scene .monitor.lap{aspect-ratio:16/10;max-width:580px}
+  .scene .monitor.lap .cyc{position:absolute;inset:11px 11px 14px;border-radius:6px;overflow:hidden}
+  .scene .screens.lap{display:flex;gap:14px;align-items:stretch;padding:11px 11px 14px;aspect-ratio:16/10;background:#0b101a}
+  .scene .screens.lap .mini{position:relative;flex:1;border-radius:6px;overflow:hidden}
+  .scene .screens.lap .mini .scr{position:absolute;inset:0;border-radius:6px}
+  .scene .sheetwin.lap{aspect-ratio:16/10;max-width:600px;padding:11px 11px 14px}
+  .scene .sheetwin.lap .pane{position:absolute;inset:11px 11px 14px}
+  /* screens change on click, never on a timer */
+  .js .cyc{animation:none!important;opacity:0;transition:opacity .45s ease}
+  .cyc.on{opacity:1!important}
+  /* feature rows are the controls */
+  .feats li{cursor:pointer;position:relative;padding-left:16px;color:rgba(226,232,245,.60);
+    transition:color .3s ease,opacity .3s ease}
+  .feats li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:rgba(255,255,255,.22);
+    transition:background .3s ease,transform .3s ease,box-shadow .3s ease}
+  .feats li.on{color:#eef2f9}
+  .feats li.on:before{background:#4d82ff;transform:scale(1.4);box-shadow:0 0 12px rgba(77,130,255,.8)}
+  .feats li:hover{color:#eef2f9}
+  @media (max-width:860px){.scene .dev > .lap{width:100%}}
+
+  .art .phone.lap,.art .monitor.lap,.art .screens.lap,.art .sheetwin.lap{transform:scale(var(--fs))}
+
+  .flr{padding:16px clamp(12px,6%,34px);display:flex;flex-direction:column;gap:14px;height:100%}
+  .flr .desks{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .flr .desks i{height:16px;border-radius:2px;background:#e6ebf4;box-shadow:inset 0 0 0 1px rgba(20,40,80,.10)}
+  .flr .desks i.on{background:#cfe0ff;box-shadow:inset 0 0 0 1px rgba(77,130,255,.45)}
+  .flr-l{display:flex;gap:10px;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#6a7a92}
+  .flow{height:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:14px clamp(10px,4%,26px)}
+  .flow .fn{flex:1;border-radius:5px;background:#f1f4fa;border:1px solid #dde4ef;padding:7px 8px;text-align:center}
+  .flow .fn b{display:block;font-size:9px;color:#16233a;font-weight:700}
+  .flow .fn span{display:block;font-size:7.5px;color:#6d7c94;margin-top:2px}
+  .flow .fn.hi{background:#e8efff;border-color:#bcd0ff}
+  .flow .fn.sm b{font-size:8px}
+  .flow .fa{width:12px;height:1px;background:#c3cfe2;flex:0 0 auto}
+  .flow .frow{flex:1;display:flex;gap:5px}
+  .erp{padding:12px clamp(10px,4%,26px);height:100%;display:flex;flex-direction:column;gap:8px;background:#fff}
+  .erp-t{display:flex;gap:12px;font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#5b6b84}
+  .erp-g{display:flex;gap:7px}
+  .erp .tile{flex:1;border-radius:5px;background:#f2f5fa;border:1px solid #e0e6f0;padding:6px 7px}
+  .erp .tile b{display:block;font-size:8px;color:#3b4b63;font-weight:700}
+  .erp .tile span{display:block;font-size:10px;color:#16233a;margin-top:1px}
+  .erp table.mk{font-size:7.5px}
+  .erp table.mk th,.erp table.mk td{color:#2a3a52;border-bottom:1px solid #e6ebf3;padding:3px 4px}
 </style>
 </head>
 <body>
@@ -901,7 +972,6 @@
 <section class="band" id="work">
   <div class="wrap">
     <div class="work-head rv stg"><span class="label">Selected work</span><span class="label">Sample data throughout</span></div>
-    <p class="lede rv">Two things I built and still run. I take on new projects regularly.</p>
 
     <article class="work-item">
       <div class="rv stg">
@@ -921,9 +991,9 @@
           <div class="bk"><i style="left:10%;top:12%;width:74px;height:74px"></i><i class="cool" style="left:62%;top:6%;width:104px;height:104px"></i><i style="left:80%;top:44%;width:46px;height:46px;opacity:.42"></i><i class="cool" style="left:24%;top:58%;width:62px;height:62px"></i></div>
           <div class="beam"></div>
           <div class="desk"></div>
-          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
+          <div class="world"><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
           <div class="dev">
-            <div class="phone">
+            <div class="phone lap">
               <div class="scr">
                 <div class="cyc" data-n="4" style="--i:0">
                   <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
@@ -981,7 +1051,7 @@
                 </div>
               </div>
             </div>
-          </div>
+          </div></div>
           <div class="refl"></div>
         </div>
       </div>
@@ -1005,9 +1075,9 @@
           <div class="bk"><i style="left:70%;top:10%;width:88px;height:88px"></i><i class="cool" style="left:14%;top:18%;width:70px;height:70px"></i><i style="left:40%;top:4%;width:40px;height:40px;opacity:.4"></i><i class="cool" style="left:84%;top:52%;width:56px;height:56px"></i></div>
           <div class="beam"></div>
           <div class="desk"></div>
-          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
+          <div class="world"><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
           <div class="dev">
-            <div class="monitor">
+            <div class="monitor lap">
               <div class="lid">
                 <div class="cyc" data-n="3" style="--i:0">
                   <div class="city">
@@ -1046,7 +1116,7 @@
                 </div>
               </div>
             </div>
-          </div>
+          </div></div>
           <div class="refl"></div>
         </div>
       </div>
@@ -1058,28 +1128,32 @@
 <section class="band caps" id="capabilities">
   <div class="wrap">
     <div class="work-head rv stg"><span class="label">Capabilities</span><span class="label">Seven areas</span></div>
-    <h2 class="rv d1">What I do</h2>
+    <h2 class="rv d1">What I build</h2>
     <ol class="caplist rv">
-      <li style="--i:0">
+      <li class="split" style="--i:0">
         <span class="idx">01</span>
         <div><h3>EVIE (AI Personal Assistant)</h3>
         <p>An Android assistant: chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets. Six tabs, from v0.1 to 1.20.190 across 215 builds.</p></div>
-      </li>
-      <li style="--i:1">
+      
+          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="p-head"><div class="t">EVIE</div><div class="s">Chat &middot; sample</div></div><div class="p-body"><div class="bub me">Log the fuel bill from today.</div><div class="bub ai">Read it. AED 315.00, VAT 15.00.</div><div class="bub ai">Written to the sheet, row 12.</div></div></div></div></div></div></div></div></div></li>
+      <li class="split" style="--i:1">
         <span class="idx">02</span>
         <div><h3>Board Room (overview of the AI agents)</h3>
         <p>A virtual office built in Godot where the agents are visible: 74 agents on 21 floors of a one-square-kilometre city. In progress, free assets only.</p></div>
-      </li>
-      <li style="--i:2">
+      
+          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="flr"><div class="desks"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div><div class="flr-l"><span>21 floors</span><span>74 desks</span><span>shift 2</span></div></div></div></div></div></div></div></div></div></li>
+      <li class="split" style="--i:2">
         <span class="idx">03</span>
         <div><h3>AI Orchestration</h3>
         <p>Agents, tools and handoffs wired so a run can finish without someone watching it. The part I care about is what happens when a step fails.</p></div>
-      </li>
-      <li style="--i:3">
+      
+          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="flow"><div class="fn"><b>Intake</b><span>mail, drive, chat</span></div><div class="fa"></div><div class="fn hi"><b>Orchestrator</b><span>routes the task</span></div><div class="fa"></div><div class="frow"><div class="fn sm"><b>Extract</b></div><div class="fn sm"><b>Check</b></div><div class="fn sm"><b>Post</b></div></div></div></div></div></div></div></div></div></div></li>
+      <li class="split" style="--i:3">
         <span class="idx">04</span>
         <div><h3>ERP Softwares</h3>
         <p>ERP work: getting data in, getting reports out, and taking away the manual steps in between.</p></div>
-      </li>
+      
+          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="erp"><div class="erp-t"><span>ERP</span><span>Sales</span><span>Stock</span><span>Finance</span></div><div class="erp-g"><div class="tile"><b>Invoices</b><span>128 open</span></div><div class="tile"><b>Stock</b><span>4 low</span></div><div class="tile"><b>Margin</b><span>31%</span></div></div><table class="mk"><tr><th>Doc</th><th>Party</th><th>Value</th></tr><tr><td>INV-1042</td><td>Sample Co</td><td>12,400.00</td></tr><tr><td>INV-1043</td><td>Sample LLC</td><td>8,950.00</td></tr><tr><td>PO-311</td><td>Sample Trading</td><td>3,200.00</td></tr></table></div></div></div></div></div></div></div></div></li>
       <li class="split" style="--i:4">
         <span class="idx">05</span>
         <div><h3>UI/UX Design</h3>
@@ -1089,9 +1163,9 @@
             <div class="bk"><i style="left:14%;top:10%;width:56px;height:56px"></i><i class="cool" style="left:66%;top:16%;width:74px;height:74px"></i><i style="left:44%;top:64%;width:40px;height:40px;opacity:.35"></i></div>
             <div class="beam"></div>
           <div class="desk"></div>
-          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
+          <div class="world"><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
             <div class="dev">
-              <div class="screens">
+              <div class="screens lap">
                 <div class="mini a"><div class="scr">
                   <div class="cyc" data-n="3" style="--i:0">
                     <div class="top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
@@ -1161,7 +1235,7 @@
                   </div>
                 </div></div>
               </div>
-            </div>
+            </div></div>
             <div class="refl"></div>
           </div>
         </div>
@@ -1180,9 +1254,9 @@
             <div class="bk"><i style="left:72%;top:12%;width:66px;height:66px"></i><i class="cool" style="left:18%;top:20%;width:58px;height:58px"></i><i style="left:48%;top:66%;width:36px;height:36px;opacity:.35"></i></div>
             <div class="beam"></div>
           <div class="desk"></div>
-          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
+          <div class="world"><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
             <div class="dev">
-              <div class="sheetwin">
+              <div class="sheetwin lap">
                 <div class="stackwrap">
                   <div class="pane cyc" data-n="3" style="--i:0">
                     <div class="sheet-tabs"><span class="on">Investment</span><span>Expenses</span><span>Delivery</span><span class="tag">Sample</span></div>
@@ -1228,7 +1302,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </div></div>
             <div class="refl"></div>
           </div>
         </div>
@@ -1358,7 +1432,7 @@
 <script>
 (function(){
   var chs=[].slice.call(document.querySelectorAll('header.hero,section'));
-  var names=['Top','Selected work','Capabilities','Path','Contact'];
+  var names=['Top','Selected work','What I build','Path','Contact'];
   var now=document.getElementById('hudNow'), nx=document.getElementById('hudNext'), tot=document.getElementById('hudTotal');
   if(!now||!chs.length) return;
   tot.textContent=String(chs.length).padStart(2,'0');
@@ -1385,6 +1459,32 @@
   }
   addEventListener('scroll',tick,{passive:true});
   addEventListener('resize',tick); tick();
+})();
+</script>
+<script>
+(function(){
+  var ANGLES=[[0,0,0,0],[-15,4,-12,0],[15,-3,14,0],[-27,6,-22,-5],[9,-6,24,3]];
+  document.querySelectorAll('section').forEach(function(sec){
+    var scene=sec.querySelector('.scene'); if(!scene) return;
+    var world=scene.querySelector('.world'); if(!world) return;
+    var feats=[].slice.call(sec.querySelectorAll('.feats li'));
+    var devs=[].slice.call(scene.querySelectorAll('.lap'));
+    if(!devs.length) return;
+    var groups=devs.map(function(d){return [].slice.call(d.querySelectorAll('.cyc'));});
+    function activate(n){
+      groups.forEach(function(g){g.forEach(function(c,i){c.classList.toggle('on',i===n);});});
+      var a=ANGLES[Math.min(n,ANGLES.length-1)];
+      world.style.setProperty('--ry',a[0]+'deg'); world.style.setProperty('--rx',a[1]+'deg');
+      world.style.setProperty('--tx',a[2]+'px'); world.style.setProperty('--ty',a[3]+'px');
+      feats.forEach(function(f,i){f.classList.toggle('on',i===n);});
+    }
+    feats.forEach(function(f,i){
+      f.setAttribute('role','button'); f.setAttribute('tabindex','0');
+      f.addEventListener('click',function(){activate(i);});
+      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(i);}});
+    });
+    activate(0);
+  });
 })();
 </script>
 </body>
