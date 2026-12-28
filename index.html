@@ -766,6 +766,68 @@
     linear-gradient(var(--accent),var(--accent)) 100% 100%/3px 3px no-repeat;opacity:.85}
   @media (min-width:861px){body{padding-bottom:46px}}
   @media (max-width:860px){.hud{display:none}body{padding-bottom:0}}
+
+  /* ---------- v6: hero camera push, live screen motion, contact portrait, feature lists ---------- */
+  .hero{overflow:hidden}
+  .portrait{transform:scale(calc(1 + var(--push,0) * .55));transform-origin:64% 34%}
+  .hero-copy{opacity:calc(1 - var(--push,0) * 1.35);transform:translateY(calc(var(--push,0) * -30px))}
+  .hero .scroll{opacity:calc(1 - var(--push,0) * 2)}
+  .hero-btns{opacity:calc(1 - var(--push,0) * 1.6)!important}
+  .typing{display:flex;gap:4px;align-self:flex-start;background:#fff;border:1px solid #e6ecf4;
+    border-radius:13px;padding:9px 11px;box-shadow:0 2px 6px rgba(14,28,52,.06)}
+  .typing i{width:5px;height:5px;border-radius:50%;background:#9db0cc;animation:blink 1.25s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}
+  .typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,60%,100%{opacity:.28;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+  .bub.card .ok{animation:chip 3.6s ease-in-out infinite}
+  @keyframes chip{0%,100%{box-shadow:0 0 0 0 rgba(77,130,255,0)}45%{box-shadow:0 0 0 4px rgba(77,130,255,.10)}}
+  .city .bld:after{animation:twinkle 6s ease-in-out infinite}
+  .city .bld:nth-of-type(3n):after{animation-delay:1.4s}
+  .city .bld:nth-of-type(3n+1):after{animation-delay:2.9s}
+  @keyframes twinkle{0%,100%{opacity:.42}50%{opacity:.9}}
+  .feats{list-style:none;margin:26px 0 22px;padding:0;display:grid;gap:11px;max-width:46ch}
+  .feats li{display:grid;grid-template-columns:1fr;gap:3px;padding-bottom:11px;
+    border-bottom:1px solid rgba(255,255,255,.07)}
+  .feats li:last-child{border-bottom:0;padding-bottom:0}
+  .feats b{font-family:var(--disp);font-weight:500;font-size:14.5px;color:#e8eefa;letter-spacing:-.01em}
+  .feats b:after{content:"";display:inline-block;width:3px;height:3px;background:var(--accent);
+    margin-left:7px;vertical-align:middle;opacity:.8}
+  .feats span{font-size:13.5px;color:#9aa8c0;line-height:1.45}
+  .contact{position:relative;overflow:hidden}
+  .contact .cport{position:absolute;z-index:0;right:-6%;top:-6%;width:46%;height:120%;pointer-events:none;
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+    mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+  .contact .cport img{width:100%;height:100%;object-fit:cover;object-position:62% 22%;
+    filter:grayscale(calc(var(--cp,0) * 1)) saturate(calc(1 - var(--cp,0) * .8)) contrast(1.06) brightness(.82)}
+  .contact .wrap.in{position:relative;z-index:1}
+  .contact .in > div:first-child{max-width:min(620px,54%)}
+  @media (max-width:860px){
+    .contact .cport{position:relative;right:auto;top:auto;width:100%;height:40vh;margin-bottom:-6vh;opacity:.75}
+    .contact .in > div:first-child{max-width:none}
+    .portrait{transform:none!important}
+  }
+
+  /* ---------- v6: photographed desk props ---------- */
+  .scene .props{position:absolute;left:0;right:0;bottom:0;height:30%;z-index:1;pointer-events:none}
+  .scene .kb{position:absolute;left:50%;bottom:2%;width:44%;height:24%;transform:translateX(-50%) perspective(300px) rotateX(56deg);
+    background:linear-gradient(180deg,#2b3342,#151a24);border-radius:4px;
+    box-shadow:0 12px 26px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.09)}
+  .scene .kb:after{content:"";position:absolute;inset:14% 7%;
+    background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 3px,transparent 3px 7px),
+                     repeating-linear-gradient(180deg,rgba(255,255,255,.13) 0 3px,transparent 3px 6px);
+    border-radius:2px;opacity:.55}
+  .scene .mug{position:absolute;right:13%;bottom:9%;width:30px;height:24px;border-radius:3px 3px 8px 8px;
+    background:linear-gradient(180deg,#3a4350,#1d232c);box-shadow:0 8px 16px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.12)}
+  .scene .mug:before{content:"";position:absolute;right:-8px;top:5px;width:9px;height:9px;
+    border:2px solid #333c49;border-radius:50%}
+  .scene .cable{position:absolute;left:7%;bottom:6%;width:44%;height:16px;border-bottom:2px solid rgba(20,207,127,.75);
+    border-radius:0 0 50% 50%/0 0 100% 100%;transform:rotate(-3deg);
+    filter:drop-shadow(0 0 7px rgba(20,207,127,.45))}
+  /* closing section: footer clears the portrait, white pills */
+  .contact footer{position:relative;z-index:1;max-width:60%}
+  .contact .cta a{background:#f2f5fa!important;color:#0a1320!important;border-color:transparent!important}
+  .contact .cta a+a{background:transparent!important;color:#dfe7f4!important;border:1px solid rgba(255,255,255,.22)!important}
+  @media (max-width:860px){.contact footer{max-width:none}}
 </style>
 </head>
 <body>
@@ -846,6 +908,12 @@
         <span class="idx">01 / ANDROID <span class="state">Shipped</span></span>
         <h2>EVIE, a personal AI assistant</h2>
         <p>Chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets. Six tabs, from v0.1 to 1.20.190 across 215 builds, each release passing more than a thousand automated checks first.</p>
+        <ul class="feats">
+          <li><b>Chat and two-way voice</b><span>English and Tamil, answers in the language you ask in</span></li>
+          <li><b>Web research</b><span>Sources pulled and kept with the answer</span></li>
+          <li><b>Drive and Sheets connectors</b><span>Reads a document, writes the row back</span></li>
+          <li><b>Six tabs, one app</b><span>v0.1 to 1.20.190 across 215 builds</span></li>
+        </ul>
         <div class="stack"><span>215 builds</span><span>Voice</span><span>Research</span><span>Connectors</span></div>
       </div>
       <div class="art rv d1">
@@ -853,6 +921,7 @@
           <div class="bk"><i style="left:10%;top:12%;width:74px;height:74px"></i><i class="cool" style="left:62%;top:6%;width:104px;height:104px"></i><i style="left:80%;top:44%;width:46px;height:46px;opacity:.42"></i><i class="cool" style="left:24%;top:58%;width:62px;height:62px"></i></div>
           <div class="beam"></div>
           <div class="desk"></div>
+          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
           <div class="dev">
             <div class="phone">
               <div class="scr">
@@ -870,6 +939,7 @@
                     </div>
                     <div class="bub ai">Same on the office sheet, with an approval column?</div>
                     <div class="bub me">Done. Row 12, approval column left blank for the accountant.</div>
+                    <div class="typing"><i></i><i></i><i></i></div>
                     <div class="p-in"><span>Message EVIE&hellip;</span><b>&uarr;</b></div>
                   </div>
                 </div>
@@ -923,6 +993,11 @@
         <span class="idx">02 / 3D <span class="state line">In progress</span></span>
         <h2>Board Room</h2>
         <p>A private virtual office built from code in Godot: a 21-floor tower in a one-square-kilometre city, 74 agent desks on rotating shifts, a day and night cycle, traffic and people outside. Free assets only.</p>
+        <ul class="feats">
+          <li><b>21 floors, built from code</b><span>One square kilometre of city around it</span></li>
+          <li><b>74 agent desks</b><span>Rotating shifts, visible from the outside</span></li>
+          <li><b>Day and night cycle</b><span>Traffic and people moving outside the glass</span></li>
+        </ul>
         <div class="stack"><span>Godot</span><span>74 agents</span><span>21 floors</span><span>Day / night</span></div>
       </div>
       <div class="art rv d1">
@@ -930,6 +1005,7 @@
           <div class="bk"><i style="left:70%;top:10%;width:88px;height:88px"></i><i class="cool" style="left:14%;top:18%;width:70px;height:70px"></i><i style="left:40%;top:4%;width:40px;height:40px;opacity:.4"></i><i class="cool" style="left:84%;top:52%;width:56px;height:56px"></i></div>
           <div class="beam"></div>
           <div class="desk"></div>
+          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
           <div class="dev">
             <div class="monitor">
               <div class="lid">
@@ -955,6 +1031,7 @@
                     <div class="ceil"></div><div class="ceil b"></div>
                     <div class="floor"></div>
                     <div class="desk"></div>
+          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
                     <div class="lifts"><i></i><i></i></div>
                     <div class="mtag"><b>Lobby</b> &middot; 21 floors</div>
                   </div>
@@ -1012,6 +1089,7 @@
             <div class="bk"><i style="left:14%;top:10%;width:56px;height:56px"></i><i class="cool" style="left:66%;top:16%;width:74px;height:74px"></i><i style="left:44%;top:64%;width:40px;height:40px;opacity:.35"></i></div>
             <div class="beam"></div>
           <div class="desk"></div>
+          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
             <div class="dev">
               <div class="screens">
                 <div class="mini a"><div class="scr">
@@ -1102,6 +1180,7 @@
             <div class="bk"><i style="left:72%;top:12%;width:66px;height:66px"></i><i class="cool" style="left:18%;top:20%;width:58px;height:58px"></i><i style="left:48%;top:66%;width:36px;height:36px;opacity:.35"></i></div>
             <div class="beam"></div>
           <div class="desk"></div>
+          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
             <div class="dev">
               <div class="sheetwin">
                 <div class="stackwrap">
@@ -1187,6 +1266,7 @@
 </section>
 
 <section class="contact" id="contact">
+  <div class="cport"><img src="assets/portrait.jpg" alt=""></div>
   <div class="wrap in">
     <div class="rv stg">
       <span class="label">Contact</span>
@@ -1284,12 +1364,27 @@
   tot.textContent=String(chs.length).padStart(2,'0');
   var cur=0;
   function paint(i){cur=i; now.textContent=String(i+1).padStart(2,'0');
-    nx.textContent='Next: '+(names[i+1]||'Contact');}
+    nx.textContent=(i>=chs.length-1)?'End of page':'Next: '+(names[i+1]||'Contact');}
   paint(0);
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting){var i=chs.indexOf(e.target); if(i>-1&&i!==cur) paint(i);}});},
     {rootMargin:'-45% 0px -45% 0px',threshold:0});
   chs.forEach(function(c){io.observe(c);});
+})();
+</script>
+
+<script>
+(function(){
+  var hero=document.querySelector('header.hero'), contact=document.querySelector('.contact');
+  function tick(){
+    if(hero){var h=hero.offsetHeight||1,p=Math.min(1,Math.max(0,window.scrollY/(h*0.85)));
+      hero.style.setProperty('--push',p.toFixed(3));}
+    if(contact){var r=contact.getBoundingClientRect(),vh=innerHeight||1;
+      var q=Math.min(1,Math.max(0,(vh-r.top)/(vh*0.75)));
+      contact.style.setProperty('--cp',q.toFixed(3));}
+  }
+  addEventListener('scroll',tick,{passive:true});
+  addEventListener('resize',tick); tick();
 })();
 </script>
 </body>
