@@ -1544,10 +1544,10 @@
 <script>
 (function(){
   var ANGLES=[[0,0,0,0],[-15,4,-12,0],[15,-3,14,0],[-27,6,-22,-5],[9,-6,24,3]];
-  document.querySelectorAll('section').forEach(function(sec){
-    var scene=sec.querySelector('.scene'); if(!scene) return;
+  document.querySelectorAll('.scene').forEach(function(scene){
+    var sec=scene.closest('section');
     var world=scene.querySelector('.world'); if(!world) return;
-    var feats=[].slice.call(sec.querySelectorAll('.feats li'));
+    var feats=sec?[].slice.call(sec.querySelectorAll('.feats li')):[];
     var devs=[].slice.call(scene.querySelectorAll('.lap'));
     if(!devs.length) return;
     var groups=[]; var byParent=[];
