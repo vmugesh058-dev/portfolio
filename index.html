@@ -903,7 +903,7 @@
   /* ---- project pages ---- */
   .pp{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;
     background:radial-gradient(120% 90% at 70% 0%,#0d1424,#05070e 62%);
-    opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.19,1,.22,1);transform:scale(.985)}
+    opacity:0;pointer-events:none;transition:opacity .26s ease;transform:none}
   .pp.on{opacity:1;pointer-events:auto;transform:none}
   .pp-bar{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,54px);
     border-bottom:1px solid rgba(255,255,255,.08)}
@@ -911,8 +911,8 @@
     color:#dfe7f4;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
     padding:9px 15px;border-radius:999px;cursor:pointer;transition:border-color .3s,color .3s}
   .pp-back:hover{border-color:rgba(255,255,255,.5);color:#fff}
-  .pp-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-  .pp-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  .pp-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .pp-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
     gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(18px,4vh,52px) clamp(18px,4vw,54px)}
   .pp-copy h2{font-family:var(--disp);font-weight:500;font-size:clamp(28px,3.3vw,50px);line-height:1.03;
     letter-spacing:-.035em;margin:0}
@@ -928,8 +928,8 @@
   .pp .scene{transform:scale(.92);opacity:0;transition:transform .85s cubic-bezier(.19,1,.22,1),opacity .6s ease}
   .pp.on .scene{transform:none;opacity:1}
   body.pp-open{overflow:hidden}
-  .clickable{cursor:pointer}
-  .clickable:hover .scene{transform:translate3d(0,-6px,0) scale(1.008)}
+  .is-openable{cursor:pointer}
+  .is-openable:hover .scene{transform:translate3d(0,-6px,0) scale(1.008)}
   .doc{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:8.5px;
     color:#26364e;padding:6px 2px;border-bottom:1px solid #e8edf5}
   .doc b{color:#1f7a52;font-weight:400} .doc b.q{color:#a8710f}
@@ -1002,6 +1002,53 @@
   .comps .curve{width:100%;height:auto;margin-top:2px}
   .comps .cp-n{font-size:7.5px;color:#6b7a92;line-height:1.4}
   .scene .screens.lap .mini{flex:0 0 37%;max-height:70%}
+
+  .props .lamp{position:absolute;left:5%;bottom:24%;width:9px;height:52px;border-radius:2px;background:linear-gradient(180deg,#2b3546,#141a24)}
+  .props .lamp:after{content:"";position:absolute;left:-15px;top:-15px;width:40px;height:19px;border-radius:50% 50% 4px 4px;background:linear-gradient(180deg,#3b4759,#1b2230);box-shadow:0 0 46px 12px rgba(255,214,150,.16)}
+  .props .lamp:before{content:"";position:absolute;left:-40px;top:-6px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.16),transparent 70%);filter:blur(6px)}
+  .props .plant{position:absolute;right:5%;bottom:10%;width:24px;height:24px;border-radius:2px 2px 6px 6px;background:linear-gradient(180deg,#3b3026,#221a13)}
+  .pp .scene .props{left:0;right:0}
+.pp .scene .props .lamp{left:2%}
+.pp .scene .props .plant{right:2%}
+.pp .sheetwin.lap .stackwrap{position:absolute;inset:0}
+.pp .sheetwin.lap .pane{transform:scale(.93);transform-origin:0 0;width:calc(100% / .93)}
+.props .plant:after{content:"";position:absolute;left:-7px;top:-20px;width:38px;height:24px;border-radius:52% 48% 42% 58%;background:radial-gradient(circle at 46% 62%,rgba(38,116,78,.9),rgba(16,62,40,.95))}
+
+  /* ============ motion: one easing language ============ */
+  .scene{transition:perspective-origin 1.2s cubic-bezier(.65,0,.35,1)}
+  .scene .desk,.scene .props{transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
+  .pp .scene{transform:none;opacity:1;transition:none}
+  /* page chrome arrives in beats: bar, then copy, then the rows */
+  .pp-bar,.pp-copy h2,.pp-copy p,.pp-feats li{opacity:0;transform:translate3d(0,14px,0);
+    transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+  .pp.in .pp-bar{opacity:1;transform:none;transition-delay:.10s}
+  .pp.in .pp-copy h2{opacity:1;transform:none;transition-delay:.22s}
+  .pp.in .pp-copy p{opacity:1;transform:none;transition-delay:.30s}
+  .pp.in .pp-feats li{opacity:1;transform:none}
+  .pp.in .pp-feats li:nth-child(1){transition-delay:.38s}
+  .pp.in .pp-feats li:nth-child(2){transition-delay:.44s}
+  .pp.in .pp-feats li:nth-child(3){transition-delay:.50s}
+  .pp.in .pp-feats li:nth-child(4){transition-delay:.56s}
+  .pp:not(.on) .pp-bar,.pp:not(.on) .pp-copy h2,.pp:not(.on) .pp-copy p,.pp:not(.on) .pp-feats li{transition-delay:0s}
+  @media (prefers-reduced-motion: reduce){
+    .pp-bar,.pp-copy h2,.pp-copy p,.pp-feats li{opacity:1;transform:none;transition:none}
+  }
+
+  /* ---- Decorative background blobs (positions kept out of markup) ---- */
+  .bk[data-b1] i:nth-of-type(1){left:14%;top:10%;width:56px;height:56px}
+  .bk[data-b1] i:nth-of-type(2){left:66%;top:16%;width:74px;height:74px}
+  .bk[data-b1] i:nth-of-type(3){left:44%;top:64%;width:40px;height:40px;opacity:.35}
+  .bk[data-b2] i:nth-of-type(1){left:72%;top:12%;width:66px;height:66px}
+  .bk[data-b2] i:nth-of-type(2){left:18%;top:20%;width:58px;height:58px}
+  .bk[data-b2] i:nth-of-type(3){left:48%;top:66%;width:36px;height:36px;opacity:.35}
+  .bk[data-b3] i:nth-of-type(1){left:10%;top:12%;width:74px;height:74px}
+  .bk[data-b3] i:nth-of-type(2){left:62%;top:6%;width:104px;height:104px}
+  .bk[data-b3] i:nth-of-type(3){left:80%;top:44%;width:46px;height:46px;opacity:.42}
+  .bk[data-b3] i:nth-of-type(4){left:24%;top:58%;width:62px;height:62px}
+  .bk[data-b4] i:nth-of-type(1){left:70%;top:10%;width:88px;height:88px}
+  .bk[data-b4] i:nth-of-type(2){left:14%;top:18%;width:70px;height:70px}
+  .bk[data-b4] i:nth-of-type(3){left:40%;top:4%;width:40px;height:40px;opacity:.4}
+  .bk[data-b4] i:nth-of-type(4){left:84%;top:52%;width:56px;height:56px}
 </style>
 </head>
 <body>
@@ -1072,202 +1119,46 @@
   <div class="scroll"><span class="bar"></span><span class="label">Scroll</span></div>
 </header>
 
-<section class="band" id="work">
-  <div class="wrap">
-    <div class="work-head rv stg"><span class="label">Selected work</span><span class="label">Sample data throughout</span></div>
 
-    <article class="work-item" id="w-evie">
-      <div class="rv stg">
-        <span class="idx">01 / ANDROID <span class="state">Shipped</span></span>
-        <h2>EVIE, a personal AI assistant</h2>
-        <p>Chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets. Six tabs, from v0.1 to 1.20.190 across 215 builds, each release passing more than a thousand automated checks first.</p>
-        <ul class="feats">
-          <li><b>Chat and two-way voice</b><span>English and Tamil, answers in the language you ask in</span></li>
-          <li><b>Web research</b><span>Sources pulled and kept with the answer</span></li>
-          <li><b>Drive and Sheets connectors</b><span>Reads a document, writes the row back</span></li>
-          <li><b>Six tabs, one app</b><span>v0.1 to 1.20.190 across 215 builds</span></li>
-        </ul>
-        <div class="stack"><span>215 builds</span><span>Voice</span><span>Research</span><span>Connectors</span></div>
-      </div>
-      <div class="art rv d1">
-        <div class="scene cam4">
-          <div class="bk"><i style="left:10%;top:12%;width:74px;height:74px"></i><i class="cool" style="left:62%;top:6%;width:104px;height:104px"></i><i style="left:80%;top:44%;width:46px;height:46px;opacity:.42"></i><i class="cool" style="left:24%;top:58%;width:62px;height:62px"></i></div>
-          <div class="beam"></div>
-          <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
-          <div class="dev">
-            <div class="phone lap">
-              <div class="scr">
-                <div class="cyc" data-n="4" style="--i:0">
-                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
-                  <div class="p-head"><div class="t">EVIE</div><div class="s">Chat &middot; sample</div></div>
-                  <div class="p-body">
-                    <div class="bub me">Log the fuel bill from today.</div>
-                    <div class="bub ai">Read it. AED 315.00, VAT 15.00, invoice 22305619, card 2991.</div>
-                    <div class="bub card">
-                      <div class="r"><span>Amount</span><span>AED 315.00</span></div>
-                      <div class="r"><span>VAT</span><span>AED 15.00</span></div>
-                      <div class="r"><span>Date</span><span>27 Dec 2026</span></div>
-                      <span class="ok">Written to sheet</span>
-                    </div>
-                    <div class="bub ai">Same on the office sheet, with an approval column?</div>
-                    <div class="bub me">Done. Row 12, approval column left blank for the accountant.</div>
-                    <div class="typing"><i></i><i></i><i></i></div>
-                    <div class="p-in"><span>Message EVIE&hellip;</span><b>&uarr;</b></div>
-                  </div>
-                </div>
-                <div class="cyc" data-n="4" style="--i:1">
-                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
-                  <div class="p-head"><div class="t">EVIE</div><div class="s">Voice &middot; sample</div></div>
-                  <div class="p-body">
-                    <div class="p-lbl">Listening</div>
-                    <div class="wave"><i style="height:18%"></i><i style="height:44%"></i><i style="height:76%"></i><i style="height:36%"></i><i style="height:92%"></i><i style="height:58%"></i><i style="height:28%"></i><i style="height:66%"></i><i style="height:38%"></i><i style="height:16%"></i></div>
-                    <div class="bub me">Tamil or English?</div>
-                    <div class="bub ai">Both. Ask in either, I answer in the same one.</div>
-                    <div class="bub ai">Next trip sheet: four rows added, one left blank.</div>
-                    <div class="p-in"><span>Listening&hellip;</span><b>&#9632;</b></div>
-                  </div>
-                </div>
-                <div class="cyc" data-n="4" style="--i:2">
-                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
-                  <div class="p-head"><div class="t">Investment</div><div class="s">Read-only &middot; sample</div></div>
-                  <div class="p-body">
-                    <div class="kpi"><span class="k">Value</span><span class="v">&#8377;4,82,000</span></div>
-                    <div class="kpi"><span class="k">Invested</span><span class="v">&#8377;3,90,000</span></div>
-                    <div class="kpi"><span class="k">XIRR</span><span class="v">12.4%</span></div>
-                    <div class="spark"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:61%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:83%"></i><i style="height:76%"></i><i style="height:92%"></i></div>
-                    <div class="p-lbl" style="margin-top:10px">30 days &middot; sample</div>
-                  </div>
-                </div>
-                <div class="cyc" data-n="4" style="--i:3">
-                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
-                  <div class="p-head"><div class="t">Research</div><div class="s">Web &middot; sample</div></div>
-                  <div class="p-body">
-                    <div class="bub me">What changed in overtime rules this year?</div>
-                    <div class="res">
-                      <div><b>Ministry announcement</b><span>source 1</span></div>
-                      <div><b>Free zone guidance</b><span>source 2</span></div>
-                      <div><b>News summary</b><span>source 3</span></div>
-                    </div>
-                    <div class="bub ai">Three sources, all current. Want the short version?</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div></div>
-          <div class="refl"></div>
-        </div>
-      </div>
-
-    </article>
-
-    <article class="work-item rev" id="w-br">
-      <div class="rv stg">
-        <span class="idx">02 / 3D <span class="state line">In progress</span></span>
-        <h2>Board Room</h2>
-        <p>A private virtual office built from code in Godot: a 21-floor tower in a one-square-kilometre city, 74 agent desks on rotating shifts, a day and night cycle, traffic and people outside. Free assets only.</p>
-        <ul class="feats">
-          <li><b>21 floors, built from code</b><span>One square kilometre of city around it</span></li>
-          <li><b>74 agent desks</b><span>Rotating shifts, visible from the outside</span></li>
-          <li><b>Day and night cycle</b><span>Traffic and people moving outside the glass</span></li>
-        </ul>
-        <div class="stack"><span>Godot</span><span>74 agents</span><span>21 floors</span><span>Day / night</span></div>
-      </div>
-      <div class="art rv d1">
-        <div class="scene rev">
-          <div class="bk"><i style="left:70%;top:10%;width:88px;height:88px"></i><i class="cool" style="left:14%;top:18%;width:70px;height:70px"></i><i style="left:40%;top:4%;width:40px;height:40px;opacity:.4"></i><i class="cool" style="left:84%;top:52%;width:56px;height:56px"></i></div>
-          <div class="beam"></div>
-          <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
-          <div class="dev">
-            <div class="monitor lap">
-              <div class="lid">
-                <div class="cyc" data-n="3" style="--i:0">
-                  <div class="city">
-                    <div class="sky"></div>
-                    <div class="grid"></div>
-                    <div class="horizon"></div>
-                    <div class="bld" style="left:4%;width:8%;height:22%"></div>
-                    <div class="bld" style="left:14%;width:7%;height:31%"></div>
-                    <div class="bld" style="left:23%;width:9%;height:19%"></div>
-                    <div class="bld t" style="left:34%;width:10%;height:56%"></div>
-                    <div class="bld" style="left:46%;width:7%;height:34%"></div>
-                    <div class="bld" style="left:55%;width:9%;height:26%"></div>
-                    <div class="bld" style="left:66%;width:7%;height:44%"></div>
-                    <div class="bld" style="left:75%;width:10%;height:21%"></div>
-                    <div class="bld" style="left:87%;width:8%;height:29%"></div>
-                    <div class="mtag">City &middot; <b>1 km&sup2;</b></div>
-                  </div>
-                </div>
-                <div class="cyc" data-n="3" style="--i:1">
-                  <div class="room">
-                    <div class="ceil"></div><div class="ceil b"></div>
-                    <div class="floor"></div>
-                    <div class="desk"></div>
-          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
-                    <div class="lifts"><i></i><i></i></div>
-                    <div class="mtag"><b>Lobby</b> &middot; 21 floors</div>
-                  </div>
-                </div>
-                <div class="cyc" data-n="3" style="--i:2">
-                  <div class="room">
-                    <div class="ceil"></div>
-                    <div class="floor"></div>
-                    <div class="desks"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
-                    <div class="mtag"><b>Floor 12</b> &middot; agents at work</div>
-                  </div>
-                </div>
-              </div>
-            <div class="cyc" data-n="4"><div class="room"><div class="ceil"></div><div class="floor"></div>
-  <div class="floorbar"><b>Floor 12</b><span>Shift 2 &middot; 06:00 to 14:00</span><i class="live"></i></div>
-  <div class="camrow"><span class="cam on">Overview</span><span class="cam">Desks</span><span class="cam">Lift</span><span class="cam">Street</span></div>
-  <div class="chips"><span class="chip">74 agents</span><span class="chip">21 floors</span><span class="chip ok">3 idle</span><span class="chip">Night in 6h</span></div>
-</div></div></div>
-          </div></div>
-          <div class="refl"></div>
-        </div>
-      </div>
-
-    </article>
-  </div>
-</section>
 
 <section class="band caps" id="capabilities">
   <div class="wrap">
     <div class="work-head rv stg"><span class="label">Capabilities</span><span class="label">Seven areas</span></div>
     <h2 class="rv d1">What I build</h2>
     <ol class="caplist rv">
-      <li class="split" style="--i:0">
+      <li class="split" style="--i:0" id="c-evie">
         <span class="idx">01</span>
         <div><h3>EVIE (AI Personal Assistant)</h3>
         <p>An Android assistant: chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets. Six tabs, from v0.1 to 1.20.190 across 215 builds.</p></div>
       
-          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="p-head"><div class="t">EVIE</div><div class="s">Chat &middot; sample</div></div><div class="p-body"><div class="bub me">Log the fuel bill from today.</div><div class="bub ai">Read it. AED 315.00, VAT 15.00.</div><div class="bub ai">Written to the sheet, row 12.</div></div></div></div></div></div></div></div></div></li>
-      <li class="split" style="--i:1">
+          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="p-head"><div class="t">EVIE</div><div class="s">Chat &middot; sample</div></div><div class="p-body"><div class="bub me">Log the fuel bill from today.</div><div class="bub ai">Read it. AED 315.00, VAT 15.00.</div><div class="bub ai">Written to the sheet, row 12.</div></div></div></div></div></div></div></div></div></li>
+      <li class="split" style="--i:1" id="c-board">
         <span class="idx">02</span>
         <div><h3>Board Room (overview of the AI agents)</h3>
         <p>A virtual office built in Godot where the agents are visible: 74 agents on 21 floors of a one-square-kilometre city. In progress, free assets only.</p></div>
       
-          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="flr"><div class="desks"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div><div class="flr-l"><span>21 floors</span><span>74 desks</span><span>shift 2</span></div></div></div></div></div></div></div></div></div></li>
+          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="flr"><div class="desks"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div><div class="flr-l"><span>21 floors</span><span>74 desks</span><span>shift 2</span></div></div></div></div></div></div></div></div></div></li>
       <li class="split" style="--i:2">
         <span class="idx">03</span>
         <div><h3>AI Orchestration</h3>
         <p>Agents, tools and handoffs wired so a run can finish without someone watching it. The part I care about is what happens when a step fails.</p></div>
       
-          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="flow"><div class="fn"><b>Intake</b><span>mail, drive, chat</span></div><div class="fa"></div><div class="fn hi"><b>Orchestrator</b><span>routes the task</span></div><div class="fa"></div><div class="frow"><div class="fn sm"><b>Extract</b></div><div class="fn sm"><b>Check</b></div><div class="fn sm"><b>Post</b></div></div></div></div></div></div></div></div></div></div></li>
+          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="flow"><div class="fn"><b>Intake</b><span>mail, drive, chat</span></div><div class="fa"></div><div class="fn hi"><b>Orchestrator</b><span>routes the task</span></div><div class="fa"></div><div class="frow"><div class="fn sm"><b>Extract</b></div><div class="fn sm"><b>Check</b></div><div class="fn sm"><b>Post</b></div></div></div></div></div></div></div></div></div></div></li>
       <li class="split" style="--i:3">
         <span class="idx">04</span>
         <div><h3>ERP Softwares</h3>
         <p>ERP work: getting data in, getting reports out, and taking away the manual steps in between.</p></div>
       
-          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="erp"><div class="erp-t"><span>ERP</span><span>Sales</span><span>Stock</span><span>Finance</span></div><div class="erp-g"><div class="tile"><b>Invoices</b><span>128 open</span></div><div class="tile"><b>Stock</b><span>4 low</span></div><div class="tile"><b>Margin</b><span>31%</span></div></div><table class="mk"><tr><th>Doc</th><th>Party</th><th>Value</th></tr><tr><td>INV-1042</td><td>Sample Co</td><td>12,400.00</td></tr><tr><td>INV-1043</td><td>Sample LLC</td><td>8,950.00</td></tr><tr><td>PO-311</td><td>Sample Trading</td><td>3,200.00</td></tr></table></div></div></div></div></div></div></div></div></li>
+          <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="erp"><div class="erp-t"><span>ERP</span><span>Sales</span><span>Stock</span><span>Finance</span></div><div class="erp-g"><div class="tile"><b>Invoices</b><span>128 open</span></div><div class="tile"><b>Stock</b><span>4 low</span></div><div class="tile"><b>Margin</b><span>31%</span></div></div><table class="mk"><tr><th>Doc</th><th>Party</th><th>Value</th></tr><tr><td>INV-1042</td><td>Sample Co</td><td>12,400.00</td></tr><tr><td>INV-1043</td><td>Sample LLC</td><td>8,950.00</td></tr><tr><td>PO-311</td><td>Sample Trading</td><td>3,200.00</td></tr></table></div></div></div></div></div></div></div></div></li>
       <li class="split" style="--i:4" id="c-uiux">
         <span class="idx">05</span>
         <div><h3>UI/UX Design</h3>
         <p>Interface and front-end design for the tools I build. This page is the same hand: type, spacing, motion.</p></div>
         <div class="capart">
           <div class="scene">
-            <div class="bk"><i style="left:14%;top:10%;width:56px;height:56px"></i><i class="cool" style="left:66%;top:16%;width:74px;height:74px"></i><i style="left:44%;top:64%;width:40px;height:40px;opacity:.35"></i></div>
+            <div class="bk" data-b1><i></i><i class="cool"></i><i></i></div>
             <div class="beam"></div>
-          <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
+          <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
             <div class="dev">
               <div class="screens lap">
                 <div class="mini a"><div class="scr">
@@ -1350,7 +1241,7 @@
         <p>Document pipelines, intake and extraction: reports that arrive as scans and bills that arrive as photos come out as rows in a sheet. The paperwork that repeats every week is the first thing I look at.</p></div>
       
           <div class="capart"><div class="scene"><div class="world"><div class="desk"></div>
-            <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
+            <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
             <div class="dev"><div class="phone lap"><div class="scr">
               <div class="cyc" data-n="3"><div class="flow"><div class="fn"><b>Mail</b><span>inbox</span></div><div class="fa"></div><div class="fn hi"><b>Extract</b><span>fields</span></div><div class="fa"></div><div class="frow"><div class="fn sm"><b>Sheet</b></div><div class="fn sm"><b>Report</b></div></div></div></div>
               <div class="cyc" data-n="3"><div class="erp"><div class="erp-t"><span>Intake</span><span>Sample</span></div><div class="doc"><span>fuel-bill.pdf</span><b>read</b></div><div class="doc"><span>invoice-2231.pdf</span><b>read</b></div><div class="doc"><span>receipt.jpg</span><b class="q">check</b></div><div class="doc"><span>statement.pdf</span><b>read</b></div></div></div>
@@ -1364,9 +1255,9 @@
         <p>Bookkeeping flows: bill capture, approval columns, reconciliation, and the reports an accountant actually opens.</p></div>
         <div class="capart">
           <div class="scene rev">
-            <div class="bk"><i style="left:72%;top:12%;width:66px;height:66px"></i><i class="cool" style="left:18%;top:20%;width:58px;height:58px"></i><i style="left:48%;top:66%;width:36px;height:36px;opacity:.35"></i></div>
+            <div class="bk" data-b2><i></i><i class="cool"></i><i></i></div>
             <div class="beam"></div>
-          <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span></div>
+          <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
             <div class="dev">
               <div class="sheetwin lap">
                 <div class="stackwrap">
@@ -1546,7 +1437,7 @@
 <script>
 (function(){
   var chs=[].slice.call(document.querySelectorAll('header.hero,section'));
-  var names=['Top','Selected work','What I build','Path','Contact'];
+  var names=['Top','What I build','Path','Contact'];
   var now=document.getElementById('hudNow'), nx=document.getElementById('hudNext'), tot=document.getElementById('hudTotal');
   if(!now||!chs.length) return;
   tot.textContent=String(chs.length).padStart(2,'0');
@@ -1575,103 +1466,388 @@
   addEventListener('resize',tick); tick();
 })();
 </script>
+<div id="tpl" hidden aria-hidden="true"><article class="work-item" id="tpl-evie">
+      <div class="rv stg">
+        <span class="idx">01 / ANDROID <span class="state">Shipped</span></span>
+        <h2>EVIE, a personal AI assistant</h2>
+        <p>Chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets. Six tabs, from v0.1 to 1.20.190 across 215 builds, each release passing more than a thousand automated checks first.</p>
+        <ul class="feats">
+          <li><b>Chat and two-way voice</b><span>English and Tamil, answers in the language you ask in</span></li>
+          <li><b>Web research</b><span>Sources pulled and kept with the answer</span></li>
+          <li><b>Drive and Sheets connectors</b><span>Reads a document, writes the row back</span></li>
+          <li><b>Six tabs, one app</b><span>v0.1 to 1.20.190 across 215 builds</span></li>
+        </ul>
+        <div class="stack"><span>215 builds</span><span>Voice</span><span>Research</span><span>Connectors</span></div>
+      </div>
+      <div class="art rv d1">
+        <div class="scene cam4">
+          <div class="bk" data-b3><i></i><i class="cool"></i><i></i><i class="cool"></i></div>
+          <div class="beam"></div>
+          <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
+          <div class="dev">
+            <div class="phone lap">
+              <div class="scr">
+                <div class="cyc" data-n="4" style="--i:0">
+                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
+                  <div class="p-head"><div class="t">EVIE</div><div class="s">Chat &middot; sample</div></div>
+                  <div class="p-body">
+                    <div class="bub me">Log the fuel bill from today.</div>
+                    <div class="bub ai">Read it. AED 315.00, VAT 15.00, invoice 22305619, card 2991.</div>
+                    <div class="bub card">
+                      <div class="r"><span>Amount</span><span>AED 315.00</span></div>
+                      <div class="r"><span>VAT</span><span>AED 15.00</span></div>
+                      <div class="r"><span>Date</span><span>27 Dec 2026</span></div>
+                      <span class="ok">Written to sheet</span>
+                    </div>
+                    <div class="bub ai">Same on the office sheet, with an approval column?</div>
+                    <div class="bub me">Done. Row 12, approval column left blank for the accountant.</div>
+                    <div class="typing"><i></i><i></i><i></i></div>
+                    <div class="p-in"><span>Message EVIE&hellip;</span><b>&uarr;</b></div>
+                  </div>
+                </div>
+                <div class="cyc" data-n="4" style="--i:1">
+                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
+                  <div class="p-head"><div class="t">EVIE</div><div class="s">Voice &middot; sample</div></div>
+                  <div class="p-body">
+                    <div class="p-lbl">Listening</div>
+                    <div class="wave"><i style="height:18%"></i><i style="height:44%"></i><i style="height:76%"></i><i style="height:36%"></i><i style="height:92%"></i><i style="height:58%"></i><i style="height:28%"></i><i style="height:66%"></i><i style="height:38%"></i><i style="height:16%"></i></div>
+                    <div class="bub me">Tamil or English?</div>
+                    <div class="bub ai">Both. Ask in either, I answer in the same one.</div>
+                    <div class="bub ai">Next trip sheet: four rows added, one left blank.</div>
+                    <div class="p-in"><span>Listening&hellip;</span><b>&#9632;</b></div>
+                  </div>
+                </div>
+                <div class="cyc" data-n="4" style="--i:2">
+                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
+                  <div class="p-head"><div class="t">Investment</div><div class="s">Read-only &middot; sample</div></div>
+                  <div class="p-body">
+                    <div class="kpi"><span class="k">Value</span><span class="v">&#8377;4,82,000</span></div>
+                    <div class="kpi"><span class="k">Invested</span><span class="v">&#8377;3,90,000</span></div>
+                    <div class="kpi"><span class="k">XIRR</span><span class="v">12.4%</span></div>
+                    <div class="spark"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:61%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:83%"></i><i style="height:76%"></i><i style="height:92%"></i></div>
+                    <div class="p-lbl" style="margin-top:10px">30 days &middot; sample</div>
+                  </div>
+                </div>
+                <div class="cyc" data-n="4" style="--i:3">
+                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
+                  <div class="p-head"><div class="t">Research</div><div class="s">Web &middot; sample</div></div>
+                  <div class="p-body">
+                    <div class="bub me">What changed in overtime rules this year?</div>
+                    <div class="res">
+                      <div><b>Ministry announcement</b><span>source 1</span></div>
+                      <div><b>Free zone guidance</b><span>source 2</span></div>
+                      <div><b>News summary</b><span>source 3</span></div>
+                    </div>
+                    <div class="bub ai">Three sources, all current. Want the short version?</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+          <div class="refl"></div>
+        </div>
+      </div>
+
+    </article><article class="work-item rev" id="tpl-br">
+      <div class="rv stg">
+        <span class="idx">02 / 3D <span class="state line">In progress</span></span>
+        <h2>Board Room</h2>
+        <p>A private virtual office built from code in Godot: a 21-floor tower in a one-square-kilometre city, 74 agent desks on rotating shifts, a day and night cycle, traffic and people outside. Free assets only.</p>
+        <ul class="feats">
+          <li><b>21 floors, built from code</b><span>One square kilometre of city around it</span></li>
+          <li><b>74 agent desks</b><span>Rotating shifts, visible from the outside</span></li>
+          <li><b>Day and night cycle</b><span>Traffic and people moving outside the glass</span></li>
+        </ul>
+        <div class="stack"><span>Godot</span><span>74 agents</span><span>21 floors</span><span>Day / night</span></div>
+      </div>
+      <div class="art rv d1">
+        <div class="scene rev">
+          <div class="bk" data-b4><i></i><i class="cool"></i><i></i><i class="cool"></i></div>
+          <div class="beam"></div>
+          <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
+          <div class="dev">
+            <div class="monitor lap">
+              <div class="lid">
+                <div class="cyc" data-n="3" style="--i:0">
+                  <div class="city">
+                    <div class="sky"></div>
+                    <div class="grid"></div>
+                    <div class="horizon"></div>
+                    <div class="bld" style="left:4%;width:8%;height:22%"></div>
+                    <div class="bld" style="left:14%;width:7%;height:31%"></div>
+                    <div class="bld" style="left:23%;width:9%;height:19%"></div>
+                    <div class="bld t" style="left:34%;width:10%;height:56%"></div>
+                    <div class="bld" style="left:46%;width:7%;height:34%"></div>
+                    <div class="bld" style="left:55%;width:9%;height:26%"></div>
+                    <div class="bld" style="left:66%;width:7%;height:44%"></div>
+                    <div class="bld" style="left:75%;width:10%;height:21%"></div>
+                    <div class="bld" style="left:87%;width:8%;height:29%"></div>
+                    <div class="mtag">City &middot; <b>1 km&sup2;</b></div>
+                  </div>
+                </div>
+                <div class="cyc" data-n="3" style="--i:1">
+                  <div class="room">
+                    <div class="ceil"></div><div class="ceil b"></div>
+                    <div class="floor"></div>
+                    <div class="desk"></div>
+          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
+                    <div class="lifts"><i></i><i></i></div>
+                    <div class="mtag"><b>Lobby</b> &middot; 21 floors</div>
+                  </div>
+                </div>
+                <div class="cyc" data-n="3" style="--i:2">
+                  <div class="room">
+                    <div class="ceil"></div>
+                    <div class="floor"></div>
+                    <div class="desks"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+                    <div class="mtag"><b>Floor 12</b> &middot; agents at work</div>
+                  </div>
+                </div>
+              </div>
+            <div class="cyc" data-n="4"><div class="room"><div class="ceil"></div><div class="floor"></div>
+  <div class="floorbar"><b>Floor 12</b><span>Shift 2 &middot; 06:00 to 14:00</span><i class="live"></i></div>
+  <div class="camrow"><span class="cam on">Overview</span><span class="cam">Desks</span><span class="cam">Lift</span><span class="cam">Street</span></div>
+  <div class="chips"><span class="chip">74 agents</span><span class="chip">21 floors</span><span class="chip ok">3 idle</span><span class="chip">Night in 6h</span></div>
+</div></div></div>
+          </div></div>
+          <div class="refl"></div>
+        </div>
+      </div>
+
+    </article>
 <script>
 (function(){
-  var ANGLES=[[0,0,0,0],[-15,4,-12,0],[15,-3,14,0],[-27,6,-22,-5],[9,-6,24,3]];
-  document.querySelectorAll('.scene').forEach(function(scene){
-    var sec=scene.closest('section');
-    var world=scene.querySelector('.world'); if(!world) return;
-    var feats=sec?[].slice.call(sec.querySelectorAll('.feats li')):[];
-    var devs=[].slice.call(scene.querySelectorAll('.lap'));
-    if(!devs.length) return;
-    var groups=[]; var byParent=[];
-    devs.forEach(function(d){[].slice.call(d.querySelectorAll('.cyc')).forEach(function(c){
-      var k=byParent.indexOf(c.parentNode); if(k<0){k=byParent.push(c.parentNode)-1;groups.push([]);} groups[k].push(c);});});
-    function activate(n){
-      groups.forEach(function(g){g.forEach(function(c,i){c.classList.toggle('on',i===n);});});
-      var a=ANGLES[Math.min(n,ANGLES.length-1)];
-      scene.style.setProperty('--po',(a[0]*15)+'px');
-      feats.forEach(function(f,i){f.classList.toggle('on',i===n);});
-    }
-    feats.forEach(function(f,i){
-      f.setAttribute('role','button'); f.setAttribute('tabindex','0');
-      f.addEventListener('click',function(){activate(i);});
-      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(i);}});
+  'use strict';
+
+  /* ---------------------------------------------------------------
+     Camera
+     One table drives every scene. A feature sets the camera angle;
+     the laptop never transforms, the viewpoint does (the perspective
+     origin swings and the desk and props slide against it).
+     --------------------------------------------------------------- */
+  var CAMERA = {
+    angles: [0, -15, 15, -27, 9],
+    pxPerDegree: 15,
+    settle: 'cubic-bezier(.65, 0, .35, 1)'
+  };
+
+  function groupsOf(scene){
+    var groups = [], owners = [];
+    Array.prototype.forEach.call(scene.querySelectorAll('.lap'), function(dev){
+      Array.prototype.forEach.call(dev.querySelectorAll('.cyc'), function(cyc){
+        var k = owners.indexOf(cyc.parentNode);
+        if (k < 0) { k = owners.push(cyc.parentNode) - 1; groups.push([]); }
+        groups[k].push(cyc);
+      });
     });
-    activate(0);
+    return groups;
+  }
+
+  function Scene(el){
+    this.el = el;
+    this.groups = groupsOf(el);
+    this.rows = [];
+    this.index = 0;
+  }
+
+  Scene.prototype.show = function(n){
+    if (!this.groups.length) return;
+    n = Math.max(0, Math.min(n, this.groups[0].length - 1));
+    this.index = n;
+    this.groups.forEach(function(group){
+      group.forEach(function(cyc, i){ cyc.classList.toggle('on', i === n); });
+    });
+    var angle = CAMERA.angles[Math.min(n, CAMERA.angles.length - 1)];
+    this.el.style.setProperty('--po', (angle * CAMERA.pxPerDegree) + 'px');
+    this.rows.forEach(function(row, i){ row.classList.toggle('on', i === n); });
+  };
+
+  Scene.prototype.bindRows = function(rows){
+    var self = this;
+    this.rows = rows || [];
+    this.rows.forEach(function(row, i){
+      row.setAttribute('role', 'button');
+      row.setAttribute('tabindex', '0');
+      row.addEventListener('click', function(){ self.show(i); });
+      row.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); self.show(i); }
+      });
+    });
+  };
+
+  /* home page: every scene, with its feature rows if the section has them */
+  document.querySelectorAll('.scene').forEach(function(el){
+    if (el.closest('.pp')) return;
+    var scene = new Scene(el);
+    var section = el.closest('section');
+    var rows = section ? Array.prototype.slice.call(section.querySelectorAll('.feats li')) : [];
+    scene.bindRows(rows);
+    scene.show(0);
   });
-})();
-</script>
-<script>
-(function(){
-  var ANGLES=[[0,0,0,0],[-15,4,-12,0],[15,-3,14,0],[-27,6,-22,-5],[9,-6,24,3]];
-  var P=[
-    {key:'evie', src:'#w-evie', kicker:'01 / Android / Shipped', title:'EVIE', line:'A personal AI assistant on Android: chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets.',
-     labels:['Chat and two-way voice','Web research','Drive and Sheets connectors','Six tabs, one app']},
-    {key:'board', src:'#w-br', kicker:'02 / Godot / In progress', title:'Board Room', line:'A private virtual office built from code: a 21-floor tower in a one-square-kilometre city, 74 agent desks on rotating shifts, a day and night cycle.',
-     labels:['Floors, built from code','Agents at work','Day and night cycle','Camera and floor bar']},
-    {key:'uiux', src:'#c-uiux', kicker:'05 / Design', title:'UI/UX Design', line:'Screens for people who use software all day: the assistant, the expenses tracker, and the tables an accountant actually opens.',
-     labels:['Phone layouts','Expenses tracker','Table and list layouts','Components and motion']},
-    {key:'auto', src:'#c-auto', kicker:'06 / Automation', title:'AI Automation', line:'Document pipelines: reports that arrive as scans and bills that arrive as photos come out as rows in a sheet.',
-     labels:['Intake','Extraction','Checking','Posting']},
-    {key:'acct', src:'#c-acct', kicker:'07 / Accounting', title:'Accounting Softwares', line:'Bookkeeping flows: bill capture, approval columns, reconciliation, and the reports an accountant actually opens.',
-     labels:['The sheet','The entry form','The reports','The import']}
+
+  /* ---------------------------------------------------------------
+     Project pages: built once from a source scene, opened with a FLIP
+     --------------------------------------------------------------- */
+  var PAGES = [
+    { key: 'evie',  source: '#tpl-evie', kicker: '01 / Android / Shipped', title: 'EVIE',
+      line: 'A personal AI assistant on Android: chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets.',
+      labels: ['Chat and two-way voice', 'Web research', 'Drive and Sheets connectors', 'Six tabs, one app'] },
+    { key: 'board', source: '#tpl-br', kicker: '02 / Godot / In progress', title: 'Board Room',
+      line: 'A private virtual office built from code: a 21-floor tower in a one-square-kilometre city, 74 agent desks on rotating shifts, a day and night cycle.',
+      labels: ['Floors, built from code', 'Agents at work', 'Day and night cycle', 'Camera and floor bar'] },
+    { key: 'uiux',  source: '#c-uiux', kicker: '05 / Design', title: 'UI/UX Design',
+      line: 'Screens for people who use software all day: the assistant, the expenses tracker, and the tables an accountant actually opens.',
+      labels: ['Phone layouts', 'Expenses tracker', 'Table and list layouts', 'Components and motion'] },
+    { key: 'auto',  source: '#c-auto', kicker: '06 / Automation', title: 'AI Automation',
+      line: 'Document pipelines: reports that arrive as scans and bills that arrive as photos come out as rows in a sheet.',
+      labels: ['Intake', 'Extraction', 'Checking', 'Posting'] },
+    { key: 'acct',  source: '#c-acct', kicker: '07 / Accounting', title: 'Accounting Softwares',
+      line: 'Bookkeeping flows: bill capture, approval columns, reconciliation, and the reports an accountant actually opens.',
+      labels: ['The sheet', 'The entry form', 'The reports', 'The import'] }
   ];
-  var built={};
-  function build(cfg){
-    var src=document.querySelector(cfg.src); if(!src) return;
-    var scene=src.querySelector('.scene'); if(!scene) return;
-    var wrap=document.createElement('div'); wrap.className='pp'; wrap.setAttribute('data-key',cfg.key);
-    wrap.innerHTML='<div class="pp-bar"><button class="pp-back" type="button">&#8592; Back to work</button>'+
-      '<span class="pp-k">'+cfg.kicker+'</span></div><div class="pp-grid"><div class="pp-copy"><h2>'+cfg.title+
-      '</h2><p>'+cfg.line+'</p><ul class="pp-feats">'+
-      cfg.labels.map(function(l,i){return '<li'+(i===0?' class="on"':'')+'><b>0'+(i+1)+'</b><span>'+l+'</span></li>';}).join('')+
-      '</ul></div><div class="pp-stage"></div></div>';
-    var stage=wrap.querySelector('.pp-stage');
-    var clone=scene.cloneNode(true);
-    Array.prototype.forEach.call(clone.querySelectorAll('[id]'),function(n){n.removeAttribute('id');});
-    stage.appendChild(clone);
-    var world=clone.querySelector('.world');
-    var devs=[].slice.call(clone.querySelectorAll('.lap'));
-    var groups=[]; var byParent=[];
-    devs.forEach(function(d){[].slice.call(d.querySelectorAll('.cyc')).forEach(function(c){
-      var k=byParent.indexOf(c.parentNode); if(k<0){k=byParent.push(c.parentNode)-1;groups.push([]);} groups[k].push(c);});});
-    var feats=[].slice.call(wrap.querySelectorAll('.pp-feats li'));
-    function activate(n){
-      groups.forEach(function(g){g.forEach(function(c,i){c.classList.toggle('on',i===n);});});
-      var a=ANGLES[Math.min(n,ANGLES.length-1)];
-      clone.style.setProperty('--po',(a[0]*15)+'px');
-      feats.forEach(function(f,i){f.classList.toggle('on',i===n);});
-    }
-    feats.forEach(function(f,i){f.addEventListener('click',function(){activate(i);});});
-    activate(0);
-    document.body.appendChild(wrap);
-    wrap.querySelector('.pp-back').addEventListener('click',function(){close(wrap);});
-    wrap.addEventListener('click',function(e){if(e.target===wrap) close(wrap);});
-    built[cfg.key]=wrap;
-  }
-  function open(cfg,card){
-    var w=built[cfg.key]; if(!w) return;
-    Array.prototype.forEach.call(document.querySelectorAll('.pp.on'),function(o){if(o!==w)o.classList.remove('on');});
-    if(card){var r=card.getBoundingClientRect();
-      w.style.transformOrigin=Math.round(r.left+r.width/2)+'px '+Math.round(r.top+r.height/2)+'px';}
-    else w.style.transformOrigin='50% 50%';
-    document.body.classList.add('pp-open'); w.classList.add('on');
-  }
-  function close(w){w.classList.remove('on'); document.body.classList.remove('pp-open');}
-  P.forEach(build);
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'){var o=document.querySelector('.pp.on'); if(o) close(o);}
+
+  var pages = {};
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function fitScreens(root){
+  root.querySelectorAll('.sheetwin').forEach(function(win){
+    var panes = win.querySelectorAll('.pane');
+    var need = 0;
+    panes.forEach(function(pn){
+      var h = pn.style.height;
+      pn.style.height = 'auto';
+      need = Math.max(need, pn.scrollHeight);
+      pn.style.height = h;
+    });
+    var room = win.clientHeight;
+    win.style.setProperty('--fit', need > room + 1 ? (room / need).toFixed(4) : '1');
   });
-  [['#w-evie','evie'],['#w-br','board'],['#c-uiux','uiux'],['#c-auto','auto'],['#c-acct','acct']].forEach(function(m){
-    var el=document.querySelector(m[0]); if(!el) return;
-    var cfg=P.filter(function(c){return c.key===m[1];})[0];
-    el.classList.add('clickable');
-    el.addEventListener('click',function(e){e.preventDefault(); open(cfg,el);});
-    el.setAttribute('tabindex','0'); el.setAttribute('role','link');
-    el.addEventListener('keydown',function(e){if(e.key==='Enter'){open(cfg,el);}});
+}
+
+function buildPage(cfg){
+    var source = document.querySelector(cfg.source);
+    var sceneEl = source && source.querySelector('.scene');
+    if (!sceneEl) return;
+
+    var page = document.createElement('div');
+    page.className = 'pp';
+    page.setAttribute('role', 'dialog');
+    page.setAttribute('aria-modal', 'true');
+    page.setAttribute('aria-label', cfg.title);
+
+    var rows = cfg.labels.map(function(label, i){
+      return '<li' + (i === 0 ? ' class="on"' : '') + '><b>0' + (i + 1) + '</b><span>' + label + '</span></li>';
+    }).join('');
+
+    page.innerHTML =
+      '<div class="pp-bar">' +
+        '<button class="pp-back" type="button">&#8592; Back</button>' +
+        '<span class="pp-kicker">' + cfg.kicker + '</span>' +
+      '</div>' +
+      '<div class="pp-body">' +
+        '<div class="pp-copy">' +
+          '<h2>' + cfg.title + '</h2>' +
+          '<p>' + cfg.line + '</p>' +
+          '<ul class="pp-feats">' + rows + '</ul>' +
+        '</div>' +
+        '<div class="pp-stage"></div>' +
+      '</div>';
+
+    var clone = sceneEl.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('[id]'), function(node){ node.removeAttribute('id'); });
+    page.querySelector('.pp-stage').appendChild(clone);
+
+    var scene = new Scene(clone);
+    scene.bindRows(Array.prototype.slice.call(page.querySelectorAll('.pp-feats li')));
+    scene.show(0);
+
+    page.querySelector('.pp-back').addEventListener('click', function(){ closePage(page); });
+    page.addEventListener('click', function(e){ if (e.target === page) closePage(page); });
+
+    document.body.appendChild(page);
+    pages[cfg.key] = page;
+  }
+
+  function openPage(cfg, originRow){
+    var page = pages[cfg.key];
+    if (!page) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.pp.on'), function(other){
+      if (other !== page) other.classList.remove('on', 'in');
+    });
+
+    var sceneEl = page.querySelector('.scene');
+    var originScene = originRow && originRow.querySelector('.scene');
+    var from = originScene ? originScene.getBoundingClientRect() : null;
+
+    document.body.classList.add('pp-open');
+    page.classList.add('on');
+
+    if (from && !reduceMotion) {
+      var to = sceneEl.getBoundingClientRect();
+      var dx = from.left - to.left;
+      var dy = from.top - to.top;
+      var sx = from.width / to.width;
+      var sy = from.height / to.height;
+
+      sceneEl.style.transition = 'none';
+      sceneEl.style.transformOrigin = '0 0';
+      var flight = sceneEl.animate([
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')', opacity: .35 },
+        { transform: 'translate(0,0) scale(1,1)', opacity: 1 }
+      ], { duration: 1000, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+      flight.onfinish = function(){
+        sceneEl.style.transition = '';
+        sceneEl.style.transform = '';
+        flight.cancel();
+      };
+    }
+
+    requestAnimationFrame(function(){ page.classList.add('in'); });
+    page.querySelector('.pp-back').focus({ preventScroll: true });
+  }
+
+  function closePage(page){
+    var sceneEl = page.querySelector('.scene');
+    page.classList.remove('in');
+    if (reduceMotion) { page.classList.remove('on'); document.body.classList.remove('pp-open'); return; }
+    sceneEl.style.transition = 'none';
+    sceneEl.style.transformOrigin = '0 0';
+    var out = sceneEl.animate([
+      { transform: 'none', opacity: 1 },
+      { transform: 'scale(.96)', opacity: 0 }
+    ], { duration: 420, easing: 'cubic-bezier(.4,0,1,1)', fill: 'both' });
+    out.onfinish = function(){
+      page.classList.remove('on');
+      sceneEl.style.transition = '';
+      sceneEl.style.transform = '';
+      out.cancel();
+      document.body.classList.remove('pp-open');
+    };
+  }
+
+  PAGES.forEach(buildPage);
+
+  [['#c-evie', 'evie'], ['#c-board', 'board'], ['#c-uiux', 'uiux'],
+   ['#c-auto', 'auto'], ['#c-acct', 'acct']].forEach(function(pair){
+    var row = document.querySelector(pair[0]);
+    var cfg = PAGES.filter(function(p){ return p.key === pair[1]; })[0];
+    if (!row || !cfg) return;
+    row.classList.add('is-openable');
+    row.setAttribute('tabindex', '0');
+    row.setAttribute('role', 'link');
+    row.addEventListener('click', function(){ openPage(cfg, row); });
+    row.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); openPage(cfg, row); }
+    });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    var open = document.querySelector('.pp.on');
+    if (open) closePage(open);
   });
 })();
 </script>
-</body>
+
+</div></body>
 </html>
