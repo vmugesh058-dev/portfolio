@@ -121,7 +121,7 @@
   a{color:inherit;text-decoration:none}
   .grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
          background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.6'/></svg>")}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 44px}
+  .wrap{max-width:1720px;margin:0 auto;padding:0 clamp(22px,4.5vw,72px)}
   .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
   /* nav */
   nav{position:fixed;top:0;left:0;right:0;z-index:70;opacity:0;animation:fade .9s 1.5s forwards;
@@ -138,8 +138,8 @@
   .avail i{width:6px;height:6px;border-radius:50%;background:#14cf7f;box-shadow:0 0 12px rgba(20,207,127,.8)}
   /* hero */
   .hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;
-        padding:120px max(44px,calc((100vw - 1240px)/2 + 44px)) 44px;overflow:hidden}
-  .hero-copy{position:relative;z-index:2;padding-bottom:22px}
+        padding:clamp(84px,10vh,120px) max(clamp(22px,4.5vw,72px),calc((100vw - 1720px)/2 + 72px)) clamp(28px,4vh,44px);overflow:visible}
+  .hero-copy{position:relative;z-index:2;padding-bottom:22px;will-change:opacity}
   .hero-copy .label{display:block;margin-bottom:26px;opacity:0;animation:fade .9s .15s forwards}
   h1{font-family:var(--disp);font-weight:800;font-size:clamp(64px,13vw,188px);line-height:.82;letter-spacing:-.02em;margin:0}
   h1 .ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
@@ -164,7 +164,8 @@
   .scroll .bar{width:1px;height:44px;background:linear-gradient(180deg,transparent,var(--accent));animation:pulse 2.6s infinite}
   @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
   /* portrait: lit environment, cut out, dissolving edges, curve around him */
-  .portrait{position:relative;align-self:end;height:min(86vh,840px);display:flex;justify-content:center;align-items:flex-end;z-index:1}
+  .portrait{position:relative;align-self:end;height:min(86vh,840px);display:flex;justify-content:center;align-items:flex-end;z-index:3;
+            transform-origin:52% 34%;will-change:transform,opacity;backface-visibility:hidden;pointer-events:none}
   .portrait .lit{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
   .portrait .glow{position:absolute;z-index:0;right:2%;top:2%;width:78%;height:66%;pointer-events:none;
     background:radial-gradient(closest-side,rgba(77,130,255,.50),rgba(77,130,255,.16) 55%,transparent 76%);
@@ -582,6 +583,11 @@
   }
   .contact .rv{transition-duration:1.15s}
   .contact .cta.rv{transition-delay:.3s}
+  @media (max-height:820px){
+    .hero{min-height:auto;padding-top:clamp(78px,9vh,104px);padding-bottom:clamp(20px,3vh,32px)}
+    .portrait{height:min(78vh,660px)}
+    h1{font-size:clamp(56px,11vw,150px)}
+  }
   @media (prefers-reduced-motion:reduce){
     .js .rv{opacity:1!important;transform:none!important;transition:none!important}
     .js .rv.stg > *,.js .stg:not(.rv-in) > *{opacity:1!important;transform:none!important;transition:none!important}
@@ -599,7 +605,7 @@
   @media (max-width:900px){
     .wrap{padding:0 22px}
     .hero{grid-template-columns:1fr;padding:100px 0 24px;min-height:auto}
-    .portrait{height:56vh;order:-1;margin-bottom:-3vh}
+    .portrait{height:56vh;order:-1;margin-bottom:-3vh;transform-origin:50% 26%}
     .portrait .stage{animation-duration:1.8s;transform:scale(1.04)}
     @keyframes portraitIn{from{opacity:0;transform:scale(1.04) translateY(18px)}to{opacity:1;transform:scale(1.04)}}
     .portrait .curve{left:-6%;width:112%;height:100%;opacity:.85}
@@ -775,7 +781,7 @@
   @media (max-width:860px){.hud{display:none}body{padding-bottom:0}}
 
   /* ---------- v6: hero camera push, live screen motion, contact portrait, feature lists ---------- */
-  .hero{overflow:hidden}
+  .hero{overflow:visible}
   .portrait{transform:scale(calc(1 + var(--push,0) * .55));transform-origin:64% 34%}
   .hero-copy{opacity:calc(1 - var(--push,0) * 1.35);transform:translateY(calc(var(--push,0) * -30px))}
   .hero .scroll{opacity:calc(1 - var(--push,0) * 2)}
@@ -1176,13 +1182,13 @@
         <p>A virtual office built in Godot where the agents are visible: 74 agents on 21 floors of a one-square-kilometre city. In progress, free assets only.</p></div>
       
           <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="flr"><div class="desks"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div><div class="flr-l"><span>21 floors</span><span>74 desks</span><span>shift 2</span></div></div></div></div></div></div></div></div></div></li>
-      <li class="split" style="--i:2">
+      <li class="split" style="--i:2" id="c-orch">
         <span class="idx">03</span>
         <div><h3>AI Orchestration</h3>
         <p>Agents, tools and handoffs wired so a run can finish without someone watching it. The part I care about is what happens when a step fails.</p></div>
       
           <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="flow"><div class="fn"><b>Intake</b><span>mail, drive, chat</span></div><div class="fa"></div><div class="fn hi"><b>Orchestrator</b><span>routes the task</span></div><div class="fa"></div><div class="frow"><div class="fn sm"><b>Extract</b></div><div class="fn sm"><b>Check</b></div><div class="fn sm"><b>Post</b></div></div></div></div></div></div></div></div></div></div></li>
-      <li class="split" style="--i:3">
+      <li class="split" style="--i:3" id="c-erp">
         <span class="idx">04</span>
         <div><h3>ERP Softwares</h3>
         <p>ERP work: getting data in, getting reports out, and taking away the manual steps in between.</p></div>
@@ -1493,15 +1499,44 @@
 <script>
 (function(){
   var hero=document.querySelector('header.hero'), contact=document.querySelector('.contact');
-  function tick(){
-    if(hero){var h=hero.offsetHeight||1,p=Math.min(1,Math.max(0,window.scrollY/(h*0.85)));
-      hero.style.setProperty('--push',p.toFixed(3));}
-    if(contact){var r=contact.getBoundingClientRect(),vh=innerHeight||1;
-      var q=Math.min(1,Math.max(0,(vh-r.top)/(vh*0.75)));
-      contact.style.setProperty('--cp',q.toFixed(3));}
+  var pr=document.querySelector('.hero .portrait'), copy=document.querySelector('.hero-copy');
+  var rm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var pw=1,ph=1,vw=1,vh=1,cover=2,lastS=0,lastO=1,lastC=1;
+  function dims(){
+    vw=innerWidth||1; vh=innerHeight||1;
+    if(pr){var r=pr.getBoundingClientRect();pw=r.width||1;ph=r.height||1;
+      cover=Math.max(vw/pw,vh/ph)*1.06;
+      pr.style.transformOrigin=(vw<900?'50% 26%':'52% 34%');}
   }
+  function frame(){
+    if(hero){
+      var h=hero.offsetHeight||1, p=Math.min(1,Math.max(0,window.scrollY/(h*0.85)));
+      hero.style.setProperty('--push',p.toFixed(3));
+      if(pr){
+        if(rm){
+          var o1=p<0.55?1:Math.max(0,1-(p-0.55)/0.35);
+          if(Math.abs(o1-lastO)>0.01){pr.style.opacity=o1.toFixed(3);lastO=o1;}
+        }else{
+          var t=Math.min(1,p/0.62); t=t*t*(3-2*t);
+          var sc=1+(cover-1)*t;
+          if(p>0.62) sc*=1+0.06*Math.min(1,(p-0.62)/0.38);
+          var o=p<0.74?1:Math.max(0,1-(p-0.74)/0.26);
+          if(Math.abs(sc-lastS)>0.002){pr.style.transform='scale('+sc.toFixed(3)+')';lastS=sc;}
+          if(Math.abs(o-lastO)>0.01){pr.style.opacity=o.toFixed(3);lastO=o;}
+          if(copy){var c=1-Math.min(1,p/0.5);
+            if(Math.abs(c-lastC)>0.01){copy.style.opacity=c.toFixed(3);lastC=c;}}
+        }
+      }
+    }
+    if(contact){var r2=contact.getBoundingClientRect();
+      var q2=Math.min(1,Math.max(0,(vh-r2.top)/(vh*0.75)));
+      contact.style.setProperty('--cp',q2.toFixed(3));}
+  }
+  var raf=0;
+  function tick(){if(!raf)raf=requestAnimationFrame(function(){raf=0;frame();});}
   addEventListener('scroll',tick,{passive:true});
-  addEventListener('resize',tick); tick();
+  addEventListener('resize',function(){dims();tick();});
+  dims(); frame();
 })();
 </script>
 <div id="tpl" hidden aria-hidden="true"><article class="work-item" id="tpl-evie">
@@ -1653,6 +1688,93 @@
       </div>
 
     </article>
+<article class="work-item rev" id="tpl-orch">
+      <div class="rv stg">
+        <span class="idx">03 / Automation <span class="state line">Shipped</span></span>
+        <h2>AI Orchestration</h2>
+        <p>Runs that finish without someone watching them: agents with tools, handoffs between them, and a rule that a step which fails says so out loud instead of quietly carrying on. Every run leaves a log I can read back.</p>
+        <ul class="feats"><li><b>The run</b><span>One request in, a plan and a queue of steps out</span></li><li><b>Tools and handoffs</b><span>Each agent gets only the tools its step needs</span></li><li><b>When a step fails</b><span>Retry, fall back, or stop and tell me which one</span></li><li><b>The log</b><span>Every step, its input, and what it cost</span></li></ul>
+        <div class="stack"><span>Agents</span><span>Tools</span><span>Handoffs</span><span>Retries</span></div>
+      </div>
+      <div class="art rv d1">
+        <div class="scene"><div class="world"><div class="desk"></div>
+            <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
+            <div class="dev"><div class="phone lap"><div class="scr">
+              <div class="cyc" data-n="3"><div class="flow"><div class="fn"><b>Mail</b><span>inbox</span></div><div class="fa"></div><div class="fn hi"><b>Extract</b><span>fields</span></div><div class="fa"></div><div class="frow"><div class="fn sm"><b>Sheet</b></div><div class="fn sm"><b>Report</b></div></div></div></div>
+              <div class="cyc" data-n="3"><div class="erp"><div class="erp-t"><span>Intake</span><span>Sample</span></div><div class="doc"><span>fuel-bill.pdf</span><b>read</b></div><div class="doc"><span>invoice-2231.pdf</span><b>read</b></div><div class="doc"><span>receipt.jpg</span><b class="q">check</b></div><div class="doc"><span>statement.pdf</span><b>read</b></div></div></div>
+              <div class="cyc" data-n="3"><div class="erp"><div class="erp-t"><span>Weekly report</span><span>Sample</span></div><div class="rep"><div><span>Documents read</span><b>128</b></div><div><span>Rows written</span><b>124</b></div><div><span>Needs a person</span><b>4</b></div></div><div class="rep-note">Every run leaves the four exceptions for a person to clear.</div></div></div>
+            <div class="cyc" data-n="4"><div class="erp"><div class="erp-t"><span>Posting</span><span>Sample</span></div>
+  <div class="doc"><span>row 12 &middot; fuel bill</span><b>written</b></div><div class="doc"><span>row 13 &middot; invoice 2231</span><b>written</b></div><div class="doc"><span>row 14 &middot; statement</span><b>written</b></div>
+  <div class="rep-note">Every row keeps a link back to the file it came from.</div></div></div></div></div></div></div></div>
+      </div>
+    </article>
+<article class="work-item rev" id="tpl-erp">
+      <div class="rv stg">
+        <span class="idx">04 / Systems <span class="state line">Shipped</span></span>
+        <h2>ERP Softwares</h2>
+        <p>Getting data into an ERP, getting reports back out, and taking the manual steps out of the middle: bill capture, approval columns, reconciliation, and the import that has to survive a bad row.</p>
+        <ul class="feats"><li><b>The sheet</b><span>One table the office already knows how to read</span></li><li><b>The entry form</b><span>Only the fields that change the entry</span></li><li><b>The reports</b><span>The four reports that get asked for weekly</span></li><li><b>The import</b><span>Bad rows rejected with the reason, not dropped</span></li></ul>
+        <div class="stack"><span>Sheets</span><span>Imports</span><span>Reports</span><span>Reconciliation</span></div>
+      </div>
+      <div class="art rv d1">
+        <div class="scene rev">
+            <div class="bk" data-b2><i></i><i class="cool"></i><i></i></div>
+            <div class="beam"></div>
+          <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
+            <div class="dev">
+              <div class="sheetwin lap">
+                <div class="stackwrap">
+                  <div class="pane cyc" data-n="3" style="--i:0">
+                    <div class="sheet-tabs"><span class="on">Investment</span><span>Expenses</span><span>Delivery</span><span class="tag">Sample</span></div>
+                    <table class="mk">
+                      <thead><tr><th>Date</th><th>Holding</th><th>Units</th><th class="num">Value</th></tr></thead>
+                      <tbody>
+                        <tr><td>02 Oct</td><td>Index fund</td><td>120</td><td class="num">48,200.00</td></tr>
+                        <tr><td>05 Oct</td><td>Gold</td><td>8 g</td><td class="num">62,400.00</td></tr>
+                        <tr><td>09 Oct</td><td>Bond</td><td>50</td><td class="num">25,000.00</td></tr>
+                        <tr><td>12 Oct</td><td>Index fund</td><td>60</td><td class="num">24,100.00</td></tr>
+                        <tr><td>16 Oct</td><td>Gold</td><td>4 g</td><td class="num">31,200.00</td></tr>
+                        <tr class="tot"><td colspan="3">Month to date</td><td class="num">1,90,900.00</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="pane cyc" data-n="3" style="--i:1">
+                    <div class="sheet-tabs"><span>Investment</span><span class="on">Expenses</span><span>Delivery</span><span class="tag">Sample</span></div>
+                    <table class="mk">
+                      <thead><tr><th>Date</th><th>Category</th><th>Note</th><th class="num">Out</th><th class="num">Balance</th></tr></thead>
+                      <tbody>
+                        <tr><td>02 Oct</td><td>Fuel</td><td>Vehicle</td><td class="num">1,240.00</td><td class="num">18,420.00</td></tr>
+                        <tr><td>03 Oct</td><td>Parts</td><td>Service</td><td class="num">860.50</td><td class="num">17,559.50</td></tr>
+                        <tr><td>05 Oct</td><td>Payout</td><td>Trip week</td><td class="num ok">&mdash;</td><td class="num">21,739.50</td></tr>
+                        <tr><td>07 Oct</td><td>Insurance</td><td>Policy</td><td class="num">1,150.00</td><td class="num">20,589.50</td></tr>
+                        <tr><td>09 Oct</td><td>Payout</td><td>Trip week</td><td class="num ok">&mdash;</td><td class="num">24,529.50</td></tr>
+                        <tr class="tot"><td colspan="3">Month to date</td><td class="num">3,250.50</td><td class="num">24,529.50</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="pane cyc" data-n="3" style="--i:2">
+                    <div class="sheet-tabs"><span>Investment</span><span>Expenses</span><span class="on">Delivery</span><span class="tag">Sample</span></div>
+                    <table class="mk">
+                      <thead><tr><th>Date</th><th>Trips</th><th class="num">Delivered</th><th class="num">Net</th></tr></thead>
+                      <tbody>
+                        <tr><td>02 Oct</td><td>6</td><td class="num">148</td><td class="num">1,240.00</td></tr>
+                        <tr><td>03 Oct</td><td>5</td><td class="num">121</td><td class="num">1,010.00</td></tr>
+                        <tr><td>05 Oct</td><td>7</td><td class="num">176</td><td class="num">1,480.00</td></tr>
+                        <tr><td>08 Oct</td><td>4</td><td class="num">98</td><td class="num">820.00</td></tr>
+                        <tr><td>11 Oct</td><td>6</td><td class="num">139</td><td class="num">1,190.00</td></tr>
+                        <tr class="tot"><td colspan="2">Month to date</td><td class="num">682</td><td class="num">5,740.00</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                <div class="pane cyc" data-n="4"><div class="sheet-tabs"><span>Entry</span><span class="on">Bill capture</span><span class="tag">Sample</span></div>
+  <div class="form"><div class="fr"><span>Supplier</span><b>Sample Trading</b></div><div class="fr"><span>Invoice</span><b>22305619</b></div><div class="fr"><span>Amount</span><b>AED 315.00</b></div><div class="fr"><span>VAT</span><b>AED 15.00</b></div><div class="fr"><span>Approval</span><b class="q">Left for the accountant</b></div></div>
+  <div class="posted">Written to row 12, source file linked</div></div></div>
+              </div>
+            </div></div>
+            <div class="refl"></div>
+          </div>
+      </div>
+    </article>
 <script>
 (function(){
   'use strict';
@@ -1742,6 +1864,12 @@
       labels: ['Intake', 'Extraction', 'Checking', 'Posting'] },
     { key: 'acct',  source: '#c-acct', kicker: '07 / Accounting', title: 'Accounting Softwares',
       line: 'Bookkeeping flows: bill capture, approval columns, reconciliation, and the reports an accountant actually opens.',
+      labels: ['The sheet', 'The entry form', 'The reports', 'The import'] },
+    { key: 'orch',  source: '#tpl-orch', kicker: '03 / Automation', title: 'AI Orchestration',
+      line: 'Runs that finish without someone watching them: agents with tools, handoffs between them, and a step that fails saying so out loud instead of quietly carrying on.',
+      labels: ['The run', 'Tools and handoffs', 'When a step fails', 'The log'] },
+    { key: 'erp',   source: '#tpl-erp', kicker: '04 / Systems', title: 'ERP Softwares',
+      line: 'Getting data into an ERP, getting reports back out, and taking the manual steps out of the middle.',
       labels: ['The sheet', 'The entry form', 'The reports', 'The import'] }
   ];
 
@@ -1866,8 +1994,8 @@ function buildPage(cfg){
 
   PAGES.forEach(buildPage);
 
-  [['#c-evie', 'evie'], ['#c-board', 'board'], ['#c-uiux', 'uiux'],
-   ['#c-auto', 'auto'], ['#c-acct', 'acct']].forEach(function(pair){
+  [['#c-evie', 'evie'], ['#c-board', 'board'], ['#c-orch', 'orch'], ['#c-erp', 'erp'],
+   ['#c-uiux', 'uiux'], ['#c-auto', 'auto'], ['#c-acct', 'acct']].forEach(function(pair){
     var row = document.querySelector(pair[0]);
     var cfg = PAGES.filter(function(p){ return p.key === pair[1]; })[0];
     if (!row || !cfg) return;
