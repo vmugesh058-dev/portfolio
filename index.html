@@ -963,6 +963,19 @@
     .pp .scene .dev > .lap{width:min(400px,92%)!important}
     .pp .scene .dev > .lap::after{height:44px}
   }
+
+  /* ---- v9: the laptop is planted, the camera walks around the desk ---- */
+  .scene{perspective:900px;perspective-origin:calc(50% + var(--po,0px)) 46%;
+    transition:perspective-origin 1.1s cubic-bezier(.19,1,.22,1)}
+  .scene .world{transform:none}
+  .scene .desk{transition:transform 1.1s cubic-bezier(.19,1,.22,1);transform:translate3d(calc(var(--po,0px) * -.62),0,0)}
+  .scene .props{transition:transform 1.1s cubic-bezier(.19,1,.22,1);transform:translate3d(calc(var(--po,0px) * -.44),0,0)}
+  .scene .dev{transform:none!important;transform-style:preserve-3d}
+  .scene .desk{left:-38%;right:-38%;bottom:-14%;height:44%}
+  .scene .props{left:-16%;right:-16%;transform-style:preserve-3d}
+  .scene .props .mug{transform:translateZ(40px)}
+  .scene .props .cable{transform:translateZ(16px) rotate(-3deg)}
+  .scene .props .kb{transform:translateX(-50%) perspective(300px) rotateX(56deg) translateZ(-8px)}
 </style>
 </head>
 <body>
@@ -1381,8 +1394,8 @@
 <section class="band path" id="path">
   <div class="wrap">
     <span class="label rv">Path</span>
-    <h2 class="rv d1">From radiography to the wiring around a model</h2>
-    <p class="intro rv d1">Mechanical engineering diploma, then NDT radiography on rotating shifts. No coding on the syllabus; the software work below is self-taught. Each of these started in the year shown and is still what I work on, from September 2023 to now.</p>
+    <h2 class="rv d1">From a delusional guy to realistic software.</h2>
+    <p class="intro rv d1">No computer science degree. I started in 2023 building accounting tools, moved into ERP systems and interfaces, and now spend my days wiring AI into software that has to hold up.</p>
     <div class="track rv">
       <svg class="curve" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
@@ -1543,8 +1556,7 @@
     function activate(n){
       groups.forEach(function(g){g.forEach(function(c,i){c.classList.toggle('on',i===n);});});
       var a=ANGLES[Math.min(n,ANGLES.length-1)];
-      world.style.setProperty('--ry',a[0]+'deg'); world.style.setProperty('--rx',a[1]+'deg');
-      world.style.setProperty('--tx',a[2]+'px'); world.style.setProperty('--ty',a[3]+'px');
+      scene.style.setProperty('--po',(a[0]*15)+'px');
       feats.forEach(function(f,i){f.classList.toggle('on',i===n);});
     }
     feats.forEach(function(f,i){
@@ -1594,8 +1606,7 @@
     function activate(n){
       groups.forEach(function(g){g.forEach(function(c,i){c.classList.toggle('on',i===n);});});
       var a=ANGLES[Math.min(n,ANGLES.length-1)];
-      if(world){world.style.setProperty('--ry',a[0]+'deg');world.style.setProperty('--rx',a[1]+'deg');
-        world.style.setProperty('--tx',a[2]+'px');world.style.setProperty('--ty',a[3]+'px');}
+      clone.style.setProperty('--po',(a[0]*15)+'px');
       feats.forEach(function(f,i){f.classList.toggle('on',i===n);});
     }
     feats.forEach(function(f,i){f.addEventListener('click',function(){activate(i);});});
