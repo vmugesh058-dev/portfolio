@@ -586,7 +586,10 @@
   .contact .cta.rv{transition-delay:.3s}
 
   /* 3D plate: the desk set as one photographic render, the screen stays live DOM */
-  .js3d .scene .desk,.js3d .scene .props,.js3d .scene .bk,.js3d .scene .beam{opacity:0}
+  .js3d .scene .desk,.js3d .scene .props,.js3d .scene .bk,.js3d .scene .beam,.js3d .scene .refl{opacity:0}
+  /* the css laptop's own keyboard deck and lid dot sit under the photo's laptop; kill both */
+  .js3d .scene .dev > .lap::after,.js3d .scene .dev > .lap::before{content:none!important}
+  .js3d .scene .dev > .lap{background:none!important;border-color:transparent!important;box-shadow:none!important}
   .js3d .scene .phone.lap{background:none!important;border-color:transparent!important;box-shadow:none!important}
   .js3d .scene .phone.lap:before,.js3d .scene .phone.lap:after{opacity:0}
   .js3d .scene .world{z-index:1}
