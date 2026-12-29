@@ -1167,6 +1167,21 @@
   .bk[data-b4] i:nth-of-type(2){left:14%;top:18%;width:70px;height:70px}
   .bk[data-b4] i:nth-of-type(3){left:40%;top:4%;width:40px;height:40px;opacity:.4}
   .bk[data-b4] i:nth-of-type(4){left:84%;top:52%;width:56px;height:56px}
+  /* ---- narrow screens: tighten the screen content so it fits the quad at full size ---- */
+  @media (max-width:520px){
+    .js3d .scene .cyc .form .fr{padding:3px 2px}
+    .js3d .scene .cyc .sheet-tabs{padding:6px 9px 0;gap:9px}
+    .js3d .scene .cyc .sheet-tabs span{padding-bottom:6px}
+    .js3d .scene .cyc table.mk{font-size:9.5px}
+    .js3d .scene .cyc table.mk th{padding:5px 7px;font-size:8px;letter-spacing:.06em}
+    .js3d .scene .cyc table.mk td{padding:5px 7px}
+    .js3d .scene .cyc .doc{padding:3px 2px}
+    .js3d .scene .cyc .run{gap:3px;padding:8px 9px}
+    .js3d .scene .cyc .stp{padding:5px 7px}
+    .js3d .scene .cyc .log{padding:8px 9px;line-height:1.65}
+    .js3d .scene .cyc .rep>div{padding:6px}
+    .js3d .scene .cyc .res div span,.js3d .scene .cyc .p-lbl{font-size:8px}
+  }
 </style>
 </head>
 <body>
@@ -1618,7 +1633,7 @@
     if(!cr.width||!cr.height) return;
     /* project pages give the plate more room, so walk the crop in a little and keep the
        desk reading at the weight it has on the capability rows */
-    var zoom=scene.closest('.pp')?1.14:1;
+    var zoom=scene.closest('.pp')?(innerWidth<=520?1.30:1.14):1;
     /* plate covers the scene box, anchored bottom-centre so the desk stays in frame */
     var sc=Math.max(cr.width/PW, cr.height/PH)*zoom;
     var W=PW*sc, H=PH*sc;
