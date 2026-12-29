@@ -1586,7 +1586,7 @@
     var ins=1.0;
     var cxq=ox+((QX0+QX1)/2)*W, cyq=oy+((QY0+QY1)/2)*H;
     var hw=(QX1-QX0)*W/2*ins, hh=(QY1-QY0)*H/2*ins;
-    var qx0=cxq-hw, qx1=cxq+hw, qy0=cyq-hh-0.004*H, qy1=cyq+hh+0.004*H;
+    var qx0=cxq-hw-0.004*W, qx1=cxq+hw+0.006*W, qy0=cyq-hh-0.004*H, qy1=cyq+hh+0.010*H;
     scr.style.transform='none';
     var sr=scr.getBoundingClientRect();
     if(!sr.width||!sr.height) return;
