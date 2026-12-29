@@ -590,6 +590,9 @@
   .js3d .scene .phone.lap:before,.js3d .scene .phone.lap:after{opacity:0}
   .js3d .scene .world{z-index:1}
   img.s3d{position:absolute;left:0;top:0;z-index:0;pointer-events:none;user-select:none}
+  .js3d .scene .sheetwin.lap{background:none!important;border-color:transparent!important;box-shadow:none!important;overflow:visible!important;padding:0!important;max-width:none!important}
+  .js3d .scene .monitor.lap,.js3d .scene .monitor.lap .lid{background:none!important;border-color:transparent!important;box-shadow:none!important;padding:0!important;max-width:none!important;overflow:visible!important}
+  .js3d .scene .sheetwin.lap,.js3d .scene .monitor.lap,.js3d .scene .lid{transform:none!important;perspective:none!important}
   .js3d .scene .phone.lap{overflow:visible!important}
   .js3d .scene .world,.js3d .scene .dev,.js3d .scene .phone,.js3d .scene .phone.lap{transform:none!important;perspective:none!important}
   .js3d .scene .scr{will-change:transform;border-radius:3px!important;border-color:transparent!important;box-shadow:none!important;background:#0b1424!important}
@@ -603,9 +606,54 @@
   .hero .btn,.hero .ghost{font-size:12.5px;letter-spacing:.06em}
   h1{letter-spacing:-.045em}
 
-  .js3d .scene .scr{background:#070c15!important}
-  .js3d .scene .scr .cyc{background:#070c15!important;color:#dbe6f7!important}
-  .js3d .scene .scr .cyc *{background-color:transparent!important;border-color:rgba(110,140,190,.22)!important;color:#c9d6e8!important;box-shadow:none!important}
+  .js3d .scene .scr,.js3d .scene .lid,.js3d .scene .stackwrap{background:#070c15!important}
+  .js3d .scene .cyc{background:#070c15!important;color:#dbe6f7!important}
+  .js3d .scene .cyc *{background-color:transparent!important;border-color:rgba(110,140,190,.22)!important;color:#c9d6e8!important;box-shadow:none!important}
+  /* the flat surface would erase these meanings, so put them back */
+  .js3d .scene .cyc .bub.me{background-color:#1b2338!important}
+  .js3d .scene .cyc .bub.ai{background-color:#0f1728!important}
+  .js3d .scene .cyc .ok,.js3d .scene .cyc .ok b,.js3d .scene .cyc b.ok,.js3d .scene .cyc td.ok{color:#14cf7f!important}
+  .js3d .scene .cyc .q,.js3d .scene .cyc b.q,.js3d .scene .cyc td.q{color:#f0b429!important}
+  .js3d .scene .cyc .flag,.js3d .scene .cyc td.flag{color:#4d82ff!important}
+  .js3d .scene .cyc .fn.hi{border-color:rgba(77,130,255,.55)!important}
+  .js3d .scene .cyc .pill.on{border-color:rgba(77,130,255,.55)!important;color:#9dbcff!important}
+  .js3d .scene .cyc .wave i,.js3d .scene .cyc .spark i{background-color:rgba(77,130,255,.6)!important}
+  .js3d .scene .cyc .desks i.on{background-color:#4d82ff!important}
+  /* run steps, handoff, log, tab grid */
+  .js3d .scene .cyc .run{height:100%;display:flex;flex-direction:column;gap:5px;padding:11px 12px;background-color:#070c15!important}
+  .js3d .scene .cyc .run-h{display:flex;align-items:center;gap:7px;padding-bottom:7px;margin-bottom:2px;border-bottom:1px solid #16223a!important;font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#7f8ca6!important}
+  .js3d .scene .cyc .run-h b{font-family:var(--sans);font-size:10.5px;letter-spacing:0;text-transform:none;color:#eaf1fb!important}
+  .js3d .scene .cyc .run-h i{margin-left:auto;width:5px;height:5px;border-radius:50%;background-color:#14cf7f!important}
+  .js3d .scene .cyc .run-h i.bad{background-color:#f06e5a!important}
+  .js3d .scene .cyc .stp{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:5px;background-color:#0d1626!important;border:1px solid #1a2740!important}
+  .js3d .scene .cyc .stp b{font-size:10px;font-weight:600;color:#dbe6f7!important}
+  .js3d .scene .cyc .stp span{margin-left:auto;font-family:var(--mono);font-size:8px;color:#6f7d96!important}
+  .js3d .scene .cyc .stp em{font-style:normal;font-family:var(--mono);font-size:8px;color:#5b6881!important;min-width:26px;text-align:right}
+  .js3d .scene .cyc .stp.done b:before{content:"\2713";color:#14cf7f!important;margin-right:6px}
+  .js3d .scene .cyc .stp.now{border-color:rgba(77,130,255,.55)!important;background-color:#0e1a30!important}
+  .js3d .scene .cyc .stp.now b:before{content:"\25B8";color:#4d82ff!important;margin-right:6px}
+  .js3d .scene .cyc .stp.fail{border-color:rgba(240,110,90,.55)!important;background-color:#1a1220!important}
+  .js3d .scene .cyc .stp.fail b:before{content:"!";color:#f06e5a!important;margin-right:6px}
+  .js3d .scene .cyc .stp-n{margin-top:auto;font-size:8px;line-height:1.5;color:#6b7a92!important}
+  .js3d .scene .cyc .oflow{height:100%;display:flex;flex-direction:column}
+  .js3d .scene .cyc .ho{display:flex;gap:8px;align-items:baseline;padding:0 14px 11px;font-size:8px;line-height:1.45;color:#7f8ca6!important}
+  .js3d .scene .cyc .ho b{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#4d82ff!important}
+  .js3d .scene .cyc .log{height:100%;padding:11px 12px;font-family:var(--mono);font-size:8.5px;line-height:1.9;color:#8f9cb4!important;background-color:#070c15!important}
+  .js3d .scene .cyc .log i{font-style:normal;color:#4a5772!important;margin-right:8px}
+  .js3d .scene .cyc .log b{color:#dbe6f7!important;font-weight:400}
+  .js3d .scene .cyc .log u{text-decoration:none;color:#14cf7f!important}
+  .js3d .scene .cyc .log .w{color:#f0b429!important}
+  .js3d .scene .cyc .tabs6{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .js3d .scene .cyc .tabs6 div{display:flex;flex-direction:column;gap:2px;padding:7px 8px;border-radius:5px;background-color:#0d1626!important;border:1px solid #1a2740!important}
+  .js3d .scene .cyc .tabs6 b{font-size:9.5px;color:#eaf1fb!important}
+  .js3d .scene .cyc .tabs6 span{font-family:var(--mono);font-size:7.5px;color:#6f7d96!important}
+  .js3d .scene .cyc .wave.sm{height:14px;margin-top:5px}
+  /* day and night cycle on the tower */
+  .js3d .scene .city.nt{background:linear-gradient(180deg,#04070f 0%,#0a1024 52%,#02040a 100%)}
+  .js3d .scene .city .sun{position:absolute;right:15%;top:13%;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#ffd9a0,#ff9d4d 58%,rgba(255,157,77,0) 72%)!important;box-shadow:0 0 26px rgba(255,170,90,.5)!important}
+  .js3d .scene .city.nt .sun{background:radial-gradient(circle,#e6eeff,#9db4e8 58%,rgba(157,180,232,0) 72%)!important;box-shadow:0 0 26px rgba(150,180,255,.4)!important}
+  .js3d .scene .city .dn{position:absolute;left:12px;top:11px;display:flex;gap:9px;align-items:baseline;font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#8f9cb4!important}
+  .js3d .scene .city .dn b{color:#eaf1fb!important;font-size:10px;letter-spacing:.04em}
   @media (max-height:820px){
     .hero{min-height:auto;padding-top:clamp(78px,9vh,104px);padding-bottom:clamp(20px,3vh,32px)}
     .portrait{height:min(78vh,660px)}
@@ -1325,56 +1373,21 @@
             <div class="bk" data-b2><i></i><i class="cool"></i><i></i></div>
             <div class="beam"></div>
           <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
-            <div class="dev">
-              <div class="sheetwin lap">
-                <div class="stackwrap">
-                  <div class="pane cyc" data-n="3" style="--i:0">
-                    <div class="sheet-tabs"><span class="on">Investment</span><span>Expenses</span><span>Delivery</span><span class="tag">Sample</span></div>
-                    <table class="mk">
-                      <thead><tr><th>Date</th><th>Holding</th><th>Units</th><th class="num">Value</th></tr></thead>
-                      <tbody>
-                        <tr><td>02 Oct</td><td>Index fund</td><td>120</td><td class="num">48,200.00</td></tr>
-                        <tr><td>05 Oct</td><td>Gold</td><td>8 g</td><td class="num">62,400.00</td></tr>
-                        <tr><td>09 Oct</td><td>Bond</td><td>50</td><td class="num">25,000.00</td></tr>
-                        <tr><td>12 Oct</td><td>Index fund</td><td>60</td><td class="num">24,100.00</td></tr>
-                        <tr><td>16 Oct</td><td>Gold</td><td>4 g</td><td class="num">31,200.00</td></tr>
-                        <tr class="tot"><td colspan="3">Month to date</td><td class="num">1,90,900.00</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="pane cyc" data-n="3" style="--i:1">
-                    <div class="sheet-tabs"><span>Investment</span><span class="on">Expenses</span><span>Delivery</span><span class="tag">Sample</span></div>
-                    <table class="mk">
-                      <thead><tr><th>Date</th><th>Category</th><th>Note</th><th class="num">Out</th><th class="num">Balance</th></tr></thead>
-                      <tbody>
-                        <tr><td>02 Oct</td><td>Fuel</td><td>Vehicle</td><td class="num">1,240.00</td><td class="num">18,420.00</td></tr>
-                        <tr><td>03 Oct</td><td>Parts</td><td>Service</td><td class="num">860.50</td><td class="num">17,559.50</td></tr>
-                        <tr><td>05 Oct</td><td>Payout</td><td>Trip week</td><td class="num ok">&mdash;</td><td class="num">21,739.50</td></tr>
-                        <tr><td>07 Oct</td><td>Insurance</td><td>Policy</td><td class="num">1,150.00</td><td class="num">20,589.50</td></tr>
-                        <tr><td>09 Oct</td><td>Payout</td><td>Trip week</td><td class="num ok">&mdash;</td><td class="num">24,529.50</td></tr>
-                        <tr class="tot"><td colspan="3">Month to date</td><td class="num">3,250.50</td><td class="num">24,529.50</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="pane cyc" data-n="3" style="--i:2">
-                    <div class="sheet-tabs"><span>Investment</span><span>Expenses</span><span class="on">Delivery</span><span class="tag">Sample</span></div>
-                    <table class="mk">
-                      <thead><tr><th>Date</th><th>Trips</th><th class="num">Delivered</th><th class="num">Net</th></tr></thead>
-                      <tbody>
-                        <tr><td>02 Oct</td><td>6</td><td class="num">148</td><td class="num">1,240.00</td></tr>
-                        <tr><td>03 Oct</td><td>5</td><td class="num">121</td><td class="num">1,010.00</td></tr>
-                        <tr><td>05 Oct</td><td>7</td><td class="num">176</td><td class="num">1,480.00</td></tr>
-                        <tr><td>08 Oct</td><td>4</td><td class="num">98</td><td class="num">820.00</td></tr>
-                        <tr><td>11 Oct</td><td>6</td><td class="num">139</td><td class="num">1,190.00</td></tr>
-                        <tr class="tot"><td colspan="2">Month to date</td><td class="num">682</td><td class="num">5,740.00</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                <div class="pane cyc" data-n="4"><div class="sheet-tabs"><span>Entry</span><span class="on">Bill capture</span><span class="tag">Sample</span></div>
-  <div class="form"><div class="fr"><span>Supplier</span><b>Sample Trading</b></div><div class="fr"><span>Invoice</span><b>22305619</b></div><div class="fr"><span>Amount</span><b>AED 315.00</b></div><div class="fr"><span>VAT</span><b>AED 15.00</b></div><div class="fr"><span>Approval</span><b class="q">Left for the accountant</b></div></div>
-  <div class="posted">Written to row 12, source file linked</div></div></div>
-              </div>
-            </div></div>
+            <div class="dev"><div class="sheetwin lap"><div class="stackwrap"><div class="pane cyc" data-n="1" style="--i:0"><div class="sheet-tabs"><span class="on">Bill capture</span><span>Approvals</span><span>Recon</span><span class="tag">Sample</span></div>
+<div class="form"><div class="fr"><span>Supplier</span><b>Gulf Fuels LLC</b></div><div class="fr"><span>Invoice</span><b>22305619</b></div><div class="fr"><span>Date</span><b>27 Dec 2026</b></div><div class="fr"><span>Net &middot; VAT</span><b>300.00 &middot; 15.00</b></div><div class="fr"><span>Total</span><b class="ok">AED 315.00</b></div><div class="fr"><span>Read from</span><b>receipt.jpg</b></div></div></div><div class="pane cyc" data-n="2" style="--i:1"><div class="sheet-tabs"><span>Bill capture</span><span class="on">Approvals</span><span>Recon</span><span class="tag">Sample</span></div>
+<table class="mk"><thead><tr><th>Bill</th><th>Owner</th><th>Status</th><th class="num">Days</th></tr></thead><tbody>
+<tr><td>Fuel 315.00</td><td>Mugesh</td><td class="ok">approved</td><td class="num">1</td></tr>
+<tr><td>Parts 860.50</td><td>Mugesh</td><td class="flag">waiting</td><td class="num">3</td></tr>
+<tr><td>Insurance 1,150</td><td>Ravi</td><td class="ok">approved</td><td class="num">2</td></tr>
+<tr><td>Fuel 240.00</td><td>&mdash;</td><td class="flag">unassigned</td><td class="num">6</td></tr>
+</tbody></table></div><div class="pane cyc" data-n="3" style="--i:2"><div class="sheet-tabs"><span>Bill capture</span><span>Approvals</span><span class="on">Recon</span><span class="tag">Sample</span></div>
+<table class="mk"><thead><tr><th>Date</th><th>Bank line</th><th>Book</th><th class="num">Amount</th></tr></thead><tbody>
+<tr><td>27 Dec</td><td>Card 2991</td><td class="ok">matched</td><td class="num">315.00</td></tr>
+<tr><td>27 Dec</td><td>Transfer in</td><td class="ok">matched</td><td class="num">2,400.00</td></tr>
+<tr><td>26 Dec</td><td>Card 2991</td><td class="flag">no bill</td><td class="num">128.00</td></tr>
+<tr><td>26 Dec</td><td>Cash</td><td class="flag">no entry</td><td class="num">75.00</td></tr>
+</tbody></table></div><div class="pane cyc" data-n="4" style="--i:3"><div class="sheet-tabs"><span>Bill capture</span><span>Approvals</span><span>Recon</span><span class="on">Reports</span></div>
+<div class="form"><div class="fr"><span>Income &middot; December</span><b>48,200.00</b></div><div class="fr"><span>Expenses &middot; December</span><b>31,740.50</b></div><div class="fr"><span>VAT due</span><b class="q">2,310.00</b></div><div class="fr"><span>Net</span><b class="ok">16,459.50</b></div><div class="fr"><span>Unreconciled lines</span><b>2</b></div><div class="fr"><span>Bills waiting approval</span><b class="q">1</b></div></div></div></div></div></div></div>
             <div class="refl"></div>
           </div>
         </div>
@@ -1572,7 +1585,7 @@
   var QX0=0.3083,QX1=0.7356,QY0=0.2567,QY1=0.7295,PW=1800,PH=1013;
   var plates=[];
   function fit(scene){
-    var scr=scene.querySelector('.scr'), img=scene.querySelector('img.s3d');
+    var scr=scene.querySelector('.scr')||scene.querySelector('.lid')||scene.querySelector('.stackwrap'), img=scene.querySelector('img.s3d');
     if(!scr||!img) return;
     var cr=scene.getBoundingClientRect();
     if(!cr.width||!cr.height) return;
@@ -1606,13 +1619,15 @@
   function all(){ document.querySelectorAll('.scene').forEach(add); }
   document.documentElement.classList.add('js3d');
   all();
-  addEventListener('resize',function(){ plates.forEach(fit); });
-  addEventListener('load',function(){ plates.forEach(fit); });
-  setTimeout(function(){ plates.forEach(fit); },600);
+  /* the hidden template scenes are parsed after this script, so plate them once the DOM is done */
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',all); else all();
+  addEventListener('resize',function(){ document.querySelectorAll('.scene').forEach(fit); });
+  addEventListener('load',function(){ document.querySelectorAll('.scene').forEach(fit); });
+  setTimeout(function(){ document.querySelectorAll('.scene').forEach(fit); },600);
   /* project pages clone a scene into the page; fit it when it opens */
-  var mo=new MutationObserver(function(){ document.querySelectorAll('.pp .scene img.s3d').forEach(function(){ plates.forEach(fit); }); });
+  var mo=new MutationObserver(function(){ document.querySelectorAll('.pp.on .scene').forEach(fit); });
   mo.observe(document.body,{childList:true,subtree:true});
-  window.__fit3d=function(){ plates.forEach(fit); };
+  window.__fit3d=function(){ document.querySelectorAll('.scene').forEach(fit); };
 })();
 </script>
 <div id="tpl" hidden aria-hidden="true"><article class="work-item" id="tpl-evie">
@@ -1633,66 +1648,7 @@
           <div class="bk" data-b3><i></i><i class="cool"></i><i></i><i class="cool"></i></div>
           <div class="beam"></div>
           <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
-          <div class="dev">
-            <div class="phone lap">
-              <div class="scr">
-                <div class="cyc" data-n="4" style="--i:0">
-                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
-                  <div class="p-head"><div class="t">EVIE</div><div class="s">Chat &middot; sample</div></div>
-                  <div class="p-body">
-                    <div class="bub me">Log the fuel bill from today.</div>
-                    <div class="bub ai">Read it. AED 315.00, VAT 15.00, invoice 22305619, card 2991.</div>
-                    <div class="bub card">
-                      <div class="r"><span>Amount</span><span>AED 315.00</span></div>
-                      <div class="r"><span>VAT</span><span>AED 15.00</span></div>
-                      <div class="r"><span>Date</span><span>27 Dec 2026</span></div>
-                      <span class="ok">Written to sheet</span>
-                    </div>
-                    <div class="bub ai">Same on the office sheet, with an approval column?</div>
-                    <div class="bub me">Done. Row 12, approval column left blank for the accountant.</div>
-                    <div class="typing"><i></i><i></i><i></i></div>
-                    <div class="p-in"><span>Message EVIE&hellip;</span><b>&uarr;</b></div>
-                  </div>
-                </div>
-                <div class="cyc" data-n="4" style="--i:1">
-                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
-                  <div class="p-head"><div class="t">EVIE</div><div class="s">Voice &middot; sample</div></div>
-                  <div class="p-body">
-                    <div class="p-lbl">Listening</div>
-                    <div class="wave"><i style="height:18%"></i><i style="height:44%"></i><i style="height:76%"></i><i style="height:36%"></i><i style="height:92%"></i><i style="height:58%"></i><i style="height:28%"></i><i style="height:66%"></i><i style="height:38%"></i><i style="height:16%"></i></div>
-                    <div class="bub me">Tamil or English?</div>
-                    <div class="bub ai">Both. Ask in either, I answer in the same one.</div>
-                    <div class="bub ai">Next trip sheet: four rows added, one left blank.</div>
-                    <div class="p-in"><span>Listening&hellip;</span><b>&#9632;</b></div>
-                  </div>
-                </div>
-                <div class="cyc" data-n="4" style="--i:2">
-                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
-                  <div class="p-head"><div class="t">Investment</div><div class="s">Read-only &middot; sample</div></div>
-                  <div class="p-body">
-                    <div class="kpi"><span class="k">Value</span><span class="v">&#8377;4,82,000</span></div>
-                    <div class="kpi"><span class="k">Invested</span><span class="v">&#8377;3,90,000</span></div>
-                    <div class="kpi"><span class="k">XIRR</span><span class="v">12.4%</span></div>
-                    <div class="spark"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:61%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:83%"></i><i style="height:76%"></i><i style="height:92%"></i></div>
-                    <div class="p-lbl" style="margin-top:10px">30 days &middot; sample</div>
-                  </div>
-                </div>
-                <div class="cyc" data-n="4" style="--i:3">
-                  <div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div>
-                  <div class="p-head"><div class="t">Research</div><div class="s">Web &middot; sample</div></div>
-                  <div class="p-body">
-                    <div class="bub me">What changed in overtime rules this year?</div>
-                    <div class="res">
-                      <div><b>Ministry announcement</b><span>source 1</span></div>
-                      <div><b>Free zone guidance</b><span>source 2</span></div>
-                      <div><b>News summary</b><span>source 3</span></div>
-                    </div>
-                    <div class="bub ai">Three sources, all current. Want the short version?</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div></div>
+          <div class="dev"><div class="phone lap"><div class="scr"><div class="cyc" style="--i:0"><div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div><div class="p-head"><div class="t">EVIE</div><div class="s">Chat &middot; sample</div></div><div class="p-body"><div class="bub me">Log the fuel bill from today.</div><div class="bub ai">Read it. AED 315.00, VAT 15.00, invoice 22305619, card 2991.</div><div class="bub card"><div class="r"><span>Amount</span><span>AED 315.00</span></div><div class="r"><span>VAT</span><span>AED 15.00</span></div><div class="r"><span>Date</span><span>27 Dec 2026</span></div><span class="ok">Written to sheet</span></div><div class="bub ai"><span class="p-lbl" style="margin:0 0 4px">Voice note &middot; 0:06</span><div class="wave sm"><i style="height:30%"></i><i style="height:70%"></i><i style="height:44%"></i><i style="height:88%"></i><i style="height:52%"></i><i style="height:26%"></i><i style="height:64%"></i><i style="height:38%"></i></div></div><div class="p-in"><span>Message EVIE&hellip;</span><b>&uarr;</b></div></div></div><div class="cyc"  style="--i:1"><div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div><div class="p-head"><div class="t">Research</div><div class="s">Web &middot; sample</div></div><div class="p-body"><div class="bub me">What changed in overtime rules this year?</div><div class="res"><div><b>Ministry announcement</b><span>source 1</span></div><div><b>Free zone guidance</b><span>source 2</span></div><div><b>News summary</b><span>source 3</span></div></div><div class="bub ai">Three sources, all current. Want the short version?</div></div></div><div class="cyc"  style="--i:2"><div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div><div class="p-head"><div class="t">Investment</div><div class="s">Read-only &middot; sample</div></div><div class="p-body"><div class="kpi"><span class="k">Value</span><span class="v">&#8377;4,82,000</span></div><div class="kpi"><span class="k">Invested</span><span class="v">&#8377;3,90,000</span></div><div class="kpi"><span class="k">XIRR</span><span class="v">12.4%</span></div><div class="spark"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:61%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:83%"></i><i style="height:76%"></i><i style="height:92%"></i></div><div class="p-lbl" style="margin-top:10px">30 days &middot; sample</div></div></div><div class="cyc"  style="--i:3"><div class="p-top"><span>9:41</span><span>&#9646;&#9646;&#9646;</span></div><div class="p-head"><div class="t">Tabs</div><div class="s">Six &middot; one app</div></div><div class="p-body"><div class="tabs6"><div><b>Chat</b><span>open</span></div><div><b>Voice</b><span>same thread</span></div><div><b>Research</b><span>3 sources</span></div><div><b>Sheets</b><span>row 12</span></div><div><b>Drive</b><span>2 files</span></div><div><b>Notes</b><span>4 notes</span></div></div><div class="bub ai">Voice keeps the same thread as chat, so nothing starts over.</div></div></div></div></div></div></div>
           <div class="refl"></div>
         </div>
       </div>
@@ -1714,51 +1670,7 @@
           <div class="bk" data-b4><i></i><i class="cool"></i><i></i><i class="cool"></i></div>
           <div class="beam"></div>
           <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
-          <div class="dev">
-            <div class="monitor lap">
-              <div class="lid">
-                <div class="cyc" data-n="3" style="--i:0">
-                  <div class="city">
-                    <div class="sky"></div>
-                    <div class="grid"></div>
-                    <div class="horizon"></div>
-                    <div class="bld" style="left:4%;width:8%;height:22%"></div>
-                    <div class="bld" style="left:14%;width:7%;height:31%"></div>
-                    <div class="bld" style="left:23%;width:9%;height:19%"></div>
-                    <div class="bld t" style="left:34%;width:10%;height:56%"></div>
-                    <div class="bld" style="left:46%;width:7%;height:34%"></div>
-                    <div class="bld" style="left:55%;width:9%;height:26%"></div>
-                    <div class="bld" style="left:66%;width:7%;height:44%"></div>
-                    <div class="bld" style="left:75%;width:10%;height:21%"></div>
-                    <div class="bld" style="left:87%;width:8%;height:29%"></div>
-                    <div class="mtag">City &middot; <b>1 km&sup2;</b></div>
-                  </div>
-                </div>
-                <div class="cyc" data-n="3" style="--i:1">
-                  <div class="room">
-                    <div class="ceil"></div><div class="ceil b"></div>
-                    <div class="floor"></div>
-                    <div class="desk"></div>
-          <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
-                    <div class="lifts"><i></i><i></i></div>
-                    <div class="mtag"><b>Lobby</b> &middot; 21 floors</div>
-                  </div>
-                </div>
-                <div class="cyc" data-n="3" style="--i:2">
-                  <div class="room">
-                    <div class="ceil"></div>
-                    <div class="floor"></div>
-                    <div class="desks"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
-                    <div class="mtag"><b>Floor 12</b> &middot; agents at work</div>
-                  </div>
-                </div>
-              </div>
-            <div class="cyc" data-n="4"><div class="room"><div class="ceil"></div><div class="floor"></div>
-  <div class="floorbar"><b>Floor 12</b><span>Shift 2 &middot; 06:00 to 14:00</span><i class="live"></i></div>
-  <div class="camrow"><span class="cam on">Overview</span><span class="cam">Desks</span><span class="cam">Lift</span><span class="cam">Street</span></div>
-  <div class="chips"><span class="chip">74 agents</span><span class="chip">21 floors</span><span class="chip ok">3 idle</span><span class="chip">Night in 6h</span></div>
-</div></div></div>
-          </div></div>
+          <div class="dev"><div class="monitor lap"><div class="lid"><div class="cyc" style="--i:0"><div class="city"><div class="sky"></div><div class="grid"></div><div class="horizon"></div><div class="bld" style="left:4%;width:8%;height:22%"></div><div class="bld" style="left:14%;width:7%;height:31%"></div><div class="bld" style="left:23%;width:9%;height:19%"></div><div class="bld t" style="left:34%;width:10%;height:56%"></div><div class="bld" style="left:46%;width:7%;height:34%"></div><div class="bld" style="left:55%;width:9%;height:26%"></div><div class="bld" style="left:66%;width:7%;height:44%"></div><div class="bld" style="left:75%;width:10%;height:21%"></div><div class="bld" style="left:87%;width:8%;height:29%"></div><div class="mtag">City &middot; <b>1 km&sup2;</b></div></div></div><div class="cyc"  style="--i:1"><div class="room"><div class="ceil"></div><div class="ceil b"></div><div class="floor"></div><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div><div class="lifts"><i></i><i></i></div><div class="mtag"><b>Lobby</b> &middot; 21 floors</div></div></div><div class="cyc"  style="--i:2"><div class="city nt"><div class="sky"></div><div class="grid"></div><div class="horizon"></div><div class="bld" style="left:4%;width:8%;height:22%"></div><div class="bld" style="left:14%;width:7%;height:31%"></div><div class="bld" style="left:23%;width:9%;height:19%"></div><div class="bld t" style="left:34%;width:10%;height:56%"></div><div class="bld" style="left:46%;width:7%;height:34%"></div><div class="bld" style="left:55%;width:9%;height:26%"></div><div class="bld" style="left:66%;width:7%;height:44%"></div><div class="bld" style="left:75%;width:10%;height:21%"></div><div class="bld" style="left:87%;width:8%;height:29%"></div><div class="sun"></div><div class="dn"><b>18:04</b><span>night &middot; lights on</span></div><div class="mtag">Day cycle &middot; <b>12 h</b></div></div></div><div class="cyc"  style="--i:3"><div class="room"><div class="ceil"></div><div class="floor"></div><div class="floorbar"><b>Floor 12</b><span>Shift 2 &middot; 06:00 to 14:00</span><i class="live"></i></div><div class="camrow"><span class="cam on">Overview</span><span class="cam">Desks</span><span class="cam">Lift</span><span class="cam">Street</span></div><div class="chips"><span class="chip">74 agents</span><span class="chip">21 floors</span><span class="chip ok">3 idle</span><span class="chip">Night in 6h</span></div></div></div></div></div></div></div>
           <div class="refl"></div>
         </div>
       </div>
@@ -1775,13 +1687,23 @@
       <div class="art rv d1">
         <div class="scene"><div class="world"><div class="desk"></div>
             <div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
-            <div class="dev"><div class="phone lap"><div class="scr">
-              <div class="cyc" data-n="3"><div class="flow"><div class="fn"><b>Mail</b><span>inbox</span></div><div class="fa"></div><div class="fn hi"><b>Extract</b><span>fields</span></div><div class="fa"></div><div class="frow"><div class="fn sm"><b>Sheet</b></div><div class="fn sm"><b>Report</b></div></div></div></div>
-              <div class="cyc" data-n="3"><div class="erp"><div class="erp-t"><span>Intake</span><span>Sample</span></div><div class="doc"><span>fuel-bill.pdf</span><b>read</b></div><div class="doc"><span>invoice-2231.pdf</span><b>read</b></div><div class="doc"><span>receipt.jpg</span><b class="q">check</b></div><div class="doc"><span>statement.pdf</span><b>read</b></div></div></div>
-              <div class="cyc" data-n="3"><div class="erp"><div class="erp-t"><span>Weekly report</span><span>Sample</span></div><div class="rep"><div><span>Documents read</span><b>128</b></div><div><span>Rows written</span><b>124</b></div><div><span>Needs a person</span><b>4</b></div></div><div class="rep-note">Every run leaves the four exceptions for a person to clear.</div></div></div>
-            <div class="cyc" data-n="4"><div class="erp"><div class="erp-t"><span>Posting</span><span>Sample</span></div>
-  <div class="doc"><span>row 12 &middot; fuel bill</span><b>written</b></div><div class="doc"><span>row 13 &middot; invoice 2231</span><b>written</b></div><div class="doc"><span>row 14 &middot; statement</span><b>written</b></div>
-  <div class="rep-note">Every row keeps a link back to the file it came from.</div></div></div></div></div></div></div></div>
+            <div class="dev"><div class="phone lap"><div class="scr"><div class="cyc" style="--i:0"><div class="run"><div class="run-h"><b>Run 418</b><span>orchestrator &middot; live</span><i></i></div>
+<div class="stp done"><b>Read the mail</b><span>gmail</span><em>2.1s</em></div>
+<div class="stp done"><b>Extract the fields</b><span>pdf tool</span><em>4.8s</em></div>
+<div class="stp now"><b>Write the row</b><span>sheets tool</span><em>now</em></div>
+<div class="stp"><b>Send the report</b><span>waits on the row</span><em>&mdash;</em></div>
+<div class="stp-n">Four steps, one owner, nothing typed by hand.</div></div></div><div class="cyc"  style="--i:1"><div class="oflow"><div class="flow"><div class="fn hi"><b>Planner</b><span>3 tools</span></div><div class="fa"></div><div class="fn"><b>Reader</b><span>pdf, ocr</span></div><div class="fa"></div><div class="frow"><div class="fn sm"><b>Sheets</b></div><div class="fn sm"><b>Mail</b></div></div></div>
+<div class="ho"><b>Handoff</b><span>Reader passes six fields and the link to the file it read</span></div></div></div><div class="cyc"  style="--i:2"><div class="run"><div class="run-h"><b>Run 419</b><span>stopped at step 2</span><i class="bad"></i></div>
+<div class="stp done"><b>Read the mail</b><span>gmail</span><em>1.9s</em></div>
+<div class="stp fail"><b>Extract the fields</b><span>scan too dark</span><em>fail</em></div>
+<div class="stp"><b>Write the row</b><span>not run</span><em>&mdash;</em></div>
+<div class="stp-n">The run stops and says why, instead of writing a guess into the sheet.</div></div></div><div class="cyc"  style="--i:3"><div class="log"><div><i>09:14</i><b>run 418 started</b> &middot; trigger: mail from supplier</div>
+<div><i>09:14</i>gmail &rarr; <u>1 message, 1 attachment</u></div>
+<div><i>09:14</i>pdf &rarr; 6 fields, <u>confidence 0.96</u></div>
+<div><i>09:15</i>sheets &rarr; row 12 written</div>
+<div><i>09:15</i>mail &rarr; report sent to Mugesh</div>
+<div><i>09:15</i><b>run 418 finished</b> &middot; 42s, no retries</div>
+<div><i>09:16</i><span class="w">run 419 stopped</span> &middot; scan too dark</div></div></div></div></div></div></div></div>
       </div>
     </article>
 <article class="work-item rev" id="tpl-erp">
@@ -1797,56 +1719,21 @@
             <div class="bk" data-b2><i></i><i class="cool"></i><i></i></div>
             <div class="beam"></div>
           <div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div>
-            <div class="dev">
-              <div class="sheetwin lap">
-                <div class="stackwrap">
-                  <div class="pane cyc" data-n="3" style="--i:0">
-                    <div class="sheet-tabs"><span class="on">Investment</span><span>Expenses</span><span>Delivery</span><span class="tag">Sample</span></div>
-                    <table class="mk">
-                      <thead><tr><th>Date</th><th>Holding</th><th>Units</th><th class="num">Value</th></tr></thead>
-                      <tbody>
-                        <tr><td>02 Oct</td><td>Index fund</td><td>120</td><td class="num">48,200.00</td></tr>
-                        <tr><td>05 Oct</td><td>Gold</td><td>8 g</td><td class="num">62,400.00</td></tr>
-                        <tr><td>09 Oct</td><td>Bond</td><td>50</td><td class="num">25,000.00</td></tr>
-                        <tr><td>12 Oct</td><td>Index fund</td><td>60</td><td class="num">24,100.00</td></tr>
-                        <tr><td>16 Oct</td><td>Gold</td><td>4 g</td><td class="num">31,200.00</td></tr>
-                        <tr class="tot"><td colspan="3">Month to date</td><td class="num">1,90,900.00</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="pane cyc" data-n="3" style="--i:1">
-                    <div class="sheet-tabs"><span>Investment</span><span class="on">Expenses</span><span>Delivery</span><span class="tag">Sample</span></div>
-                    <table class="mk">
-                      <thead><tr><th>Date</th><th>Category</th><th>Note</th><th class="num">Out</th><th class="num">Balance</th></tr></thead>
-                      <tbody>
-                        <tr><td>02 Oct</td><td>Fuel</td><td>Vehicle</td><td class="num">1,240.00</td><td class="num">18,420.00</td></tr>
-                        <tr><td>03 Oct</td><td>Parts</td><td>Service</td><td class="num">860.50</td><td class="num">17,559.50</td></tr>
-                        <tr><td>05 Oct</td><td>Payout</td><td>Trip week</td><td class="num ok">&mdash;</td><td class="num">21,739.50</td></tr>
-                        <tr><td>07 Oct</td><td>Insurance</td><td>Policy</td><td class="num">1,150.00</td><td class="num">20,589.50</td></tr>
-                        <tr><td>09 Oct</td><td>Payout</td><td>Trip week</td><td class="num ok">&mdash;</td><td class="num">24,529.50</td></tr>
-                        <tr class="tot"><td colspan="3">Month to date</td><td class="num">3,250.50</td><td class="num">24,529.50</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="pane cyc" data-n="3" style="--i:2">
-                    <div class="sheet-tabs"><span>Investment</span><span>Expenses</span><span class="on">Delivery</span><span class="tag">Sample</span></div>
-                    <table class="mk">
-                      <thead><tr><th>Date</th><th>Trips</th><th class="num">Delivered</th><th class="num">Net</th></tr></thead>
-                      <tbody>
-                        <tr><td>02 Oct</td><td>6</td><td class="num">148</td><td class="num">1,240.00</td></tr>
-                        <tr><td>03 Oct</td><td>5</td><td class="num">121</td><td class="num">1,010.00</td></tr>
-                        <tr><td>05 Oct</td><td>7</td><td class="num">176</td><td class="num">1,480.00</td></tr>
-                        <tr><td>08 Oct</td><td>4</td><td class="num">98</td><td class="num">820.00</td></tr>
-                        <tr><td>11 Oct</td><td>6</td><td class="num">139</td><td class="num">1,190.00</td></tr>
-                        <tr class="tot"><td colspan="2">Month to date</td><td class="num">682</td><td class="num">5,740.00</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                <div class="pane cyc" data-n="4"><div class="sheet-tabs"><span>Entry</span><span class="on">Bill capture</span><span class="tag">Sample</span></div>
-  <div class="form"><div class="fr"><span>Supplier</span><b>Sample Trading</b></div><div class="fr"><span>Invoice</span><b>22305619</b></div><div class="fr"><span>Amount</span><b>AED 315.00</b></div><div class="fr"><span>VAT</span><b>AED 15.00</b></div><div class="fr"><span>Approval</span><b class="q">Left for the accountant</b></div></div>
-  <div class="posted">Written to row 12, source file linked</div></div></div>
-              </div>
-            </div></div>
+            <div class="dev"><div class="sheetwin lap"><div class="stackwrap"><div class="pane cyc" data-n="1" style="--i:0"><div class="sheet-tabs"><span class="on">Items</span><span>Orders</span><span>Stock</span><span class="tag">Sample</span></div>
+<table class="mk"><thead><tr><th>Code</th><th>Item</th><th class="num">On hand</th><th class="num">Rate</th></tr></thead><tbody>
+<tr><td>FL-10</td><td>Diesel filter</td><td class="num">42</td><td class="num">86.00</td></tr>
+<tr><td>BR-04</td><td>Brake pads</td><td class="num">18</td><td class="num">240.00</td></tr>
+<tr><td>OL-05</td><td>Engine oil 5L</td><td class="num flag">6</td><td class="num">132.50</td></tr>
+<tr><td>TY-17</td><td>Tyre 195/65</td><td class="num">12</td><td class="num">410.00</td></tr>
+</tbody></table></div><div class="pane cyc" data-n="2" style="--i:1"><div class="sheet-tabs"><span>Items</span><span class="on">Purchase entry</span><span>Stock</span><span class="tag">Sample</span></div>
+<div class="form"><div class="fr"><span>Supplier</span><b>Gulf Parts LLC</b></div><div class="fr"><span>Order</span><b>PO 4182</b></div><div class="fr"><span>Delivery</span><b>02 Jan 2027</b></div><div class="fr"><span>Lines</span><b>4 items</b></div><div class="fr"><span>Total</span><b class="ok">AED 8,420.00</b></div></div></div><div class="pane cyc" data-n="3" style="--i:2"><div class="sheet-tabs"><span>Items</span><span>Orders</span><span class="on">Reports</span><span class="tag">Sample</span></div>
+<div class="form"><div class="fr"><span>Stock value</span><b>AED 84,200</b></div><div class="fr"><span>Open orders</span><b>14</b></div><div class="fr"><span>Below reorder</span><b class="q">6 items</b></div><div class="fr"><span>Aged over 30 days</span><b class="q">3 orders</b></div><div class="fr"><span>Received this week</span><b class="ok">9 orders</b></div></div></div><div class="pane cyc" data-n="4" style="--i:3"><div class="sheet-tabs"><span>Items</span><span>Orders</span><span class="on">Import</span><span class="tag">Sample</span></div>
+<table class="mk"><thead><tr><th>Sheet column</th><th>ERP field</th><th>State</th></tr></thead><tbody>
+<tr><td>Item code</td><td>code</td><td class="ok">matched</td></tr>
+<tr><td>Description</td><td>name</td><td class="ok">matched</td></tr>
+<tr><td>Qty</td><td>on_hand</td><td class="ok">matched</td></tr>
+<tr><td>Cost</td><td>rate</td><td class="flag">2 rows blank</td></tr>
+</tbody></table></div></div></div></div></div>
             <div class="refl"></div>
           </div>
       </div>
@@ -1940,7 +1827,7 @@
       labels: ['Intake', 'Extraction', 'Checking', 'Posting'] },
     { key: 'acct',  source: '#c-acct', kicker: '07 / Accounting', title: 'Accounting Softwares',
       line: 'Bookkeeping flows: bill capture, approval columns, reconciliation, and the reports an accountant actually opens.',
-      labels: ['The sheet', 'The entry form', 'The reports', 'The import'] },
+      labels: ['Bill capture', 'Approval columns', 'Reconciliation', 'The reports'] },
     { key: 'orch',  source: '#tpl-orch', kicker: '03 / Automation', title: 'AI Orchestration',
       line: 'Runs that finish without someone watching them: agents with tools, handoffs between them, and a step that fails saying so out loud instead of quietly carrying on.',
       labels: ['The run', 'Tools and handoffs', 'When a step fails', 'The log'] },
@@ -2024,6 +1911,9 @@ function buildPage(cfg){
 
     document.body.classList.add('pp-open');
     page.classList.add('on');
+    /* the page now has its real size: fit the plate and the screen before the morph starts */
+    void page.offsetWidth;
+    if (window.__fit3d) window.__fit3d();
 
     if (from && !reduceMotion) {
       var to = sceneEl.getBoundingClientRect();
@@ -2042,10 +1932,11 @@ function buildPage(cfg){
         sceneEl.style.transition = '';
         sceneEl.style.transform = '';
         flight.cancel();
+        if (window.__fit3d) window.__fit3d();
       };
     }
 
-    requestAnimationFrame(function(){ page.classList.add('in'); });
+    requestAnimationFrame(function(){ page.classList.add('in'); window.__fit3d && window.__fit3d(); setTimeout(function(){ window.__fit3d && window.__fit3d(); },120); setTimeout(function(){ window.__fit3d && window.__fit3d(); },1150); });
     page.querySelector('.pp-back').focus({ preventScroll: true });
   }
 
