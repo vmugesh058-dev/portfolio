@@ -981,6 +981,8 @@
     letter-spacing:-.035em;margin:0}
   .pp-copy h2:after{content:"";display:inline-block;width:.2em;height:.2em;background:#4d82ff;margin-left:.16em;vertical-align:.06em}
   .pp-copy p{color:#b3bfd1;font-size:16px;max-width:44ch;margin:12px 0 0}
+  .pp-copy p.pp-line{min-height:4.8em;transition:opacity .13s linear}
+  @media (max-width:860px){ .pp-copy p.pp-line{min-height:0} }
   .pp-feats{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.10)}
   .pp-feats li{display:flex;gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);
     cursor:pointer;color:rgba(226,232,245,.56);transition:color .3s}
@@ -2093,24 +2095,31 @@
   var PAGES = [
     { key: 'evie',  source: '#tpl-evie', kicker: '01 / Android / Shipped', title: 'EVIE',
       line: 'A personal AI assistant on Android: chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets.',
+      desc: ["One thread for typing and talking. Ask in English or Tamil, interrupt it mid-answer, and the reply carries on from where you stopped.", "It reads the pages itself and keeps the sources. Every answer arrives with the links and the date each one was read.", "It opens my own Drive and Sheets and writes into them. A bill becomes a row, with the file it came from still attached.", "Chat, voice, research, sheets, drive and notes live in one app. Switching tabs never starts the conversation over."],
       labels: ['Chat and two-way voice', 'Web research', 'Drive and Sheets connectors', 'Six tabs, one app'] },
     { key: 'board', source: '#tpl-br', kicker: '02 / Godot / In progress', title: 'Board Room',
       line: 'A private virtual office built from code: a 21-floor tower in a one-square-kilometre city, 74 agent desks on rotating shifts, a day and night cycle.',
+      desc: ["Twenty-one floors generated from a seed, not modelled by hand. Change the seed and the tower rebuilds itself.", "Seventy-four desks on rotating shifts. Each agent has a job, a floor, and a reason to walk to another one.", "One clock drives the light, the windows and the shifts, so the building empties and fills without anyone scripting it.", "A free camera, or a jump straight to a floor from the bar. The bar keeps the tower's shape readable at a glance."],
       labels: ['Floors, built from code', 'Agents at work', 'Day and night cycle', 'Camera and floor bar'] },
     { key: 'uiux',  source: '#c-uiux', kicker: '05 / Design', title: 'UI/UX Design',
       line: 'Screens for people who use software all day: the assistant, the expenses tracker, and the tables an accountant actually opens.',
+      desc: ["Phone screens drawn at real size first: type, touch targets and thumb reach settled before anything is styled.", "A tracker for one person's month: what came in, what went out, and what is left, on one screen.", "Tables an accountant opens daily: numbers right-aligned, totals fixed, and the row you came for still in view.", "Buttons, fields and lists built once, with motion short enough to read as response rather than decoration."],
       labels: ['Phone layouts', 'Expenses tracker', 'Table and list layouts', 'Components and motion'] },
     { key: 'auto',  source: '#c-auto', kicker: '06 / Automation', title: 'AI Automation',
       line: 'Document pipelines: reports that arrive as scans and bills that arrive as photos come out as rows in a sheet.',
+      desc: ["Whatever arrives, a scan, a photo or a folder of PDFs, lands in one place with its source kept.", "The fields are read off the document and marked with how sure the read is, so the doubtful ones stand out.", "Totals are checked against the lines before anything is written. A mismatch stops the run and names the field that failed.", "Cleared rows are written to the sheet with the file and the page they came from still attached."],
       labels: ['Intake', 'Extraction', 'Checking', 'Posting'] },
     { key: 'acct',  source: '#c-acct', kicker: '07 / Accounting', title: 'Accounting Software',
       line: 'Bookkeeping flows: bill capture, approval columns, reconciliation, and the reports an accountant actually opens.',
+      desc: ["A photo of a bill becomes a draft entry: vendor, date, tax and total, with the original image kept beside it.", "Every entry waits in a column until someone with the right role clears it. Who approved what, and when, stays on the row.", "Bank lines and ledger lines are matched by amount and date, and the ones that do not match are left for a person.", "Profit and loss, payables and ageing, built from the same rows the entries went into."],
       labels: ['Bill capture', 'Approval columns', 'Reconciliation', 'The reports'] },
     { key: 'orch',  source: '#tpl-orch', kicker: '03 / Automation', title: 'AI Orchestration',
       line: 'Runs that finish without someone watching them: agents with tools, handoffs between them, and a step that fails saying so out loud instead of quietly carrying on.',
+      desc: ["One run is a list of steps with an order. It starts on a trigger and finishes without anyone watching it.", "Each agent gets the tools its step needs, and hands the result to the next one in a shape that one can read.", "A failed step stops the run and says so out loud, with the input that broke it, instead of carrying on quietly.", "Every run leaves a log: what started, what finished, what was retried, and what a person had to decide."],
       labels: ['The run', 'Tools and handoffs', 'When a step fails', 'The log'] },
     { key: 'erp',   source: '#tpl-erp', kicker: '04 / Systems', title: 'ERP Software',
       line: 'Getting data into an ERP, getting reports back out, and taking the manual steps out of the middle.',
+      desc: ["Line items arrive as a sheet the team already knows how to read, with totals that recalculate as rows change.", "The form writes into the ERP's own tables, with the fields it insists on filled before anything posts.", "Reports come back out of the ERP in the shape finance asks for, not the shape the database stores.", "A supplier file is mapped, validated and posted, with the columns it could not map listed rather than guessed."],
       labels: ['The sheet', 'The entry form', 'The reports', 'The import'] }
   ];
 
@@ -2411,7 +2420,7 @@ function buildPage(cfg){
       '<div class="pp-body">' +
         '<div class="pp-copy">' +
           '<h2>' + cfg.title + '</h2>' +
-          '<p>' + cfg.line + '</p>' +
+          '<p class="pp-line">' + cfg.line + '</p>' +
           '<ul class="pp-feats" role="tablist" aria-label="Views">' + rows + '</ul>' +
         '</div>' +
       '</div>';
@@ -2420,7 +2429,15 @@ function buildPage(cfg){
     var views = PV[cfg.key] || null;
 
     /* the panel's own list drives the monitor: each item swaps the app view */
+    var lineEl = page.querySelector('.pp-line');
     function markFeat(i){
+      if (lineEl && cfg.desc && cfg.desc[i] && lineEl.textContent.trim() !== cfg.desc[i]) {
+        lineEl.style.opacity = '0';
+        setTimeout(function(){
+          lineEl.textContent = cfg.desc[i];
+          lineEl.style.opacity = '1';
+        }, 90);
+      }
       feats.forEach(function(li, k){
         li.classList.toggle('on', k === i);
         var b = li.querySelector('button');
