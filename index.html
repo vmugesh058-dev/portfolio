@@ -105,7 +105,7 @@
 <script>document.documentElement.classList.add("js");</script>
 <style>
   :root{
-    --bg:#040919; --ink:#eaf1fb; --muted:#a7b3c9; --dim:#8b98b0; --line:#172339;
+    --bg:#040919; --ink:#eaf1fb; --muted:#b0bccf; --dim:#98a5bb; --line:#172339;
     --accent:#4d82ff; --green:#14cf7f;
     --sans:"Inter",system-ui,sans-serif;
     --disp:"Manrope","Inter",sans-serif;
@@ -635,13 +635,13 @@
   }
 
   /* type hierarchy pass: reference contrast - huge display, small tracked eyebrows, quiet body */
-  .caps h2,.path h2,.contact h2,.work-head h2{font-size:clamp(34px,4.4vw,76px);line-height:.98;letter-spacing:-.038em;font-weight:600}
+  .caps h2,.path h2,.contact h2,.work-head h2{font-size:clamp(34px,4.4vw,76px);line-height:.98;letter-spacing:-.042em;font-weight:600;text-wrap:balance}
   .work-item h2{font-size:clamp(26px,2.9vw,46px);line-height:1.02;letter-spacing:-.035em;font-weight:600}
-  .label{font-size:11.5px;letter-spacing:.18em;color:#a3b0c6}
-  .hero-copy .sub{font-size:clamp(16px,1.2vw,18px);line-height:1.6;color:#c6d1e2;max-width:46ch}
-  .work-item p,.caplist p,.node p{font-size:16px;line-height:1.65;color:#b3bfd1}
+  .label{font-size:12px;letter-spacing:.19em;color:#aebbce}
+  .hero-copy .sub{font-size:clamp(16.5px,1.25vw,18.5px);line-height:1.62;color:#ccd6e4;max-width:46ch;text-wrap:pretty}
+  .work-item p,.caplist p,.node p{font-size:16.5px;line-height:1.68;color:#bcc7d6}
   .hero .btn,.hero .ghost{font-size:12.5px;letter-spacing:.06em}
-  h1{letter-spacing:-.045em}
+  h1{letter-spacing:-.05em}
 
   @media (max-height:820px){
     .hero{min-height:auto;padding-top:clamp(78px,9vh,104px);padding-bottom:clamp(20px,3vh,32px)}
@@ -1611,7 +1611,7 @@
 <section class="band path" id="path">
   <div class="wrap">
     <span class="label rv">Path</span>
-    <h2 class="rv d1">From a delusional guy to realistic software</h2>
+    <h2 class="rv d1">From imagination to reality.</h2>
     <p class="intro rv d1">No computer science degree. I started in 2023 building accounting tools, moved into ERP systems and interfaces, and now spend my days wiring AI into software that has to hold up.</p>
     <div class="track rv">
       <svg class="curve" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true">
@@ -2435,7 +2435,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js?v=20261231i').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261231k').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,
