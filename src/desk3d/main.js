@@ -81,7 +81,7 @@ export async function init(opts) {
 
   /* ?fps=1 shows a small readout of the measured frame rate, for a real device */
   const fpsOn = /[?&]fps=1/.test(location.search);
-  let fpsEl = null, fpsAcc = 0, fpsN = 0, fpsT = 0;
+  let fpsEl = null, fpsN = 0, fpsLast = 0;
   if (fpsOn) {
     fpsEl = document.createElement('div');
     fpsEl.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:99999;background:rgba(0,0,0,.72);color:#5cf07a;' +
@@ -106,11 +106,14 @@ export async function init(opts) {
     scene.render();
 
     if (fpsOn && fpsEl) {
-      fpsAcc += dt; fpsN++; fpsT += dt;
-      if (fpsT >= 1) {
-        const fps = fpsN / fpsAcc;
-        fpsEl.textContent = 'fps ' + fps.toFixed(0) + ' · ' + (1000 / Math.max(1e-3, fps)).toFixed(1) + 'ms';
-        fpsAcc = 0; fpsN = 0; fpsT = 0;
+      /* real elapsed time, not the clamped simulation dt, so slow frames read honestly */
+      if (!fpsLast) fpsLast = now;
+      fpsN++;
+      const span = now - fpsLast;
+      if (span >= 1000) {
+        const fps = (fpsN - 1) * 1000 / span;
+        fpsEl.textContent = 'fps ' + fps.toFixed(0) + ' · ' + (span / Math.max(1, fpsN - 1)).toFixed(1) + 'ms';
+        fpsN = 0; fpsLast = now;
       }
     }
 
