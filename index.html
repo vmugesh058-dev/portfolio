@@ -1326,7 +1326,7 @@
     <div class="stage">
       <span class="halo"></span><span class="rim"></span>
       <!-- Portrait: assets/portrait.jpg, 3:4, graded to sit on the page. Replace that one file to swap the photo. -->
-      <img id="portraitImg" src="assets/portrait.webp" srcset="assets/portrait-1x.webp 1x, assets/portrait.webp 2x" alt="Portrait of Mugesh Venkadesh" onerror="this.style.display='none'">
+      <img id="portraitImg" src="assets/portrait.webp" alt="Portrait of Mugesh Venkadesh" onerror="this.style.display='none'">
       <div class="ph" id="portraitPlaceholder">
         <svg viewBox="0 0 420 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
@@ -1751,7 +1751,7 @@
   function add(scene){
     if(scene.querySelector('img.s3d')) { fit(scene); return; }
     var img=document.createElement('img');
-    img.className='s3d'; img.alt=''; img.decoding='async'; img.srcset='assets/plate-1x.webp 1x, assets/plate.webp 2x'; img.src=PLATE;
+    img.className='s3d'; img.alt=''; img.decoding='async'; img.src=PLATE;
     scene.insertBefore(img, scene.firstChild);
     plates.push(scene);
     if(window.ResizeObserver){
