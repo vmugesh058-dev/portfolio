@@ -3,7 +3,7 @@
    is larger so the screen stays sharp when the monitor is big on a desktop. */
 
 const WIDE = { w: 1200, h: 750 };
-let Z = 1.3;   /* type scale: the monitor is small in frame, so the app reads big */
+let Z = 1.85;   /* type scale: the monitor is small in frame, so the app reads big */
 const NARROW = { w: 660, h: 412 };
 const DPR = Math.min(2, Math.max(1.5, (typeof window !== 'undefined' && window.devicePixelRatio) || 1));
 
@@ -85,7 +85,7 @@ function cell(v) {
 export class Screen {
   constructor(compact) {
     this.compact = !!compact;
-    Z = this.compact ? 1 : 1.3;
+    Z = this.compact ? 1.4 : 1.85;
     this.W = this.compact ? NARROW.w : WIDE.w;
     this.H = this.compact ? NARROW.h : WIDE.h;
     this.canvas = document.createElement('canvas');
@@ -104,7 +104,7 @@ export class Screen {
 
   setCompact(c) {
     this.compact = !!c;
-    Z = this.compact ? 1 : 1.3;
+    Z = this.compact ? 1.4 : 1.85;
     this.W = this.compact ? NARROW.w : WIDE.w;
     this.H = this.compact ? NARROW.h : WIDE.h;
     this.canvas.width = Math.round(this.W * DPR);
