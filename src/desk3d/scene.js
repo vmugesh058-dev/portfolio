@@ -283,7 +283,9 @@ export class DeskScene {
     box(18, 0.3, 14, track(new T.MeshStandardMaterial({ color: 0x2c1c11, roughness: 0.9 })), 0, -2, 2);
     for (let i = 0; i < 6; i++) box(0.3, 9, 0.35, wood, -7.7 + i * 0.55, 15, -2.1);
     box(14.6, 0.45, 5, wood, 0, 3, 0.3);
-    [-6.3, 6.3].forEach(x => box(1, 4.8, 4, dark, x, 0.4, 0));
+    /* the desk's end panels: same wood, tinted down so they stop reading as pale slabs */
+    const endPanel = track(new T.MeshStandardMaterial({ map: darkTex, color: 0x6a5240, roughness: 0.9, metalness: 0.02 }));
+    [-6.3, 6.3].forEach(x => box(1, 4.8, 4, endPanel, x, 0.4, 0));
     box(10, 0.3, 1.8, wood, 0, 4.2, -1);
     [-4.6, 0, 4.6].forEach(x => box(0.3, 0.9, 1.5, dark, x, 3.65, -1));
     box(9.5, 0.06, 2.7, track(new T.MeshStandardMaterial({ color: 0x33302d, roughness: 0.95 })), 0.2, 3.27, 1.2);
