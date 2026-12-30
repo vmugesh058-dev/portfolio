@@ -76,18 +76,39 @@ function subject(name, scene) {
     const cup = new T.Mesh(new T.CylinderGeometry(1.1, 0.95, 1.7, 24), new T.MeshStandardMaterial({ color: 0xf0e6d6, roughness: 0.85 }));
     cup.position.set(-3.4, 0.85, 1.2); add(cup);
   } else if (name === 'controlroom') {
-    /* the tower: stacked floor plates with lit windows */
-    const lit = cv(256, 64, (c, w, h) => {
-      c.fillStyle = '#101820'; c.fillRect(0, 0, w, h);
-      for (let i = 0; i < 26; i++) { c.fillStyle = i % 4 ? '#ffd08a' : '#8fb8ff'; c.fillRect(6 + i * 9.6, 22, 5, 14); }
+    /* a place, not a prop: a plinth, the tower on it, desks around it, figures at work */
+    const floor = new T.Mesh(new T.BoxGeometry(30, 0.4, 22), new T.MeshStandardMaterial({ color: 0x2b2118, roughness: 0.95 }));
+    floor.position.set(0, -0.2, 0); add(floor);
+    const plinth = new T.Mesh(new T.BoxGeometry(9, 0.5, 9), new T.MeshStandardMaterial({ color: 0x3a2a1c, roughness: 0.85 }));
+    plinth.position.set(0, 0.25, 0); add(plinth);
+    const lit = cv(256, 40, (c, w, h) => {
+      c.fillStyle = '#0f1720'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 30; i++) { c.fillStyle = i % 5 ? '#ffcf8a' : '#8fb8ff'; c.fillRect(5 + i * 8.4, 12, 5, 18); }
     });
-    for (let f = 0; f < 11; f++) {
-      const w = 6.4 - f * 0.18;
-      const floor = new T.Mesh(new T.BoxGeometry(w, 0.34, w), new T.MeshStandardMaterial({ color: 0x2b3440, roughness: 0.7 }));
-      floor.position.set(0, 0.4 + f * 0.62, 0); add(floor);
-      const band = new T.Mesh(new T.PlaneGeometry(w * 0.96, 0.34), new T.MeshBasicMaterial({ map: lit, toneMapped: false }));
-      band.position.set(0, 0.4 + f * 0.62, w / 2 + 0.01); add(band);
+    for (let f = 0; f < 12; f++) {
+      const w = 5.2 - f * 0.14;
+      const floorSlab = new T.Mesh(new T.BoxGeometry(w, 0.26, w), new T.MeshStandardMaterial({ color: 0x323a46, roughness: 0.65 }));
+      floorSlab.position.set(0, 0.6 + f * 0.52, 0); add(floorSlab);
+      for (const [dx, dz, ry] of [[0, w / 2 + 0.02, 0], [0, -w / 2 - 0.02, Math.PI], [w / 2 + 0.02, 0, Math.PI / 2], [-w / 2 - 0.02, 0, -Math.PI / 2]]) {
+        const band = new T.Mesh(new T.PlaneGeometry(w * 0.94, 0.26), new T.MeshBasicMaterial({ map: lit, toneMapped: false }));
+        band.position.set(dx, 0.6 + f * 0.52, dz); band.rotation.y = ry; add(band);
+      }
     }
+    /* desks and figures around the plinth */
+    const wood = new T.MeshStandardMaterial({ color: 0x4a3320, roughness: 0.85 });
+    const skin = new T.MeshStandardMaterial({ color: 0xe8cfae, roughness: 0.7 });
+    const cloth = [0x6b7f9e, 0x8a5f4a, 0x5f7a63, 0x7a6b8e];
+    const spots = [[-8, 2.5], [-7, -3], [7.5, 3], [8, -2.5], [-1.5, 7.5], [2, -7.5]];
+    spots.forEach(([x, z], i) => {
+      const d = new T.Mesh(new T.BoxGeometry(2.6, 0.18, 1.5), wood);
+      d.position.set(x, 1.5, z); d.rotation.y = Math.atan2(-x, -z); add(d);
+      const leg = new T.Mesh(new T.BoxGeometry(0.18, 1.5, 0.18), wood);
+      leg.position.set(x, 0.75, z); add(leg);
+      const body = new T.Mesh(new T.CylinderGeometry(0.42, 0.5, 1.5, 12), new T.MeshStandardMaterial({ color: cloth[i % cloth.length], roughness: 0.8 }));
+      body.position.set(x, 2.35, z + 1.1); add(body);
+      const head = new T.Mesh(new T.SphereGeometry(0.36, 16, 12), skin);
+      head.position.set(x, 3.3, z + 1.1); add(head);
+    });
   } else if (name === 'design') {
     const s = paper(sheetTex('wire'), 7, 9); s.rotation.x = -Math.PI / 2 + 0.12; s.position.set(0, 0.06, 0); add(s);
     const pencil = new T.Mesh(new T.CylinderGeometry(0.11, 0.11, 5.2, 12), new T.MeshStandardMaterial({ color: 0xd9a34a, roughness: 0.6 }));
@@ -128,7 +149,7 @@ function subject(name, scene) {
 
 const CAM = {
   assistant: { p: [1.4, 6.6, 7.6], t: [-0.4, 0.6, 0], fov: 32 },
-  controlroom: { p: [8.6, 7.2, 11.6], t: [0, 3.4, 0], fov: 30 },
+  controlroom: { p: [13.5, 9.5, 17.5], t: [0, 3.2, 0], fov: 34 },
   design: { p: [0.8, 9.2, 5.6], t: [0, 0.2, 0.6], fov: 36 },
   automation: { p: [6.2, 6.9, 8.8], t: [0.2, 0.4, 0.2], fov: 32 },
   accounting: { p: [5.4, 7.4, 7.8], t: [-0.4, 0.4, 0], fov: 32 },
