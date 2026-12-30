@@ -360,6 +360,7 @@ export class DeskScene {
     D.push(this.screenMat.map);
     const screenGeo = new T.PlaneGeometry(6.8, 4.25);
     const screenMesh = new T.Mesh(screenGeo, this.screenMat);
+    this.screenMesh = screenMesh;
     screenMesh.position.set(0, 6.9, -1.46);
     screenMesh.castShadow = false;
     screenMesh.receiveShadow = false;
@@ -611,6 +612,25 @@ export class DeskScene {
 
   render() {
     this.renderer.render(this.scene, this.camera);
+  }
+
+  /* where the monitor's screen lands in the rendered frame, as 0..1 fractions */
+  screenQuad() {
+    const m = this.screenMesh;
+    if (!m) return null;
+    m.updateWorldMatrix(true, false);
+    m.geometry.computeBoundingBox();
+    const bb = m.geometry.boundingBox;
+    const v = new THREE.Vector3();
+    let x0 = 1, x1 = 0, y0 = 1, y1 = 0;
+    for (let i = 0; i < 8; i++) {
+      v.set(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y, i & 4 ? bb.max.z : bb.min.z);
+      v.applyMatrix4(m.matrixWorld).project(this.camera);
+      const px = v.x * 0.5 + 0.5, py = -v.y * 0.5 + 0.5;
+      x0 = Math.min(x0, px); x1 = Math.max(x1, px);
+      y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+    }
+    return { x0: +x0.toFixed(4), x1: +x1.toFixed(4), y0: +y0.toFixed(4), y1: +y1.toFixed(4) };
   }
 
   stats() {

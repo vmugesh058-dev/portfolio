@@ -188,6 +188,7 @@ export async function init(opts) {
     },
     probe(nx, ny) { return scene.probe(nx, ny); },
     stats() { return scene.stats(); },
+    screenQuad() { return scene.screenQuad(); },
     tickClock() {
       const t = hhmm();
       const views = (opts.panel && opts.panel.views) || [];

@@ -1783,7 +1783,7 @@
    live DOM screen is laid inside it and the plate is scaled around that. */
 (function(){
   var PLATE='assets/plate.webp';
-  var QX0=0.3083,QX1=0.7356,QY0=0.2567,QY1=0.7295,PW=1800,PH=1013;
+  var QX0=0.4389,QX1=0.7073,QY0=0.4058,QY1=0.6543,PW=1800,PH=1280;
   var plates=[];
   /* screen content can be taller than the quad at narrow widths: scale it inside the box
      instead of letting it clip at the bezel */
@@ -1838,7 +1838,7 @@
        desk reading at the weight it has on the capability rows */
     var zoom=scene.closest('.pp')?(innerWidth<=520?1.22:1.38):1;
     /* plate covers the scene box, anchored bottom-centre so the desk stays in frame */
-    var sc=Math.max(cr.width/PW, cr.height/PH)*zoom;
+    var sc=Math.max(cr.width/PW, cr.height/PH)*zoom*1.006;   /* tiny overscan so no seam shows at the edge */
     var W=PW*sc, H=PH*sc;
     var ox=cr.width/2-((QX0+QX1)/2)*W, oy=cr.height/2-((QY0+QY1)/2)*H;
     img.style.width=W+'px'; img.style.height=H+'px';
@@ -1863,7 +1863,9 @@
   function add(scene){
     if(scene.querySelector('img.s3d')) { fit(scene); return; }
     var img=document.createElement('img');
-    img.className='s3d'; img.alt=''; img.decoding='async'; img.src=PLATE;
+    img.className='s3d'; img.alt=''; img.decoding='async'; img.loading='lazy'; img.src=PLATE;
+    /* a browser without webp still gets the scene, as a jpeg */
+    img.addEventListener('error',function(){ if(img.src.indexOf('.jpg')<0) img.src='assets/plate.jpg'; });
     scene.insertBefore(img, scene.firstChild);
     plates.push(scene);
     if(window.ResizeObserver){
@@ -2307,6 +2309,63 @@
     ]
   };
 
+  /* the capabilities should not all be the same length: each row gets its own count,
+     the extra features are real ones, and neighbours never match */
+  var EXTRA = {
+    evie: [
+      ['Voice notes and files', 'A voice note becomes text, and the file it came from stays on the row. Tamil and English in the same note are fine.',
+        { head:'Voice notes', sub:'3 kept', tag:'0:06', kind:'list',
+          rows:[['1','Fuel receipt, 6 seconds','read'],['2','Parking slip, 11 seconds','read'],['3','Handwritten note, 20 seconds','read']] }]
+    ],
+    board: [
+      ['Shifts and rotas', 'Agents change floors on a rota the building generates. Nobody moves them by hand at the start of a day.',
+        { head:'Shifts', sub:'Rota, week 12', tag:'74 agents', kind:'table', cols:['Agent','Floor','Shift'], num:[1],
+          rows:[['A-014','7','morning'],['A-031','3','evening'],['A-052','11','night'],['A-067','2','morning'],['A-073','9','evening']] }],
+      ['Seed and rebuild', 'The whole tower comes from one seed number. Change it, and the floors, desks and routes rebuild together.',
+        { head:'Seed', sub:'Tower 07', tag:'one number', kind:'cards',
+          cards:[['21','floors from seed 4417'],['74','desks placed'],['1 km²','city block'],['0','assets modelled by hand']] }]
+    ],
+    auto: [
+      ['Retries and failures', 'A failed read is retried on the same page. If it fails twice the row is held, and a person is told which field broke.',
+        { head:'Retries', sub:'Today', tag:'4 held', kind:'log',
+          log:[['09:12','run 311: 31 rows posted'],['09:31','row 12 retried, blurred scan'],['09:33','row 12 held, field: total'],['09:40','run 312: 29 posted, 2 held']] }],
+      ['The sheet it writes', 'Rows land in a sheet the team already opens, with the file name and the page kept beside each one.',
+        { head:'Sheet', sub:'Bills, Dec', tag:'31 rows', kind:'table', cols:['Date','Vendor','Amount','Source'], num:[2],
+          rows:[['27 Dec','Bharat Fuels','84.00','p1'],['26 Dec','Falcon Supply','234.00','p2'],['24 Dec','City Utilities','198.50','p1'],['21 Dec','Deccan Auto','2,290.00','p4']] }],
+      ['Who it tells', 'When a run holds a row or misses a total, the person who owns that supplier hears about it that morning.',
+        { head:'Notices', sub:'Who hears what', tag:'3 rules', kind:'list',
+          rows:[['1','Held rows go to the buyer','same day'],['2','Missed totals go to finance','09:00'],['3','Everything else stays in the log','silent']] }]
+    ],
+    acct: [
+      ['Month close', 'The month closes when every bill has a status and every bank line is matched or explained. What is left is the close.',
+        { head:'Close', sub:'December', tag:'4 open', kind:'report', kpis:[['Bills','31'],['Matched','28'],['Open','3']],
+          bars:[92,88,95,90,97,94,99,96,98,97,99,98] }]
+    ],
+    orch: [
+      ['Triggers', 'A run starts on a schedule, a new file, or a message. The trigger is one line, so it is easy to see what started what.',
+        { head:'Triggers', sub:'3 active', tag:'all runs', kind:'list',
+          rows:[['1','Every weekday, 08:00','31 runs'],['2','A file lands in the folder','212 runs'],['3','A message from the buyer','69 runs']] }],
+      ['Retries', 'A step that fails is retried twice with the same input before the run stops. The third failure is the one a person sees.',
+        { head:'Retries', sub:'Policy', tag:'2 tries', kind:'cards',
+          cards:[['2','retries before it stops'],['30s','between tries'],['1','person told'],['0','silent failures']] }],
+      ['Costs per run', 'Every run carries what it spent: tokens, minutes, and the calls it made to other systems, so a cheap run stays cheap.',
+        { head:'Cost', sub:'This week', tag:'312 runs', kind:'table', cols:['Run','Steps','Cost'], num:[1,2],
+          rows:[['311','14','0.42'],['312','12','0.38'],['313','21','0.71'],['314','9','0.29']] }],
+      ['Who gets told', 'Each run ends with one line to one person: what it did, what it held, and what still needs a decision.',
+        { head:'The note', sub:'End of run', tag:'one line', kind:'chat',
+          bubbles:[['ai','31 bills posted, 2 held for a missing vendor code.'],['me','Send the held ones to Priya.'],['ai','Sent, with the scans attached.']] }]
+    ]
+  };
+  Object.keys(EXTRA).forEach(function(k){
+    var pg = null;
+    PAGES.forEach(function(x){ if (x.key === k) pg = x; });
+    if (!PV[k]) PV[k] = [];
+    EXTRA[k].forEach(function(e){
+      if (pg) { pg.labels.push(e[0]); pg.desc.push(e[1]); }
+      PV[k].push(e[2]);
+    });
+  });
+
   function renderPV(v){
     var h = '<div class="pv-top"><b>' + v.head + '</b><i>' + (v.sub || '') + '</i><u>' + (v.tag || '') + '</u></div><div class="pv-body">';
     if (v.kind === 'table'){
@@ -2376,7 +2435,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js?v=20261231f').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261231i').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,
