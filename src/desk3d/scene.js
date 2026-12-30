@@ -530,6 +530,12 @@ export class DeskScene {
     if (this.clockTex) { this.clockTex.needsUpdate = true; }
   }
 
+  /* for the row stills: the monitor goes dark so a sliver of it never carries
+     readable text in an image that is not the assistant row */
+  dimScreen(on) {
+    if (this.screenMat) this.screenMat.color.set(on ? 0x10141c : 0xffffff);
+  }
+
   setScreenTextureDirty() {
     this.screenMat.map.needsUpdate = true;
   }

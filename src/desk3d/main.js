@@ -197,6 +197,7 @@ export async function init(opts) {
       if (changed) { screen.dirty = true; screen.setView(index, true); scene.setScreenTextureDirty(); }
       scene.tickClock();
     },
+    dimScreen(on) { scene.dimScreen(on); },
     setCam(o) { scene.override = o; scene.setSize(host.clientWidth, host.clientHeight, pr); },
     get index() { return index; },
     canvas

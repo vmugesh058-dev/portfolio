@@ -2498,7 +2498,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js?v=20261232h').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261232i').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,
