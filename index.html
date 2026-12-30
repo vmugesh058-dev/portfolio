@@ -1484,7 +1484,7 @@
     <h2 class="rv d1">What I build</h2>
     <ol class="caplist rv">
       <li class="split" style="--i:0" id="c-evie">
-        <span class="idx">01 &middot; 2025</span>
+        <span class="idx">01</span>
         <div><h3>Personal AI Assistant</h3>
         <p>An Android assistant: chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets. Six tabs, from v0.1 to 1.20.190 across 215 builds.</p></div>
       
@@ -1624,8 +1624,8 @@
       </svg>
       <div class="node rv"><span class="dot"></span><span class="yr">2023</span><div><h3>Accounting Software and Solutions</h3></div></div>
       <div class="node rv"><span class="dot"></span><span class="yr">2024</span><div><h3>ERP Software</h3></div></div>
-      <div class="node rv"><span class="dot"></span><span class="yr">2025</span><div><h3>UI/UX Design</h3></div></div>
-      <div class="node rv"><span class="dot"></span><span class="yr">2026</span><div><h3>Personal AI Assistant, Multi Agent Control Room, AI Automation, AI Orchestration</h3><p>v0.1 of the assistant shipped in September; 215 builds later it sits at 1.20.190. The Multi Agent Control Room office is still being built. This is where the work is now.</p></div></div>
+      <div class="node rv"><span class="dot"></span><span class="yr">2025</span><div><h3>UI/UX Design, Personal AI Assistant</h3></div></div>
+      <div class="node rv"><span class="dot"></span><span class="yr">2026</span><div><h3>Multi Agent Control Room, AI Automation, AI Orchestration</h3></div></div>
     </div>
 
     <figure class="kural rv">
@@ -1893,7 +1893,7 @@
 </script>
 <div id="tpl" hidden aria-hidden="true"><article class="work-item" id="tpl-evie">
       <div class="rv stg">
-        <span class="idx">01 / ANDROID &middot; UI/UX <span class="state">Shipped</span></span>
+        <span class="idx">01 / ANDROID <span class="state">Shipped</span></span>
         <h2>Personal AI Assistant</h2>
         <p>Chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets. Six tabs, from v0.1 to 1.20.190 across 215 builds, each release passing more than a thousand automated checks first.</p>
         <ul class="feats">
@@ -2095,7 +2095,7 @@
      Project pages: built once from a source scene, opened with a FLIP
      --------------------------------------------------------------- */
   var PAGES = [
-    { key: 'evie',  source: '#tpl-evie', kicker: '01 / Android / UI/UX / Shipped', title: 'Personal AI Assistant',
+    { key: 'evie',  source: '#tpl-evie', kicker: '01 / Android / Shipped', title: 'Personal AI Assistant',
       line: 'An assistant on Android: chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets.',
       desc: ["One thread for typing and talking. Ask in English or Tamil, interrupt it mid-answer, and the reply carries on from where you stopped.", "It reads the pages itself and keeps the sources. Every answer arrives with the links and the date each one was read.", "It opens my own Drive and Sheets and writes into them. A bill becomes a row, with the file it came from still attached.", "Chat, voice, research, sheets, drive and notes live in one app. Switching tabs never starts the conversation over."],
       labels: ['Chat and two-way voice', 'Web research', 'Drive and Sheets connectors', 'Six tabs, one app'] },
@@ -2435,7 +2435,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js?v=20261231n').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261231p').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,
