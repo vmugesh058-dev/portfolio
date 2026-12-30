@@ -1,7 +1,7 @@
 /* Entry for the lazy-loaded 3D chunk: one renderer, one scene, mounted into a
    host element, driven by the panel that is open. */
 
-import { Screen } from './ui.js';
+import { Screen, hhmm } from './ui.js';
 import { DeskScene } from './scene.js';
 
 let fontsPromise = null;
@@ -116,6 +116,7 @@ export async function init(opts) {
 
   function setPanel(panel) {
     opts.panel = panel;
+    ((panel && panel.views) || []).forEach(v => { if (v && v.clock) v.tag = hhmm(); });
     index = 0;
     advanceTimer = 0;
     screen.setPanel(panel);
@@ -150,7 +151,7 @@ export async function init(opts) {
   scene.render();
   visible = false;
 
-  return {
+  const api = {
     ok: true, show, hide, setView, setPanel, setCompact, destroy,
     setHost(el) {
       if (!el) return;
@@ -159,10 +160,22 @@ export async function init(opts) {
       if (ro) { ro.disconnect(); ro.observe(host); }
       sizeTo();
     },
+    probe(nx, ny) { return scene.probe(nx, ny); },
+    tickClock() {
+      const t = hhmm();
+      const views = (opts.panel && opts.panel.views) || [];
+      let changed = false;
+      views.forEach(v => { if (v && v.clock) { v.tag = t; changed = true; } });
+      if (changed) { screen.dirty = true; screen.setView(index, true); }
+      scene.setScreenTextureDirty();
+      scene.tickClock();
+    },
     setCam(o) { scene.override = o; scene.setSize(host.clientWidth, host.clientHeight, pr); },
     get index() { return index; },
     canvas
   };
+  if (window.__DESK_DEBUG) window.__desk = api;
+  return api;
 
   function setCompact(c) {
     if (c === compact) return;

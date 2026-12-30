@@ -82,6 +82,13 @@ function cell(v) {
   return { text: text, tone: m ? TONES[m[1]] : null };
 }
 
+
+/* the real local time, same format the scene already used */
+export const hhmm = () => {
+  const d = new Date();
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+};
+
 export class Screen {
   constructor(compact) {
     this.compact = !!compact;
@@ -256,7 +263,7 @@ export class Screen {
     ctx.fillStyle = C.green;
     ctx.beginPath(); ctx.arc(px + 17, 38, 5, 0, Math.PI * 2); ctx.fill();
     txt(ctx, label, px + 32, 45, { size: 17, weight: 600, mono: true, color: C.green });
-    txt(ctx, '21:48', px - 26, 44, { size: 21, weight: 500, mono: true, color: C.faint, align: 'right' });
+    txt(ctx, hhmm(), px - 36, 44, { size: 21, weight: 500, mono: true, color: C.faint, align: 'right' });
   }
 
   rail(ctx, panel) {

@@ -74,6 +74,11 @@ function map(canvas, rx, ry) {
 }
 
 /* -------------------------------------------------------------------- scene */
+const clockText = () => {
+  const d = new Date();
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+};
+
 export class DeskScene {
   constructor(screenCanvas) {
     this.screenCanvas = screenCanvas;
@@ -257,8 +262,9 @@ export class DeskScene {
     const clock = tex(256, 80, c => {
       c.fillStyle = '#0c0c0c'; c.fillRect(0, 0, 256, 80);
       c.fillStyle = '#fff'; c.font = '56px ui-monospace, monospace'; c.textAlign = 'center';
-      c.fillText('21:48', 128, 60);
+      c.fillText(clockText(), 128, 60);
     }, false);
+    this.clockTex = clock;
 
     /* ---- room, desk, chair (his layout) ---- */
     box(16, 22, 0.4, wall, 0, 9, -2.4);
@@ -457,6 +463,33 @@ export class DeskScene {
     const fill = new T.PointLight(0xffcfa4, 6, 18, 2);
     fill.position.set(0.6, 8.2, 7.5);
     S.add(fill);
+  }
+
+  /* what is actually under a point of the frame: name, position, material colour */
+  probe(nx, ny) {
+    const T = THREE;
+    const rc = new T.Raycaster();
+    rc.setFromCamera(new T.Vector2(nx, ny), this.camera);
+    const hits = rc.intersectObjects(this.scene.children, true);
+    return hits.slice(0, 6).map(h => ({
+      name: h.object.name || '(unnamed)',
+      geo: h.object.geometry && h.object.geometry.type,
+      pos: h.object.position.toArray().map(n => +n.toFixed(2)),
+      scale: h.object.scale.toArray().map(n => +n.toFixed(2)),
+      color: h.object.material && h.object.material.color ? '#' + h.object.material.color.getHexString() : null,
+      dist: +h.distance.toFixed(2)
+    }));
+  }
+
+  /* once a minute: repaint just the little desk clock, not the whole screen */
+  tickClock() {
+    const t = this.clockTex;
+    if (!t || !t.image || !t.image.getContext) return;
+    const c = t.image.getContext('2d');
+    c.fillStyle = '#0c0c0c'; c.fillRect(0, 0, 256, 80);
+    c.fillStyle = '#fff'; c.font = '56px ui-monospace, monospace'; c.textAlign = 'center';
+    c.fillText(clockText(), 128, 60);
+    t.needsUpdate = true;
   }
 
   setScreenTextureDirty() {

@@ -2161,7 +2161,7 @@
              ['4','291 posted, 0 failed']] }
     ],
     evie: [
-      { head:'EVIE', sub:'Chat · Tamil + English', tag:'09:41', kind:'chat',
+      { head:'EVIE', sub:'Chat · Tamil + English', tag:'09:41', clock:true, kind:'chat',
         bubbles:[['me','Log the fuel bill from today.'],
                  ['ai','Read it. $84.00, VAT 4.00.'],
                  ['me','Add it to December.'],
@@ -2334,6 +2334,16 @@
 /* one desk scene for the whole site: a single WebGL context, moved into
    whichever panel is open, its screen driven by that panel's own list */
 var DESK = { d: null, load: null, page: null };
+/* every clock on screen reads the real local time and ticks once a minute */
+function liveHHMM(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+function tickClocks(){
+  var t = liveHHMM();
+  var bars = document.querySelectorAll('.p-top > span:first-child');
+  for (var i=0;i<bars.length;i++) if (/^\d{1,2}:\d{2}$/.test(bars[i].textContent.trim())) bars[i].textContent = t;
+  if (DESK.d && DESK.d.tickClock) DESK.d.tickClock();
+}
+tickClocks();
+(function(){ var ms = (60 - new Date().getSeconds()) * 1000 + 60; setTimeout(function(){ tickClocks(); setInterval(tickClocks, 60000); }, ms); })();
 function deskFor(page, cfg, feats, views){
   var host = page.querySelector('.pp3d-host');
   function attach(d){
