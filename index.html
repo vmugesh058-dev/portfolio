@@ -1294,6 +1294,61 @@
   #c-uiux .scene table.mk tbody tr:nth-child(n+6),
   #c-auto .scene table.mk tbody tr:nth-child(n+4),
   #c-accounting .scene table.mk tbody tr:nth-child(n+6){display:none}
+
+  /* ---------- project panel screen views (drawn as DOM, 1:1 with the quad) ---------- */
+  .pv{position:absolute;inset:0;background:#fff;color:#1b2739;font-family:var(--mono);
+      font-size:11px;line-height:1.35;overflow:hidden;display:flex;flex-direction:column}
+  .pv *{box-sizing:border-box}
+  .pv .pv-top{display:flex;align-items:center;gap:10px;padding:7px 10px 6px;background:#f6f8fc;border-bottom:1px solid #e4eaf4}
+  .pv .pv-top b{font-family:var(--sans,'Inter',sans-serif);font-size:12px;font-weight:600;color:#101d33;letter-spacing:0}
+  .pv .pv-top i{font-style:normal;font-size:9.5px;color:#74839a;letter-spacing:.06em;text-transform:uppercase}
+  .pv .pv-top u{margin-left:auto;text-decoration:none;font-size:9.5px;color:#1f5fd0;letter-spacing:.06em}
+  .pv .pv-body{flex:1;min-height:0;padding:8px 10px;overflow:hidden}
+  .pv table{width:100%;border-collapse:collapse;font-size:10.5px}
+  .pv th{text-align:left;font-weight:500;font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:#7b879c;
+         padding:3px 5px;border-bottom:1px solid #e4eaf4;background:#fbfcfe}
+  .pv td{padding:3px 5px;border-bottom:1px solid #eef2f8;color:#22304a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pv td.num,.pv th.num{text-align:right}
+  .pv .ok{color:#0f7a45}.pv .warn{color:#9a6206}.pv .bad{color:#b03a2e}.pv .blue{color:#1f5fd0}
+  .pv .pill{display:inline-block;padding:1px 6px;border-radius:20px;font-size:9px;letter-spacing:.04em}
+  .pv .pill.g{background:#e7f6ee;color:#0f7a45}.pv .pill.a{background:#fdf1dc;color:#9a6206}
+  .pv .pill.b{background:#e8f0ff;color:#1f5fd0}.pv .pill.r{background:#fdeae7;color:#b03a2e}
+  .pv .bub{max-width:86%;padding:6px 9px;border-radius:10px;font-size:11px;line-height:1.4;margin-bottom:6px;border:1px solid #e4eaf3}
+  .pv .bub.me{margin-left:auto;background:#e8f0ff;border-color:#d7e4ff;color:#12203a}
+  .pv .bub.ai{background:#fff;color:#2b3852}
+  .pv .row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eef2f8;font-size:10.5px}
+  .pv .row:last-child{border-bottom:0}
+  .pv .row b{font-weight:600;color:#101d33}
+  .pv .row .r{margin-left:auto;color:#5f6f87}
+  .pv .kpi{display:flex;gap:10px;margin-bottom:8px}
+  .pv .kpi div{flex:1;border:1px solid #e4eaf4;border-radius:6px;padding:7px 8px;background:#fbfcfe}
+  .pv .kpi span{display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#7b879c}
+  .pv .kpi b{font-family:var(--sans,'Inter',sans-serif);font-size:15px;font-weight:600;color:#101d33}
+  .pv .bars{display:flex;align-items:flex-end;gap:6px;height:70px;padding-top:4px}
+  .pv .bars i{flex:1;background:#cfe0ff;border-radius:2px 2px 0 0;position:relative}
+  .pv .bars i.hi{background:#1f5fd0}
+  .pv .fl{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .pv .fl .nd{border:1px solid #d7e4ff;background:#f4f8ff;color:#12203a;border-radius:6px;padding:5px 8px;font-size:10.5px;font-weight:600}
+  .pv .fl .nd small{display:block;font-weight:400;color:#74839a;font-size:9px;letter-spacing:.02em}
+  .pv .fl .ar{color:#9fb0c8;font-size:11px}
+  .pv .fld{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #eef2f8;font-size:10.5px}
+  .pv .fld span{width:78px;color:#7b879c;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+  .pv .fld b{font-weight:500;color:#1b2739}
+  .pv .fld .box{flex:1;border:1px solid #dde5f0;border-radius:4px;padding:3px 6px;background:#fff;color:#12203a}
+  .pv .lg{font-size:10px;line-height:1.6;color:#2b3852}
+  .pv .lg s{text-decoration:none;color:#93a1b6;margin-right:7px}
+  .pv .cards{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .pv .cards div{border:1px solid #e4eaf4;border-radius:6px;padding:6px 8px;background:#fbfcfe}
+  .pv .cards b{display:block;font-size:10.5px;color:#101d33;font-weight:600}
+  .pv .cards small{color:#74839a;font-size:9px;letter-spacing:.03em}
+  .pv .steps{display:flex;gap:6px;margin-bottom:8px}
+  .pv .steps div{flex:1;border-top:3px solid #dbe6f5;padding-top:5px;font-size:9.5px;color:#7b879c;letter-spacing:.04em}
+  .pv .steps div.done{border-top-color:#0f7a45;color:#0f7a45}
+  .pv .steps div.now{border-top-color:#1f5fd0;color:#1f5fd0}
+  .pp-feats li{padding:0}
+  .pp-feats li button{display:flex;gap:12px;align-items:baseline;width:100%;padding:13px 0;background:none;border:0;
+      color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .pp-feats li button:focus-visible{outline:2px solid #4d82ff;outline-offset:3px;border-radius:2px}
 </style>
 </head>
 <body>
@@ -1724,7 +1779,7 @@
     if(!cr.width||!cr.height) return;
     /* project pages give the plate more room, so walk the crop in a little and keep the
        desk reading at the weight it has on the capability rows */
-    var zoom=scene.closest('.pp')?(innerWidth<=520?1.0:1.14):1;
+    var zoom=scene.closest('.pp')?(innerWidth<=520?1.22:1.38):1;
     /* plate covers the scene box, anchored bottom-centre so the desk stays in frame */
     var sc=Math.max(cr.width/PW, cr.height/PH)*zoom;
     var W=PW*sc, H=PH*sc;
@@ -2022,6 +2077,205 @@
   });
 }
 
+
+  /* ---------------------------------------------------------------
+     Panel screens: four drawn views per panel, driven by its own list
+     --------------------------------------------------------------- */
+  var PV = {
+    erp: [
+      { head:'Bills', sub:'Dec 2026', tag:'4 of 31', kind:'table',
+        cols:['Code','Item','Qty','Unit','Amount'], num:[2,4],
+        rows:[['FL-10','Diesel filter','12','86.00','1,032.00'],
+              ['BR-04','Brake pads','8','248.00','1,984.00'],
+              ['OL-05','Engine oil 5L','18','132.50','2,385.00'],
+              ['TY-17','Tyre 195/65','4','418.00','1,672.00'],
+              ['AF-01','Air filter','21','94.00','1,974.00'],
+              ['CL-06','Coolant 4L','14','62.00','868.00']] },
+      { head:'New bill', sub:'Accounts payable', tag:'Unsaved', kind:'form',
+        fields:[['Vendor','Gulf Fuels LLC'],['Date','27 Dec 2026'],['Ref','INV-88412'],
+                ['Line 1','Diesel filter  FL-10   x12'],['Tax','5% VAT  85.60'],
+                ['Total','1,797.60 AED'],['Posted to','1102 · Trade payables']] },
+      { head:'Reports', sub:'Quarter to date', tag:'Oct - Dec', kind:'report',
+        kpis:[['Revenue','412.8k'],['Costs','268.4k'],['Margin','35%']],
+        bars:[62,58,71,66,74,69,81,77,88,84,91,86] },
+      { head:'Import', sub:'Bills_Nov.csv', tag:'312 rows', kind:'import',
+        steps:[['Map columns',1],['Validate',1],['Post',0]],
+        log:[['1','File read, 312 rows, 14 columns'],
+             ['2','Mapped 9 of 14, skipped 5'],
+             ['3','21 rows need a vendor code'],
+             ['4','291 posted, 0 failed']] }
+    ],
+    evie: [
+      { head:'EVIE', sub:'Chat · Tamil + English', tag:'09:41', kind:'chat',
+        bubbles:[['me','Log the fuel bill from today.'],
+                 ['ai','Read it. AED 315.00, VAT 15.00.'],
+                 ['me','Add it to December.'],
+                 ['ai','Written to the sheet, row 12.']] },
+      { head:'Research', sub:'Web', tag:'4 sources', kind:'list',
+        rows:[['1','RTA fuel price notice, Dec 2026','special 2.94'],
+              ['2','Gulf News, 1 Dec','same figure'],
+              ['3','ADNOC station list','3 stations near'],
+              ['4','Fuel card terms','5% VAT applies']],
+        answer:'Diesel is 2.94 a litre this month, up from 2.86.' },
+      { head:'Connectors', sub:'Drive + Sheets', tag:'Connected', kind:'list',
+        rows:[['Drive','Bills / Dec /','14 files'],
+              ['Sheets','Expenses 2026','row 12 written'],
+              ['Drive','Reports / weekly','saved 09:38'],
+              ['Sheets','Vendors','4 new rows']],
+        answer:'Both connectors read and write without a prompt.' },
+      { head:'Six tabs', sub:'One app', tag:'v1.20.190', kind:'cards',
+        cards:[['Chat','one thread'],['Voice','two-way'],['Sheet','rows'],
+               ['Report','weekly'],['Tools','permissions'],['Import','bad rows']] }
+    ],
+    board: [
+      { head:'Tower', sub:'21 floors', tag:'1 km city', kind:'table',
+        cols:['Floor','Use','Desks'], num:[2],
+        rows:[['21','Roof plant','0'],['20','Board room','4'],
+              ['14','Engineering','6'],['09','Operations','6'],
+              ['03','Support','8'],['01','Lobby','2']] },
+      { head:'Agents', sub:'Shift 2', tag:'74 desks', kind:'table',
+        cols:['Agent','Floor','Task'], 
+        rows:[['Planner','14','splits the day'],
+              ['Reader','14','reads 31 files'],
+              ['Writer','09','writes the sheet'],
+              ['Checker','09','rules, 2 fails'],
+              ['Runner','03','retries queue']] },
+      { head:'Day cycle', sub:'06:00 - 22:00', tag:'16 h', kind:'list',
+        rows:[['06:00','sunrise, lights up','warm'],
+              ['09:00','full shift','daylight'],
+              ['13:00','peak load','high sun'],
+              ['18:30','sunset, lamps on','amber'],
+              ['22:00','night shift','low light']],
+        answer:'Light is driven by the clock, not a switch.' },
+      { head:'Camera', sub:'Floor bar', tag:'Live', kind:'list',
+        rows:[['Orbit','-17 deg','drag'],
+              ['Zoom','62%','wheel'],
+              ['Floor bar','21 stops','click'],
+              ['Follow','agent','double click']],
+        answer:'Every floor is one click from the bar.' }
+    ],
+    uiux: [
+      { head:'Phone layouts', sub:'Screens', tag:'7 built', kind:'cards',
+        cards:[['Chat','one thread'],['Voice','waveform'],['Sheet','rows'],
+               ['Report','four numbers'],['Empty','first run'],['Import','bad rows']] },
+      { head:'Expenses', sub:'December', tag:'31 entries', kind:'table',
+        cols:['Date','Category','Paid to','Amount'], num:[3],
+        rows:[['27','Fuel','Gulf Fuels','315.00'],['26','Parts','Falcon Supply','860.50'],
+              ['24','Rent','Al Reem Estates','6,500.00'],['22','Salary','Payroll','18,400.00'],
+              ['21','Utilities','Gulf Utilities','742.30']] },
+      { head:'Tables', sub:'Rows and lists', tag:'Dense', kind:'table',
+        cols:['Column','Width','Align'],
+        rows:[['Code','72','left'],['Item','flex','left'],
+              ['Qty','56','right'],['Amount','88','right'],
+              ['Status','80','pill']] },
+      { head:'Components', sub:'Motion', tag:'120 ms', kind:'list',
+        rows:[['Button','primary / quiet','<span class="pill b">ready</span>'],
+              ['Input','focus ring 2px','<span class="pill g">ok</span>'],
+              ['Row','hover lifts 1px','<span class="pill a">soft</span>'],
+              ['Panel','opens from the row','<span class="pill b">flip</span>']],
+        answer:'Every control uses the same 120 ms ease.' }
+    ],
+    auto: [
+      { head:'Intake', sub:'Mail · Drive · Chat', tag:'31 items', kind:'list',
+        rows:[['Mail','reports@','12 attachments'],
+              ['Drive','Scans / Nov','14 files'],
+              ['Chat','two photos','2 bills'],
+              ['Queue','waiting','3 items']],
+        answer:'Everything lands in one queue before anything is read.' },
+      { head:'Extraction', sub:'Reader', tag:'31 of 31', kind:'table',
+        cols:['Field','Value','Conf'], num:[2],
+        rows:[['Vendor','Gulf Fuels','99'],['Date','27 Dec 2026','99'],
+              ['Total','1,797.60','98'],['VAT','85.60','97'],
+              ['Ref','INV-88412','94']] },
+      { head:'Checking', sub:'Rules', tag:'2 fails', kind:'table',
+        cols:['Rule','Result'],
+        rows:[['Total equals lines plus VAT','<span class="pill g">pass</span>'],
+              ['Vendor code exists','<span class="pill g">pass</span>'],
+              ['Date inside the period','<span class="pill a">warn</span>'],
+              ['Duplicate reference','<span class="pill r">fail</span>'],
+              ['Amount under 10,000','<span class="pill g">pass</span>']] },
+      { head:'Posting', sub:'Sheet', tag:'29 rows', kind:'log',
+        log:[['09:38','31 read, 31 extracted'],
+             ['09:39','29 passed every rule'],
+             ['09:39','2 held for a human'],
+             ['09:40','29 rows written, row 12 onward']] }
+    ],
+    acct: [
+      { head:'Bill capture', sub:'Photo to fields', tag:'1 bill', kind:'form',
+        fields:[['Vendor','Falcon Supply'],['Date','26 Dec 2026'],['Ref','FS-2291'],
+                ['Net','819.52'],['VAT','40.98'],['Total','860.50 AED'],
+                ['Account','5104 · Parts']] },
+      { head:'Approvals', sub:'Columns', tag:'6 open', kind:'table',
+        cols:['Bill','Amount','State'],
+        rows:[['FS-2291','860.50','<span class="pill g">approved</span>'],
+              ['GF-8841','1,797.60','<span class="pill a">waiting</span>'],
+              ['AR-1180','6,500.00','<span class="pill g">approved</span>'],
+              ['SK-7712','2,180.00','<span class="pill r">queried</span>'],
+              ['GU-3320','742.30','<span class="pill a">waiting</span>']] },
+      { head:'Reconciliation', sub:'Bank vs ledger', tag:'31 lines', kind:'table',
+        cols:['Line','Ledger','Match'],
+        rows:[['Fuel 315.00','315.00','<span class="pill g">matched</span>'],
+              ['Rent 6,500.00','6,500.00','<span class="pill g">matched</span>'],
+              ['Parts 860.50','860.50','<span class="pill g">matched</span>'],
+              ['Fee 25.00','-','<span class="pill r">unmatched</span>'],
+              ['Transfer 4,000','4,000.00','<span class="pill a">timing</span>']] },
+      { head:'Reports', sub:'Month', tag:'Dec', kind:'report',
+        kpis:[['Spend','42.1k'],['Budget','42.0k'],['Open','6']],
+        bars:[54,61,48,66,72,58,63,70,74,69,81,77] }
+    ],
+    orch: [
+      { head:'Run', sub:'31 documents', tag:'live', kind:'flow',
+        nodes:[['Intake','mail, drive'],['Orchestrator','routes the task'],['Extract','pdf, ocr'],['Check','rules'],['Post','sheets, mail']] },
+      { head:'Handoffs', sub:'Agent, tools, steps', tag:'4 agents', kind:'table',
+        cols:['Agent','Tools it gets','Steps'], num:[2],
+        rows:[['Planner','plan, sheets','2'],['Reader','pdf, ocr','3'],
+              ['Writer','sheets, mail','2'],['Checker','rules, mail','1']] },
+      { head:'Failure', sub:'Step 3 of 5', tag:'retry 1', kind:'log',
+        log:[['10:02','Reader returned 0 fields'],
+             ['10:02','Step failed, said so out loud'],
+             ['10:03','Retried with the scanned copy'],
+             ['10:03','Read 6 fields, carried on']] },
+      { head:'The log', sub:'Every run', tag:'312 runs', kind:'log',
+        log:[['09:14','run 311 done, 31 rows'],
+             ['09:38','run 312 started'],
+             ['09:40','run 312 done, 29 rows'],
+             ['09:41','2 held, a human was told']] }
+    ]
+  };
+
+  function renderPV(v){
+    var h = '<div class="pv-top"><b>' + v.head + '</b><i>' + (v.sub || '') + '</i><u>' + (v.tag || '') + '</u></div><div class="pv-body">';
+    if (v.kind === 'table'){
+      h += '<table><thead><tr>' + v.cols.map(function(c,i){ return '<th' + (v.num && v.num.indexOf(i) >= 0 ? ' class="num"' : '') + '>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+      v.rows.forEach(function(r){
+        h += '<tr>' + r.map(function(c,i){ return '<td' + (v.num && v.num.indexOf(i) >= 0 ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>';
+      });
+      h += '</tbody></table>';
+    } else if (v.kind === 'chat'){
+      v.bubbles.forEach(function(b){ h += '<div class="bub ' + b[0] + '">' + b[1] + '</div>'; });
+    } else if (v.kind === 'list'){
+      v.rows.forEach(function(r){ h += '<div class="row"><b>' + r[0] + '</b><span>' + r[1] + '</span><span class="r">' + r[2] + '</span></div>'; });
+      if (v.answer) h += '<div class="row"><span class="blue">' + v.answer + '</span></div>';
+    } else if (v.kind === 'form'){
+      v.fields.forEach(function(f){ h += '<div class="fld"><span>' + f[0] + '</span><b class="box">' + f[1] + '</b></div>'; });
+    } else if (v.kind === 'report'){
+      h += '<div class="kpi">' + v.kpis.map(function(k){ return '<div><span>' + k[0] + '</span><b>' + k[1] + '</b></div>'; }).join('') + '</div>';
+      h += '<div class="bars">' + v.bars.map(function(b,i){ return '<i style="height:' + b + '%" class="' + (i === v.bars.length - 1 ? 'hi' : '') + '"></i>'; }).join('') + '</div>';
+    } else if (v.kind === 'cards'){
+      h += '<div class="cards">' + v.cards.map(function(c){ return '<div><b>' + c[0] + '</b><small>' + c[1] + '</small></div>'; }).join('') + '</div>';
+    } else if (v.kind === 'flow'){
+      h += '<div class="fl">' + v.nodes.map(function(n,i){
+        return '<div class="nd">' + n[0] + '<small>' + n[1] + '</small></div>' + (i < v.nodes.length - 1 ? '<span class="ar">&#8594;</span>' : '');
+      }).join('') + '</div>';
+    } else if (v.kind === 'log'){
+      h += '<div class="lg">' + v.log.map(function(l){ return '<div><s>' + l[0] + '</s>' + l[1] + '</div>'; }).join('') + '</div>';
+    } else if (v.kind === 'import'){
+      h += '<div class="steps">' + v.steps.map(function(st){ return '<div class="' + (st[1] === 2 ? 'done' : st[1] === 1 ? 'now' : '') + '">' + st[0] + '</div>'; }).join('') + '</div>';
+      h += '<div class="lg">' + v.log.map(function(l){ return '<div><s>' + l[0] + '</s>' + l[1] + '</div>'; }).join('') + '</div>';
+    }
+    return h + '</div>';
+  }
+
 function buildPage(cfg){
     var source = document.querySelector(cfg.source);
     var sceneEl = source && source.querySelector('.scene');
@@ -2034,7 +2288,8 @@ function buildPage(cfg){
     page.setAttribute('aria-label', cfg.title);
 
     var rows = cfg.labels.map(function(label, i){
-      return '<li' + (i === 0 ? ' class="on"' : '') + '><b>0' + (i + 1) + '</b><span>' + label + '</span></li>';
+      return '<li' + (i === 0 ? ' class="on"' : '') + '><button type="button" role="tab" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' +
+        '<b>0' + (i + 1) + '</b><span>' + label + '</span></button></li>';
     }).join('');
 
     page.innerHTML =
@@ -2046,7 +2301,7 @@ function buildPage(cfg){
         '<div class="pp-copy">' +
           '<h2>' + cfg.title + '</h2>' +
           '<p>' + cfg.line + '</p>' +
-          '<ul class="pp-feats">' + rows + '</ul>' +
+          '<ul class="pp-feats" role="tablist" aria-label="Views">' + rows + '</ul>' +
         '</div>' +
         '<div class="pp-stage"></div>' +
       '</div>';
@@ -2060,8 +2315,46 @@ function buildPage(cfg){
     page.querySelector('.pp-stage').appendChild(clone);
 
     var scene = new Scene(clone);
-    scene.bindRows(Array.prototype.slice.call(page.querySelectorAll('.pp-feats li')));
+    var feats = Array.prototype.slice.call(page.querySelectorAll('.pp-feats li'));
+    scene.bindRows(feats);
     scene.show(0);
+
+    /* the panel's own list drives its own screen: each item swaps the drawn view */
+    var views = PV[cfg.key] || null;
+    var screenEl = clone.querySelector('.scr') || clone.querySelector('.lid') || clone.querySelector('.stackwrap');
+    var pv = null;
+    if (views && screenEl){
+      Array.prototype.forEach.call(screenEl.querySelectorAll('.cyc'), function(n){ n.style.display = 'none'; });
+      pv = document.createElement('div'); pv.className = 'pv';
+      screenEl.appendChild(pv);
+    }
+    function selectView(i){
+      feats.forEach(function(li, k){
+        li.classList.toggle('on', k === i);
+        var b = li.querySelector('button');
+        if (b){ b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; }
+      });
+      if (pv && views[i]) pv.innerHTML = renderPV(views[i]);
+      if (window.__fit3d) window.__fit3d();
+    }
+    feats.forEach(function(li, i){
+      var b = li.querySelector('button');
+      if (!b) return;
+      b.addEventListener('click', function(e){ e.stopPropagation(); selectView(i); });
+    });
+    page.querySelector('.pp-feats').addEventListener('keydown', function(e){
+      var cur = feats.findIndex(function(li){ return li.classList.contains('on'); });
+      var n = -1;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (cur + 1) % feats.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (cur - 1 + feats.length) % feats.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = feats.length - 1;
+      if (n < 0) return;
+      e.preventDefault(); e.stopPropagation();
+      selectView(n);
+      var b = feats[n].querySelector('button'); if (b) b.focus();
+    });
+    selectView(0);
 
     page.querySelector('.pp-back').addEventListener('click', function(){ closePage(page); });
     page.addEventListener('click', function(e){ if (e.target === page) closePage(page); });
