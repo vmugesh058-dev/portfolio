@@ -3,9 +3,11 @@
    is larger so the screen stays sharp when the monitor is big on a desktop. */
 
 const WIDE = { w: 1200, h: 750 };
-let Z = 1.85;   /* type scale: the monitor is small in frame, so the app reads big */
+let Z = 1.2;    /* type scale over the 1200x750 layout below. It was 1.85, which drew
+                   every string bigger than the space the layout gave it, so headings,
+                   rail labels and list columns printed on top of each other. */
 const NARROW = { w: 660, h: 412 };
-const DPR = Math.min(2, Math.max(1.5, (typeof window !== 'undefined' && window.devicePixelRatio) || 1));
+const DPR = Math.min(3, Math.max(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1));
 
 const C = {
   page: '#eef1f6',
@@ -92,7 +94,7 @@ export const hhmm = () => {
 export class Screen {
   constructor(compact) {
     this.compact = !!compact;
-    Z = this.compact ? 1.4 : 1.85;
+    Z = this.compact ? 1.0 : 1.2;
     this.W = this.compact ? NARROW.w : WIDE.w;
     this.H = this.compact ? NARROW.h : WIDE.h;
     this.canvas = document.createElement('canvas');
@@ -111,7 +113,7 @@ export class Screen {
 
   setCompact(c) {
     this.compact = !!c;
-    Z = this.compact ? 1.4 : 1.85;
+    Z = this.compact ? 1.0 : 1.2;
     this.W = this.compact ? NARROW.w : WIDE.w;
     this.H = this.compact ? NARROW.h : WIDE.h;
     this.canvas.width = Math.round(this.W * DPR);
@@ -137,37 +139,58 @@ export class Screen {
     this.paint(true);   /* draw the whole frame now: a partial fade can leave the old view up */
   }
 
-  /* draw the current view into the buffer, then composite into the texture canvas */
+  /* Draw the current view into the buffer, then cross-fade it onto the texture
+     canvas. The fade drives itself with rAF and always finishes on a clean frame:
+     it used to composite the canvas onto itself and wait for the scene loop, which
+     could stop halfway and leave the old text and the new text stacked. */
   paint(instant) {
     const b = this.bctx;
     b.setTransform(DPR, 0, 0, DPR, 0, 0);
     b.clearRect(0, 0, this.W, this.H);
     if (this.panel) this.drawView(b, this.panel.views[this.index], this.panel);
+    const c = this.ctx;
     if (instant) {
       this.fade = 1;
-      const c = this.ctx;
       c.setTransform(1, 0, 0, 1, 0, 0);
+      c.globalAlpha = 1;
+      c.clearRect(0, 0, this.canvas.width, this.canvas.height);
       c.drawImage(this.buf, 0, 0);
-    } else {
-      this.fade = 0;
+      this.dirty = true;
+      return;
     }
+    if (!this.prev) this.prev = document.createElement('canvas');
+    this.prev.width = this.canvas.width;
+    this.prev.height = this.canvas.height;
+    this.prev.getContext('2d').drawImage(this.canvas, 0, 0);
+    this.fade = 0;
     this.dirty = true;
+    const t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    const dur = 220;
+    const step = () => {
+      const k = Math.min(1, ((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) / dur);
+      const e = k * k * (3 - 2 * k);
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.globalAlpha = 1;
+      c.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      c.drawImage(this.prev, 0, 0);
+      c.globalAlpha = e;
+      c.drawImage(this.buf, 0, 0);
+      c.globalAlpha = 1;
+      this.dirty = true;
+      if (k < 1) requestAnimationFrame(step);
+      else {
+        /* the last frame is the new view alone, never two frames blended */
+        c.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        c.drawImage(this.buf, 0, 0);
+        this.fade = 1;
+        this.dirty = true;
+      }
+    };
+    requestAnimationFrame(step);
   }
 
-  /* called each frame while a fade is running */
-  update(dt) {
-    if (this.fade >= 1) return false;
-    this.fade = Math.min(1, this.fade + dt / 0.22);
-    const c = this.ctx;
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.globalAlpha = 1;
-    c.drawImage(this.canvas, 0, 0);            // previous frame stays under the new one
-    c.globalAlpha = this.fade;
-    c.drawImage(this.buf, 0, 0);
-    c.globalAlpha = 1;
-    this.dirty = true;
-    return true;
-  }
+  /* kept for callers: the fade no longer depends on the scene loop */
+  update(dt) { return false; }
 
   /* ---------------- the app UI ---------------- */
   drawView(ctx, view, panel) {
