@@ -1,0 +1,153 @@
+/* One composed 4K still per capability row: same light rig, same palette, same
+   finish as the desk scene, a different subject for each row. Rendered offscreen
+   by a script, never mounted on the page. */
+import * as T from 'three';
+
+const PAL = { wall: 0xbfa084, wood: 0x2c1c11, paper: 0xe9e1d2, ink: 0x1b2330, accent: 0x2f6bff, warm: 0xffd9a0 };
+
+function cv(w, h, draw) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new T.CanvasTexture(c);
+  t.colorSpace = T.SRGBColorSpace;
+  return t;
+}
+
+/* ---- paper textures: the same paper stock for every row ---- */
+const sheetTex = (lines, tone) => cv(600, 800, (c, w, h) => {
+  c.fillStyle = '#e9e1d2'; c.fillRect(0, 0, w, h);
+  c.fillStyle = 'rgba(60,50,40,.10)';
+  for (let i = 0; i < 400; i++) c.fillRect(Math.random() * w, Math.random() * h, 2, 1);
+  c.fillStyle = tone || '#3a4351';
+  let y = 90;
+  if (lines === 'table') {
+    for (let r = 0; r < 12; r++) { c.fillRect(50, y, 500, 2); y += 56; }
+    c.fillRect(230, 40, 2, 700);
+  } else if (lines === 'wire') {
+    c.strokeStyle = tone || '#3a4351'; c.lineWidth = 3;
+    [[50, 60, 200, 120], [280, 60, 270, 120], [50, 210, 500, 90], [50, 330, 240, 180], [320, 330, 230, 180]].forEach(r => c.strokeRect(...r));
+    y = 0;
+  } else if (lines === 'run') {
+    c.strokeStyle = tone || '#3a4351'; c.lineWidth = 3;
+    [[40, 80, 160, 80], [250, 80, 160, 80], [460, 80, 100, 80], [140, 260, 160, 80], [360, 260, 160, 80]].forEach(r => c.strokeRect(...r));
+    c.beginPath(); c.moveTo(200, 120); c.lineTo(250, 120); c.moveTo(410, 120); c.lineTo(460, 120);
+    c.moveTo(220, 160); c.lineTo(220, 260); c.moveTo(440, 160); c.lineTo(440, 260); c.stroke();
+  } else {
+    for (let r = 0; r < 14; r++) { c.fillRect(50, y, 380 + (r % 3) * 50, 8); y += 46; }
+  }
+});
+
+function rig(scene, warm) {
+  scene.background = new T.Color(0x120c08);
+  const amb = new T.AmbientLight(0xffe2c0, 0.55); scene.add(amb);
+  const key = new T.PointLight(warm ? 0xffcf9a : 0xffe4c4, 60, 0, 2);
+  key.position.set(3.2, 6.4, 4.6); scene.add(key);
+  const fill = new T.PointLight(0x9fc0ff, 18, 0, 2);
+  fill.position.set(-5, 3.4, 3.2); scene.add(fill);
+  const desk = new T.Mesh(new T.BoxGeometry(26, 0.6, 14), new T.MeshStandardMaterial({ color: PAL.wood, roughness: 0.9 }));
+  desk.position.set(0, -0.3, 0); scene.add(desk);
+  const wall = new T.Mesh(new T.PlaneGeometry(26, 16), new T.MeshStandardMaterial({ color: PAL.wall, roughness: 1 }));
+  wall.position.set(0, 7.4, -3.2); scene.add(wall);
+}
+
+const paper = (tex, w, h) => new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex, roughness: 0.92 }));
+
+function subject(name, scene) {
+  const add = o => scene.add(o);
+  if (name === 'assistant') {
+    /* the phone, face up on the desk, warm light across it */
+    const body = new T.Mesh(new T.BoxGeometry(3.1, 0.22, 6.2), new T.MeshStandardMaterial({ color: 0x14181f, roughness: 0.35, metalness: 0.4 }));
+    body.position.set(0, 0.11, 0); body.rotation.y = 0.22; add(body);
+    const glow = new T.Mesh(new T.PlaneGeometry(2.7, 5.7), new T.MeshBasicMaterial({
+      map: cv(300, 640, (c, w, h) => {
+        const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#12203a'); g.addColorStop(1, '#0a1220');
+        c.fillStyle = g; c.fillRect(0, 0, w, h);
+        c.fillStyle = '#2f6bff'; c.fillRect(30, h - 190, 180, 46);
+        c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(30, h - 300, 240, 34);
+      }), toneMapped: false
+    }));
+    glow.rotation.x = -Math.PI / 2; glow.rotation.z = 0.22; glow.position.set(0, 0.23, 0); add(glow);
+    const cup = new T.Mesh(new T.CylinderGeometry(1.1, 0.95, 1.7, 24), new T.MeshStandardMaterial({ color: 0xf0e6d6, roughness: 0.85 }));
+    cup.position.set(-3.4, 0.85, 1.2); add(cup);
+  } else if (name === 'controlroom') {
+    /* the tower: stacked floor plates with lit windows */
+    const lit = cv(256, 64, (c, w, h) => {
+      c.fillStyle = '#101820'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 26; i++) { c.fillStyle = i % 4 ? '#ffd08a' : '#8fb8ff'; c.fillRect(6 + i * 9.6, 22, 5, 14); }
+    });
+    for (let f = 0; f < 11; f++) {
+      const w = 6.4 - f * 0.18;
+      const floor = new T.Mesh(new T.BoxGeometry(w, 0.34, w), new T.MeshStandardMaterial({ color: 0x2b3440, roughness: 0.7 }));
+      floor.position.set(0, 0.4 + f * 0.62, 0); add(floor);
+      const band = new T.Mesh(new T.PlaneGeometry(w * 0.96, 0.34), new T.MeshBasicMaterial({ map: lit, toneMapped: false }));
+      band.position.set(0, 0.4 + f * 0.62, w / 2 + 0.01); add(band);
+    }
+  } else if (name === 'design') {
+    const s = paper(sheetTex('wire'), 7, 9); s.rotation.x = -Math.PI / 2 + 0.12; s.position.set(0, 0.06, 0); add(s);
+    const pencil = new T.Mesh(new T.CylinderGeometry(0.11, 0.11, 5.2, 12), new T.MeshStandardMaterial({ color: 0xd9a34a, roughness: 0.6 }));
+    pencil.rotation.z = Math.PI / 2; pencil.rotation.y = 0.4; pencil.position.set(1.6, 0.2, 2.4); add(pencil);
+  } else if (name === 'automation') {
+    for (let i = 0; i < 6; i++) {
+      const s = paper(sheetTex('lines'), 5.4, 7.2);
+      s.rotation.x = -Math.PI / 2; s.rotation.z = 0.06 * i;
+      s.position.set(0.12 * i, 0.02 + i * 0.03, 0.1 * i); add(s);
+    }
+  } else if (name === 'accounting') {
+    const calc = new T.Mesh(new T.BoxGeometry(3.4, 0.4, 4.6), new T.MeshStandardMaterial({ color: 0x2a2f38, roughness: 0.5 }));
+    calc.position.set(-1.4, 0.2, 0); calc.rotation.y = -0.3; add(calc);
+    const keys = new T.Mesh(new T.PlaneGeometry(2.9, 3.6), new T.MeshBasicMaterial({
+      map: cv(300, 380, (c, w, h) => {
+        c.fillStyle = '#20252c'; c.fillRect(0, 0, w, h);
+        c.fillStyle = '#e9e1d2';
+        for (let r = 0; r < 5; r++) for (let k = 0; k < 4; k++) c.fillRect(18 + k * 70, 18 + r * 70, 56, 56);
+      }), toneMapped: false
+    }));
+    keys.rotation.x = -Math.PI / 2; keys.rotation.z = -0.3; keys.position.set(-1.4, 0.41, 0); add(keys);
+    for (let i = 0; i < 3; i++) {
+      const r = paper(sheetTex('lines'), 1.6, 5.6);
+      r.rotation.x = -Math.PI / 2; r.rotation.z = 0.5 + i * 0.1;
+      r.position.set(2.4 + i * 0.12, 0.03 + i * 0.01, 0.6 + i * 0.1); add(r);
+    }
+  } else if (name === 'orchestration') {
+    const d = paper(sheetTex('run'), 8, 6.2); d.position.set(0, 4.6, -3.1); add(d);
+    const pin = new T.Mesh(new T.SphereGeometry(0.16, 12, 12), new T.MeshStandardMaterial({ color: 0xd94a3d, roughness: 0.5 }));
+    pin.position.set(0, 7.6, -3.0); add(pin);
+  } else if (name === 'erp') {
+    const folder = new T.Mesh(new T.BoxGeometry(6.2, 0.5, 8.4), new T.MeshStandardMaterial({ color: 0xb98a4e, roughness: 0.85 }));
+    folder.position.set(0, 0.25, 0); folder.rotation.y = 0.16; add(folder);
+    const s = paper(sheetTex('table'), 5.2, 7); s.rotation.x = -Math.PI / 2; s.rotation.z = 0.16;
+    s.position.set(0, 0.53, 0); add(s);
+  }
+}
+
+const CAM = {
+  assistant: { p: [0.6, 5.4, 6.2], t: [0, 0.6, 0], fov: 34 },
+  controlroom: { p: [7.4, 6.2, 9.6], t: [0, 3.6, 0], fov: 32 },
+  design: { p: [0.4, 8.2, 4.6], t: [0, 0.2, 0], fov: 40 },
+  automation: { p: [5.2, 6.0, 7.4], t: [0.2, 0.4, 0.2], fov: 34 },
+  accounting: { p: [4.4, 6.6, 6.4], t: [-0.6, 0.4, 0], fov: 34 },
+  orchestration: { p: [0.4, 4.8, 9.0], t: [0, 4.4, -3], fov: 34 },
+  erp: { p: [3.6, 7.4, 7.2], t: [0, 0.4, 0], fov: 34 }
+};
+
+export function shoot(name, w, h) {
+  const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(w, h, false);
+  renderer.setPixelRatio(1);
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  const scene = new T.Scene();
+  rig(scene);
+  subject(name, scene);
+  const c = CAM[name];
+  const cam = new T.PerspectiveCamera(c.fov, w / h, 0.1, 200);
+  cam.position.set(...c.p);
+  cam.lookAt(new T.Vector3(...c.t));
+  renderer.render(scene, cam);
+  const url = renderer.domElement.toDataURL('image/png');
+  renderer.dispose();
+  return url;
+}
+
+if (typeof window !== 'undefined') window.__rows = { shoot, names: Object.keys(CAM) };

@@ -3,7 +3,8 @@
   "private": true,
   "description": "Build tooling for the desk 3D chunk. The site itself is index.html + assets.",
   "scripts": {
-    "build": "esbuild src/desk3d/main.js --bundle --format=esm --minify --target=es2019 --outfile=assets/desk3d.js"
+    "build": "esbuild src/desk3d/main.js --bundle --format=esm --minify --target=es2019 --outfile=assets/desk3d.js",
+    "rows": "esbuild src/desk3d/rows.js --bundle --format=esm --minify --target=es2019 --outfile=assets/rows.js"
   },
   "devDependencies": {
     "three": "0.170.0",
