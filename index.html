@@ -188,7 +188,7 @@
                    transform:scale(1.22) translateX(7%);transform-origin:60% 18%}
   @keyframes portraitIn{from{opacity:0;transform:scale(1.22) translateX(7%) translateY(26px)}to{opacity:1;transform:scale(1.22) translateX(7%)}}
   .portrait img{height:100%;width:auto;max-width:none;object-fit:contain;display:block;
-                filter:saturate(.24) contrast(1.08) brightness(.97)}
+                filter:saturate(.95) contrast(1.04) brightness(1.02)}   /* natural skin; the treatment stays in the overlays around it */
   .portrait .halo{position:absolute;z-index:3;left:50%;top:2%;width:74%;height:52%;transform:translateX(-46%);
     pointer-events:none;mix-blend-mode:screen;
     background:radial-gradient(closest-side,rgba(77,130,255,0) 46%,rgba(90,140,255,.34) 62%,rgba(120,170,255,.16) 76%,transparent 88%);
@@ -2441,7 +2441,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js?v=20261231w').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261231x').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,
