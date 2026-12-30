@@ -40,11 +40,16 @@ const sheetTex = (lines, tone) => cv(600, 800, (c, w, h) => {
 
 function rig(scene, warm) {
   scene.background = new T.Color(0x120c08);
-  const amb = new T.AmbientLight(0xffe2c0, 0.55); scene.add(amb);
-  const key = new T.PointLight(warm ? 0xffcf9a : 0xffe4c4, 60, 0, 2);
-  key.position.set(3.2, 6.4, 4.6); scene.add(key);
-  const fill = new T.PointLight(0x9fc0ff, 18, 0, 2);
-  fill.position.set(-5, 3.4, 3.2); scene.add(fill);
+  const amb = new T.AmbientLight(0xffe2c0, 0.34); scene.add(amb);
+  const key = new T.PointLight(warm ? 0xffc98f : 0xffe0bd, 120, 0, 2);
+  key.position.set(3.4, 7.2, 5.2); scene.add(key);
+  const rim = new T.PointLight(0xffb877, 46, 0, 2);
+  rim.position.set(-4.6, 4.2, -2.4); scene.add(rim);
+  const fill = new T.PointLight(0x9fc0ff, 14, 0, 2);
+  fill.position.set(-6, 3.0, 4.2); scene.add(fill);
+  const spot = new T.SpotLight(0xffd9ae, 90, 30, 0.8, 0.6, 1.6);
+  spot.position.set(0.5, 12, 6); spot.target.position.set(0, 0, 0);
+  scene.add(spot); scene.add(spot.target);
   const desk = new T.Mesh(new T.BoxGeometry(26, 0.6, 14), new T.MeshStandardMaterial({ color: PAL.wood, roughness: 0.9 }));
   desk.position.set(0, -0.3, 0); scene.add(desk);
   const wall = new T.Mesh(new T.PlaneGeometry(26, 16), new T.MeshStandardMaterial({ color: PAL.wall, roughness: 1 }));
@@ -122,13 +127,13 @@ function subject(name, scene) {
 }
 
 const CAM = {
-  assistant: { p: [0.6, 5.4, 6.2], t: [0, 0.6, 0], fov: 34 },
-  controlroom: { p: [7.4, 6.2, 9.6], t: [0, 3.6, 0], fov: 32 },
-  design: { p: [0.4, 8.2, 4.6], t: [0, 0.2, 0], fov: 40 },
-  automation: { p: [5.2, 6.0, 7.4], t: [0.2, 0.4, 0.2], fov: 34 },
-  accounting: { p: [4.4, 6.6, 6.4], t: [-0.6, 0.4, 0], fov: 34 },
-  orchestration: { p: [0.4, 4.8, 9.0], t: [0, 4.4, -3], fov: 34 },
-  erp: { p: [3.6, 7.4, 7.2], t: [0, 0.4, 0], fov: 34 }
+  assistant: { p: [1.4, 6.6, 7.6], t: [-0.4, 0.6, 0], fov: 32 },
+  controlroom: { p: [8.6, 7.2, 11.6], t: [0, 3.4, 0], fov: 30 },
+  design: { p: [0.8, 9.2, 5.6], t: [0, 0.2, 0.6], fov: 36 },
+  automation: { p: [6.2, 6.9, 8.8], t: [0.2, 0.4, 0.2], fov: 32 },
+  accounting: { p: [5.4, 7.4, 7.8], t: [-0.4, 0.4, 0], fov: 32 },
+  orchestration: { p: [0.5, 5.4, 10.6], t: [0, 4.6, -3], fov: 32 },
+  erp: { p: [4.4, 8.2, 8.2], t: [0, 0.4, 0], fov: 32 }
 };
 
 export function shoot(name, w, h) {
@@ -136,7 +141,7 @@ export function shoot(name, w, h) {
   renderer.setSize(w, h, false);
   renderer.setPixelRatio(1);
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.18;
   const scene = new T.Scene();
   rig(scene);
   subject(name, scene);
