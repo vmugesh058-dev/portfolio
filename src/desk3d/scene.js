@@ -115,10 +115,10 @@ export class DeskScene {
     /* one vantage per feature: same room, a different place to watch it from */
     this.VANTAGE = [
       { p: [0, 0, 0], t: [0, 0, 0] },
-      { p: [3.0, -0.6, -7.0], t: [2.1, -0.2, -0.9] },
-      { p: [4.3, 0.6, -2.0], t: [1.5, 0.1, 0.7] },
-      { p: [1.3, 2.9, -3.5], t: [0.9, -2.4, 1.4] },
-      { p: [-1.5, -3.0, -1.5], t: [-0.6, 0.6, 0.4] }
+      { p: [2.7, -0.55, -6.3], t: [1.9, -0.2, -0.8] },
+      { p: [3.85, 0.55, -1.8], t: [1.35, 0.1, 0.65] },
+      { p: [1.15, 2.6, -3.15], t: [0.8, -2.15, 1.25] },
+      { p: [-1.35, -2.7, -1.35], t: [-0.55, 0.55, 0.35] }
     ];
     this.vIndex = 0;
     this.vFromP = this.camera.position.clone();
@@ -515,12 +515,12 @@ export class DeskScene {
     const wide = aspect > 1.15;
     if (wide) {
       this.camera.fov = 36;
-      this.base.set(-7.4, 13.2, 27.5);
-      this.target.set(-2.6, 7.9, 0);
+      this.base.set(-6.7, 12.55, 24.5);
+      this.target.set(-2.4, 7.75, 0);
     } else {
       this.camera.fov = 44;
-      this.base.set(0, 10.9, 12.4);
-      this.target.set(0, 8.4, 0);
+      this.base.set(0, 10.8, 11.9);
+      this.target.set(0, 8.3, 0);
     }
     this.camera.position.copy(this.base);
     this.camera.lookAt(this.target);
