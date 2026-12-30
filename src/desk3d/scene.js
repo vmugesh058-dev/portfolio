@@ -107,6 +107,22 @@ export class DeskScene {
     this.camera.position.copy(this.base);
     this.camera.lookAt(this.target);
 
+    /* one vantage per feature: same room, a different place to watch it from */
+    this.VANTAGE = [
+      { p: [0, 0, 0], t: [0, 0, 0] },
+      { p: [2.4, -0.5, -5.6], t: [1.7, -0.2, -0.7] },
+      { p: [3.4, 0.5, -1.6], t: [1.2, 0.1, 0.6] },
+      { p: [1.0, 2.3, -2.8], t: [0.7, -1.9, 1.1] },
+      { p: [-1.2, -2.4, -1.2], t: [-0.5, 0.5, 0.3] }
+    ];
+    this.vIndex = 0;
+    this.vFromP = this.camera.position.clone();
+    this.vFromT = this.target.clone();
+    this.vProg = 1;
+    this.vDur = 0.82;
+    this.curP = this.camera.position.clone();
+    this.curT = this.target.clone();
+
     this.build();
   }
 
@@ -137,8 +153,8 @@ export class DeskScene {
     const leatherBump = map(grain('#808080', '#5a5a5a', '#a8a8a8', true), 6, 6);
     D.push(leatherBump);
     const leather = track(new T.MeshPhysicalMaterial({
-      color: 0x8f4420, roughness: 0.46, metalness: 0.02,
-      clearcoat: 0.22, clearcoatRoughness: 0.7,
+      color: 0x74391a, roughness: 0.52, metalness: 0.02,
+      clearcoat: 0.14, clearcoatRoughness: 0.75,
       bumpMap: leatherBump, bumpScale: 0.045
     }));
     const wall = track(new T.MeshStandardMaterial({ map: wallTex, color: 0xbfa084, roughness: 0.95, metalness: 0 }));
@@ -265,7 +281,6 @@ export class DeskScene {
     cyl(0.2, 0.2, 2.4, dark, 1.2, -0.5, 4.4);
     box(3, 0.2, 0.4, dark, 1.2, -1.6, 4.4);
     box(0.4, 0.2, 3, dark, 1.2, -1.6, 4.4);
-    box(2, 1.3, 1, track(new T.MeshStandardMaterial({ color: 0x2b231c, roughness: 0.92 })), 3, 3.3, 5.9);
 
     /* soft contact shadows so nothing on the desk or the shelves floats */
     const shadowCv = cv(128, 128);
@@ -439,7 +454,7 @@ export class DeskScene {
     screenSpill.position.set(0, 6.4, -0.2);
     S.add(screenSpill);
     /* a dim fill from behind him so the chair has a shape */
-    const fill = new T.PointLight(0xffcfa4, 9, 20, 2);
+    const fill = new T.PointLight(0xffcfa4, 6, 18, 2);
     fill.position.set(0.6, 8.2, 7.5);
     S.add(fill);
   }
@@ -477,17 +492,58 @@ export class DeskScene {
     this.camera.position.copy(this.base);
     this.camera.lookAt(this.target);
     this.camera.updateProjectionMatrix();
+    this.vProg = 1;
+    this.applyVantage();
+  }
+
+  setVantage(i, immediate) {
+    const n = this.VANTAGE.length;
+    const k = ((i % n) + n) % n;
+    if (k === this.vIndex && !immediate) return;   /* re-clicking does not jump */
+    this.vIndex = k;
+    this.vFromP.copy(this.curP);
+    this.vFromT.copy(this.curT);
+    this.vProg = immediate ? 1 : 0;
+    if (immediate) this.applyVantage();
+  }
+
+  vantagePoint(v, out) {
+    return out.set(this.base.x + v.p[0], this.base.y + v.p[1], this.base.z + v.p[2]);
+  }
+  vantageTarget(v, out) {
+    return out.set(this.target.x + v.t[0], this.target.y + v.t[1], this.target.z + v.t[2]);
+  }
+  applyVantage() {
+    const v = this.VANTAGE[this.vIndex];
+    this.curP.copy(this.vantagePoint(v, new THREE.Vector3()));
+    this.curT.copy(this.vantageTarget(v, new THREE.Vector3()));
   }
 
   update(dt) {
     this.t += dt;
     const t = this.t;
-    if (this.reduceMotion) return;
-    const dx = Math.sin(t * 0.16) * 0.30 + Math.sin(t * 0.061) * 0.14;
-    const dy = Math.sin(t * 0.11 + 1.2) * 0.10;
-    const dz = Math.cos(t * 0.09) * 0.22;
-    this.camera.position.set(this.base.x + dx, this.base.y + dy, this.base.z + dz);
-    this.camera.lookAt(this.target.x + dx * 0.35, this.target.y + dy * 0.4, this.target.z);
+    const v = this.VANTAGE[this.vIndex];
+    const toP = this.vantagePoint(v, new THREE.Vector3());
+    const toT = this.vantageTarget(v, new THREE.Vector3());
+    if (this.vProg < 1) {
+      this.vProg = Math.min(1, this.vProg + dt / this.vDur);
+      const e = this.vProg < 0.5
+        ? 4 * this.vProg * this.vProg * this.vProg
+        : 1 - Math.pow(-2 * this.vProg + 2, 3) / 2;
+      this.curP.lerpVectors(this.vFromP, toP, e);
+      this.curT.lerpVectors(this.vFromT, toT, e);
+    } else {
+      this.curP.copy(toP);
+      this.curT.copy(toT);
+    }
+    let dx = 0, dy = 0, dz = 0;
+    if (!this.reduceMotion) {
+      dx = Math.sin(t * 0.16) * 0.30 + Math.sin(t * 0.061) * 0.14;
+      dy = Math.sin(t * 0.11 + 1.2) * 0.10;
+      dz = Math.cos(t * 0.09) * 0.22;
+    }
+    this.camera.position.set(this.curP.x + dx, this.curP.y + dy, this.curP.z + dz);
+    this.camera.lookAt(this.curT.x + dx * 0.35, this.curT.y + dy * 0.4, this.curT.z);
   }
 
   render() {

@@ -110,6 +110,7 @@ export async function init(opts) {
     if (!fromAuto) advanceTimer = 0;
     screen.setView(index, true);
     scene.setScreenTextureDirty();
+    if (scene.setVantage) scene.setVantage(index, false);
     if (opts.onView) opts.onView(index);
   }
 
