@@ -447,6 +447,7 @@ export class Screen {
       const padY = this.compact ? 11 : 15;
       const bh = lines.length * lineH + padY * 2;
       const bw = Math.max.apply(null, lines.map(l => ctx.measureText(l).width)) + 40;
+      if (cy + bh > y + h) break;   /* never cut a bubble at the screen's foot */
       const bx = me ? x + w - bw : x;
       ctx.fillStyle = me ? C.accent : C.surface;
       rr(ctx, bx, cy, bw, bh, 16); ctx.fill();
