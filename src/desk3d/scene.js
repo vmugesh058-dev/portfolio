@@ -80,7 +80,9 @@ const clockText = () => {
 };
 
 export class DeskScene {
-  constructor(screenCanvas) {
+  constructor(screenCanvas, opts) {
+    opts = opts || {};
+    this.mobile = !!opts.mobile;
     this.screenCanvas = screenCanvas;
     this.t = 0;
     this.reduceMotion = false;
@@ -90,13 +92,13 @@ export class DeskScene {
     canvas.setAttribute('aria-hidden', 'true');
     this.canvas = canvas;
 
-    const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    const R = new THREE.WebGLRenderer({ canvas, antialias: !this.mobile, alpha: false, powerPreference: 'high-performance' });
     R.setPixelRatio(1);
     R.outputColorSpace = THREE.SRGBColorSpace;
     R.toneMapping = THREE.ACESFilmicToneMapping;
     R.toneMappingExposure = 1.0;
     R.shadowMap.enabled = true;
-    R.shadowMap.type = THREE.PCFSoftShadowMap;
+    R.shadowMap.type = this.mobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     this.renderer = R;
 
     const S = new THREE.Scene();
@@ -190,14 +192,21 @@ export class DeskScene {
     const leafGeo = new T.PlaneGeometry(0.62, 0.5);
     D.push(leafGeo);
     const leaves = (x, y, z, n, w, h, m) => {
-      for (let i = 0; i < n; i++) {
-        const o = new T.Mesh(leafGeo, m);
-        o.position.set(x + rnd() * w, y + rnd() * h, z + rnd() * 1.1);
-        o.rotation.set(rnd() * 3, rnd() * 6, rnd() * 3);
-        o.scale.setScalar(0.7 + Math.random() * 0.7);
-        o.castShadow = true;
-        S.add(o);
+      const cnt = this.mobile ? Math.max(4, Math.round(n * 0.6)) : n;
+      const inst = new T.InstancedMesh(leafGeo, m, cnt);
+      const dummy = new T.Object3D();
+      for (let i = 0; i < cnt; i++) {
+        dummy.position.set(x + rnd() * w, y + rnd() * h, z + rnd() * 1.1);
+        dummy.rotation.set(rnd() * 3, rnd() * 6, rnd() * 3);
+        dummy.scale.setScalar(0.7 + Math.random() * 0.7);
+        dummy.updateMatrix();
+        inst.setMatrixAt(i, dummy.matrix);
       }
+      inst.instanceMatrix.needsUpdate = true;
+      inst.castShadow = false;
+      inst.receiveShadow = true;
+      S.add(inst);
+      D.push(inst);
     };
     const pot = (x, y, z, r, m) => cyl(r, r * 0.75, r * 1.6, m, x, y + r * 0.8, z);
     const bonsai = (x, y, z) => {
@@ -279,8 +288,23 @@ export class DeskScene {
     [-4.6, 0, 4.6].forEach(x => box(0.3, 0.9, 1.5, dark, x, 3.65, -1));
     box(9.5, 0.06, 2.7, track(new T.MeshStandardMaterial({ color: 0x33302d, roughness: 0.95 })), 0.2, 3.27, 1.2);
     box(5, 0.3, 1.5, wood, -0.1, 3.45, 1.2);
-    for (let r = 0; r < 5; r++) {
-      for (let k = 0; k < 15; k++) box(0.26, 0.16, 0.21, dark, -2.35 + k * 0.32, 3.68, 0.68 + r * 0.26);
+    {
+      const keyGeo = new T.BoxGeometry(0.26, 0.16, 0.21);
+      const keys = new T.InstancedMesh(keyGeo, dark, 75);
+      const kd = new T.Object3D();
+      let ki = 0;
+      for (let r = 0; r < 5; r++) {
+        for (let k = 0; k < 15; k++) {
+          kd.position.set(-2.35 + k * 0.32, 3.68, 0.68 + r * 0.26);
+          kd.updateMatrix();
+          keys.setMatrixAt(ki++, kd.matrix);
+        }
+      }
+      keys.instanceMatrix.needsUpdate = true;
+      keys.castShadow = false;
+      keys.receiveShadow = true;
+      S.add(keys);
+      D.push(keys, keyGeo);
     }
     ball(0.4, dark, 3.3, 3.45, 1.3).scale.set(0.8, 0.55, 1.2);
     box(3.6, 0.7, 3, leather, 1.2, 0.9, 4.4);
@@ -444,7 +468,7 @@ export class DeskScene {
     const sun = new T.DirectionalLight(0xffd2a0, 0.75);
     sun.position.set(-8, 18, 16);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(this.mobile ? 1024 : 2048, this.mobile ? 1024 : 2048);
     Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 22, bottom: -8, near: 1, far: 60 });
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.bias = -0.0009;
@@ -452,7 +476,10 @@ export class DeskScene {
     S.add(sun);
 
     /* warm pools, his positions, retuned for the current light model */
-    [[0, 13.6, -0.9, 34], [0, 9.8, -0.9, 30], [0, 4, -0.1, 14], [4.2, 9, 0, 34], [-4.7, 12.3, 0.4, 16], [4, 15.3, 0, 16]].forEach(a => {
+    const pools = this.mobile
+      ? [[0, 13.6, -0.9, 46], [0, 9.8, -0.9, 40], [4.2, 9, 0, 40]]
+      : [[0, 13.6, -0.9, 34], [0, 9.8, -0.9, 30], [0, 4, -0.1, 14], [4.2, 9, 0, 34], [-4.7, 12.3, 0.4, 16], [4, 15.3, 0, 16]];
+    pools.forEach(a => {
       const l = new T.PointLight(0xff9a3c, a[3], 22, 2);
       l.position.set(a[0], a[1], a[2]);
       S.add(l);
@@ -558,8 +585,9 @@ export class DeskScene {
     this.t += dt;
     const t = this.t;
     const v = this.VANTAGE[this.vIndex];
-    const toP = this.vantagePoint(v, new THREE.Vector3());
-    const toT = this.vantageTarget(v, new THREE.Vector3());
+    if (!this._toP) { this._toP = new THREE.Vector3(); this._toT = new THREE.Vector3(); }
+    const toP = this.vantagePoint(v, this._toP);
+    const toT = this.vantageTarget(v, this._toT);
     if (this.vProg < 1) {
       this.vProg = Math.min(1, this.vProg + dt / this.vDur);
       const e = this.vProg < 0.5
@@ -583,6 +611,11 @@ export class DeskScene {
 
   render() {
     this.renderer.render(this.scene, this.camera);
+  }
+
+  stats() {
+    const r = this.renderer.info.render;
+    return { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines };
   }
 
   setSize(width, height, pixelRatio) {

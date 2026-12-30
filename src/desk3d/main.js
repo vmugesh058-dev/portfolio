@@ -37,12 +37,15 @@ export async function init(opts) {
   await loadFonts();
 
   let compact = !!opts.compact;
+  /* a coarse pointer or a narrow window means a phone GPU: same look, cheaper path */
+  const coarse = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  const mobile = coarse || window.innerWidth <= 860;
   const screen = new Screen(compact);
   screen.setPanel(opts.panel || { title: '', feats: [], views: [] });
 
   let scene;
   try {
-    scene = new DeskScene(screen.canvas);
+    scene = new DeskScene(screen.canvas, { mobile });
   } catch (e) {
     return null;
   }
@@ -68,8 +71,8 @@ export async function init(opts) {
     const h = host.clientHeight || window.innerHeight;
     if (!w || !h) return;
     const dpr = window.devicePixelRatio || 1;
-    pr = Math.min(dpr, 2);
-    const maxPixels = w < 700 ? 2.0e6 : 3.4e6;
+    pr = Math.min(dpr, mobile ? 1.5 : 2);
+    const maxPixels = mobile ? 1.15e6 : 3.4e6;
     if (w * h * pr * pr > maxPixels) pr = Math.max(1, Math.sqrt(maxPixels / (w * h)));
     scene.setSize(w, h, pr);
   }
@@ -184,13 +187,13 @@ export async function init(opts) {
       sizeTo();
     },
     probe(nx, ny) { return scene.probe(nx, ny); },
+    stats() { return scene.stats(); },
     tickClock() {
       const t = hhmm();
       const views = (opts.panel && opts.panel.views) || [];
       let changed = false;
       views.forEach(v => { if (v && v.clock) { v.tag = t; changed = true; } });
-      if (changed) { screen.dirty = true; screen.setView(index, true); }
-      scene.setScreenTextureDirty();
+      if (changed) { screen.dirty = true; screen.setView(index, true); scene.setScreenTextureDirty(); }
       scene.tickClock();
     },
     setCam(o) { scene.override = o; scene.setSize(host.clientWidth, host.clientHeight, pr); },
