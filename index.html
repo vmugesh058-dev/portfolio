@@ -136,7 +136,7 @@
   nav.scrolled{background:rgba(5,7,14,.84);border-bottom-color:rgba(255,255,255,.08)}
   nav .in{display:flex;align-items:center;justify-content:space-between;height:64px}
   nav .brand{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
-  nav .links{display:flex;gap:30px;font-family:var(--mono);font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:#c2ccdc}
+  nav .links{display:flex;gap:30px;font-family:var(--mono);font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#d3dbe8}
   nav .links a:hover{color:var(--ink)}
   .avail{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .avail i{width:6px;height:6px;border-radius:50%;background:#14cf7f;box-shadow:0 0 12px rgba(20,207,127,.8)}
@@ -145,7 +145,7 @@
         padding:clamp(84px,10vh,120px) max(clamp(22px,4.5vw,72px),calc((100vw - 1720px)/2 + 72px)) clamp(28px,4vh,44px);overflow:visible}
   .hero-copy{position:relative;z-index:2;padding-bottom:22px;will-change:opacity}
   .hero-copy .label{display:block;margin-bottom:26px}
-  h1{font-family:var(--disp);font-weight:800;font-size:clamp(64px,13vw,188px);line-height:.82;letter-spacing:-.02em;margin:0}
+  h1{font-family:var(--disp);font-weight:300;font-size:clamp(64px,13vw,188px);line-height:.86;letter-spacing:-.03em;color:#f2f6ff;margin:0}
   h1 .ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
   h1 .wm{display:block}
   h1 .wm i{display:inline-block;font-style:normal}
@@ -225,8 +225,8 @@
   .stack{display:flex;flex-wrap:wrap;gap:8px}
   .stack span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
               color:#aab6cb;border:1px solid #2b3854;padding:5px 9px;border-radius:2px}
-  .idx{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#8b98b0}
-  .state{display:inline-block;margin-left:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  .idx{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.12em;color:#c3ccdb}
+  .state{display:inline-block;margin-left:8px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
          color:#08111f;background:var(--accent);padding:2px 7px;border-radius:2px}
   .state.line{background:transparent;color:var(--green);border:1px solid rgba(20,207,127,.45)}
   /* device frames */
@@ -304,7 +304,7 @@
   .path .intro{color:#b3bfd1;font-size:16.5px;margin:0 0 40px;max-width:62ch}
   .track{border-top:1px solid var(--line)}
   .node{display:grid;grid-template-columns:150px 1fr;gap:26px;padding:22px 0;border-bottom:1px solid var(--line)}
-  .node .yr{font-family:var(--mono);font-size:13.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#8fb8ff;padding-top:3px}
+  .node .yr{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#a8c8ff;padding-top:3px}
   .node h3{font-family:var(--disp);font-weight:500;font-size:18px;margin:0 0 5px;letter-spacing:-.01em}
   .node p{margin:0;color:#b3bfd1;font-size:16px;max-width:56ch}
   .node h3 .state{margin-left:10px;vertical-align:2px}
@@ -637,7 +637,7 @@
   /* type hierarchy pass: reference contrast - huge display, small tracked eyebrows, quiet body */
   .caps h2,.path h2,.contact h2,.work-head h2{font-size:clamp(34px,4.4vw,76px);line-height:.98;letter-spacing:-.042em;font-weight:600;text-wrap:balance}
   .work-item h2{font-size:clamp(26px,2.9vw,46px);line-height:1.02;letter-spacing:-.035em;font-weight:600}
-  .label{font-size:13.5px;font-weight:500;letter-spacing:.17em;color:#d5dde9}
+  .label{font-size:14px;font-weight:500;letter-spacing:.15em;color:#e2e9f4}
   .hero-copy .sub{font-size:clamp(16.5px,1.25vw,18.5px);line-height:1.62;color:#ccd6e4;max-width:46ch;text-wrap:pretty}
   .work-item p,.caplist p,.node p{font-size:16.5px;line-height:1.68;color:#bcc7d6}
   .hero .btn,.hero .ghost{font-size:12.5px;letter-spacing:.06em}
@@ -674,7 +674,7 @@
     h1{font-size:clamp(44px,13vw,70px)}
     .hero-copy .sub{font-size:15.5px;margin-top:22px}
     .scroll{display:none}
-    .hero-avail{display:block;font-size:9px;letter-spacing:.09em;line-height:2.1;margin-top:24px}
+    .hero-avail{display:block;font-size:12.5px;letter-spacing:.06em;line-height:2;margin-top:24px}
     .hero-avail i{display:inline-block;margin-right:9px;vertical-align:middle}
     .hero-avail span{display:block;padding-left:15px}
     .hero-avail .dot{display:none}
@@ -974,7 +974,7 @@
     color:#e6edf8;font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
     padding:9px 15px;border-radius:999px;cursor:pointer;transition:border-color .3s,color .3s}
   .pp-back:hover{border-color:rgba(255,255,255,.5);color:#fff}
-  .pp-kicker{font-family:var(--mono);font-size:13.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#c2ccdc}
+  .pp-kicker{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#d3dbe8}
   .pp-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
     gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(18px,4vh,52px) clamp(18px,4vw,54px)}
   .pp-copy h2{font-family:var(--disp);font-weight:600;letter-spacing:-.035em;text-wrap:balance;font-size:clamp(28px,3.3vw,50px);line-height:1.03;
@@ -1394,7 +1394,7 @@
     .hero-copy .label{margin-bottom:14px}
     .hero-copy .sub{margin-top:15px;font-size:14.5px;line-height:1.5}
     .hero-btns{margin-top:18px}
-    .hero-avail{margin-top:13px;line-height:1.9;font-size:11px;font-weight:500;letter-spacing:.1em}
+    .hero-avail{margin-top:13px;line-height:1.9;font-size:12.5px;font-weight:500;letter-spacing:.08em}
     .hero-avail span{display:inline;padding-left:0}
     .hero-avail .dot{display:inline}
   }
@@ -1411,7 +1411,7 @@
   @media (max-width:430px){
     nav .in{gap:10px;padding-left:16px;padding-right:16px}
     nav .brand{font-size:11px;letter-spacing:.11em}
-    nav .avail{font-size:9.5px;letter-spacing:.04em;padding:6px 9px;gap:6px;white-space:nowrap}
+    nav .avail{font-size:11px;letter-spacing:.04em;padding:6px 9px;gap:6px;white-space:nowrap}
   }
 </style>
 </head>
@@ -1789,7 +1789,7 @@
    live DOM screen is laid inside it and the plate is scaled around that. */
 (function(){
   var PLATE='assets/plate.webp';
-  var QX0=0.4203,QX1=0.8517,QY0=0.3443,QY1=0.7447,PW=2800,PH=2000;
+  var QX0=0.3890,QX1=0.8950,QY0=0.3140,QY1=0.7803,PW=3840,PH=2742;
   var plates=[];
   /* screen content can be taller than the quad at narrow widths: scale it inside the box
      instead of letting it clip at the bezel */
@@ -2186,7 +2186,7 @@
       { head:'Research', sub:'Web', tag:'4 sources', kind:'list',
         rows:[['1','PPAC fuel price notice, Dec 2026','special 2.94'],
               ['2','Business Daily, 1 Dec','same figure'],
-              ['3','ADNOC station list','3 stations near'],
+              ['3','Station list, anonymous','3 stations near'],
               ['4','Fuel card terms','5% GST applies']],
         answer:'Diesel is 2.94 a litre this month, up from 2.86.' },
       { head:'Connectors', sub:'Drive + Sheets', tag:'Connected', kind:'list',
@@ -2441,7 +2441,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js?v=20261231u').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261231w').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,

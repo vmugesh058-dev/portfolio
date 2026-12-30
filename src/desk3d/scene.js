@@ -97,7 +97,7 @@ export class DeskScene {
     R.outputColorSpace = THREE.SRGBColorSpace;
     R.toneMapping = THREE.ACESFilmicToneMapping;
     R.toneMappingExposure = 1.0;
-    R.shadowMap.enabled = true;
+    R.shadowMap.enabled = !this.mobile;   /* phones skip the shadow pass entirely; the baked contact shadows carry it */
     R.shadowMap.type = this.mobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     this.renderer = R;
 
@@ -467,8 +467,8 @@ export class DeskScene {
     frame(6.98, 16, 1, 1.8, 2.4, sign, track(new T.MeshStandardMaterial({ color: 0x8e1d1a, roughness: 0.75 })), -Math.PI / 2);
 
     /* ---- light: his rig, balanced darker so the copy sits over it ---- */
-    S.add(new T.HemisphereLight(0xffe6c8, 0x2a1a10, 0.55));
-    const sun = new T.DirectionalLight(0xffd2a0, 0.75);
+    S.add(new T.HemisphereLight(0xe8eefc, 0x241a16, 0.62));
+    const sun = new T.DirectionalLight(0xffeede, 0.78);
     sun.position.set(-8, 18, 16);
     sun.castShadow = true;
     sun.shadow.mapSize.set(this.mobile ? 1024 : 2048, this.mobile ? 1024 : 2048);
@@ -483,16 +483,16 @@ export class DeskScene {
       ? [[0, 13.6, -0.9, 46], [0, 9.8, -0.9, 40], [4.2, 9, 0, 40]]
       : [[0, 13.6, -0.9, 34], [0, 9.8, -0.9, 30], [0, 4, -0.1, 14], [4.2, 9, 0, 34], [-4.7, 12.3, 0.4, 16], [4, 15.3, 0, 16]];
     pools.forEach(a => {
-      const l = new T.PointLight(0xff9a3c, a[3], 22, 2);
+      const l = new T.PointLight(0xffb673, a[3] * 0.86, 22, 2);
       l.position.set(a[0], a[1], a[2]);
       S.add(l);
     });
     /* a soft spill from the screen onto the desk and keyboard */
-    const screenSpill = new T.PointLight(0xbcd4ff, 26, 16, 2);
+    const screenSpill = new T.PointLight(0xcfe2ff, 32, 16, 2);
     screenSpill.position.set(0, 6.4, -0.2);
     S.add(screenSpill);
     /* a dim fill from behind him so the chair has a shape */
-    const fill = new T.PointLight(0xffcfa4, 6, 18, 2);
+    const fill = new T.PointLight(0xdce8ff, 7, 18, 2);
     fill.position.set(0.6, 8.2, 7.5);
     S.add(fill);
   }

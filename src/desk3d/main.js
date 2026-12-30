@@ -95,7 +95,7 @@ export async function init(opts) {
 
   function tick(now) {
     raf = requestAnimationFrame(tick);
-    if (!visible) { last = now; return; }
+    if (!visible || document.hidden) { last = now; return; }
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
     scene.update(dt);
