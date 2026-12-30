@@ -5,7 +5,7 @@
 const WIDE = { w: 1200, h: 750 };
 let Z = 1.3;   /* type scale: the monitor is small in frame, so the app reads big */
 const NARROW = { w: 660, h: 412 };
-const DPR = 1.2;
+const DPR = Math.min(2, Math.max(1.5, (typeof window !== 'undefined' && window.devicePixelRatio) || 1));
 
 const C = {
   page: '#eef1f6',

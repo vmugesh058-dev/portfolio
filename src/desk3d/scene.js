@@ -115,8 +115,8 @@ export class DeskScene {
     const D = this.disposables;
     const track = o => { D.push(o); return o; };
 
-    const woodTex = map(grain('#5c3016', '#2c1408', '#8a5228', false), 3, 2);
-    const darkTex = map(grain('#231a15', '#0e0906', '#3d2c21', true), 3, 3);
+    const woodTex = map(grain('#5c3016', '#2c1408', '#8a5228', false), 4.5, 1.3);
+    const darkTex = map(grain('#231a15', '#0e0906', '#3d2c21', true), 5, 5);
     const wallTex = map(plaster('#b08a63'), 3, 3);
     const leafTex = map(leafArt('#3f6b25', '#1f3d13'));
     const leafTex2 = map(leafArt('#88a536', '#4d6a1c'));
@@ -134,9 +134,12 @@ export class DeskScene {
       roughness: 0.85, metalness: 0, color: 0xe6ecd4
     }));
     const glow = track(new T.MeshStandardMaterial({ color: 0xffb45a, emissive: 0xff9a3c, emissiveIntensity: 1.1, roughness: 0.6 }));
+    const leatherBump = map(grain('#808080', '#5a5a5a', '#a8a8a8', true), 6, 6);
+    D.push(leatherBump);
     const leather = track(new T.MeshPhysicalMaterial({
-      color: 0x8f4420, roughness: 0.48, metalness: 0.02,
-      clearcoat: 0.35, clearcoatRoughness: 0.6
+      color: 0x8f4420, roughness: 0.46, metalness: 0.02,
+      clearcoat: 0.22, clearcoatRoughness: 0.7,
+      bumpMap: leatherBump, bumpScale: 0.045
     }));
     const wall = track(new T.MeshStandardMaterial({ map: wallTex, color: 0xbfa084, roughness: 0.95, metalness: 0 }));
     const paper = track(new T.MeshStandardMaterial({ color: 0xe9e1d2, roughness: 0.9, metalness: 0 }));
@@ -263,6 +266,42 @@ export class DeskScene {
     box(3, 0.2, 0.4, dark, 1.2, -1.6, 4.4);
     box(0.4, 0.2, 3, dark, 1.2, -1.6, 4.4);
     box(2, 1.3, 1, track(new T.MeshStandardMaterial({ color: 0x2b231c, roughness: 0.92 })), 3, 3.3, 5.9);
+
+    /* soft contact shadows so nothing on the desk or the shelves floats */
+    const shadowCv = cv(128, 128);
+    (() => {
+      const x = shadowCv.getContext('2d');
+      const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, 'rgba(0,0,0,.85)');
+      g.addColorStop(0.5, 'rgba(0,0,0,.32)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    })();
+    const shadowMap = map(shadowCv);
+    D.push(shadowMap);
+    const shadowMat = track(new T.MeshBasicMaterial({
+      map: shadowMap, transparent: true, opacity: 0.62, depthWrite: false, toneMapped: false
+    }));
+    const contact = (x, z, w, d, o, y) => {
+      const m = new T.Mesh(new T.PlaneGeometry(w, d), shadowMat.clone());
+      m.material.opacity = o == null ? 0.62 : o;
+      D.push(m.material, m.geometry);
+      m.rotation.x = -Math.PI / 2;
+      m.position.set(x, y == null ? 3.232 : y, z);
+      m.renderOrder = 1;
+      S.add(m);
+    };
+    contact(0, -0.62, 3.4, 1.5, 0.5);
+    contact(0, 1.2, 5.6, 2.2, 0.34);
+    contact(-5, 1, 1.5, 1.5, 0.5);
+    contact(-6.3, 0.2, 1.3, 1.3, 0.45);
+    contact(5.7, 0.4, 1.4, 1.4, 0.45);
+    contact(-4.2, -1, 2.1, 1.7, 0.42);
+    contact(4.2, -1, 2.1, 1.7, 0.42);
+    contact(-0.9, -1.6, 2.6, 1.2, 0.4, 10.24);
+    contact(1.1, -1.1, 1.6, 1.6, 0.42, 10.24);
+    contact(3.2, -1.3, 1.9, 1.5, 0.34, 10.24);
+    contact(-5, -1, 1.4, 1.4, 0.4, 10.24);
 
     /* ---- monitor: his bezel, the panel's own screen in it ---- */
     box(7, 4.42, 0.25, dark, 0, 6.9, -1.6);
@@ -400,8 +439,8 @@ export class DeskScene {
     screenSpill.position.set(0, 6.4, -0.2);
     S.add(screenSpill);
     /* a dim fill from behind him so the chair has a shape */
-    const fill = new T.PointLight(0xffcfa4, 22, 24, 2);
-    fill.position.set(1.5, 9, 9);
+    const fill = new T.PointLight(0xffcfa4, 9, 20, 2);
+    fill.position.set(0.6, 8.2, 7.5);
     S.add(fill);
   }
 
