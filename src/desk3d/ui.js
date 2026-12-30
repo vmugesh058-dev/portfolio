@@ -289,6 +289,7 @@ export class Screen {
   }
 
   body(ctx, v, panel) {
+    if (!v) return;   /* a panel can be mounted before its views arrive */
     const W = this.W, H = this.H;
     const x = 352, pad = 34;
     const top = 74;
