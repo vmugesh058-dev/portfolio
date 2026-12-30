@@ -606,6 +606,34 @@
   .js3d .scene .world,.js3d .scene .dev,.js3d .scene .phone,.js3d .scene .phone.lap{transform:none!important;perspective:none!important}
   .js3d .scene .scr{will-change:transform;border-radius:3px!important;border-color:transparent!important;box-shadow:none!important;background:#fff!important}
 
+  /* ---- 3D desk: his model, full-bleed behind the panel, copy on a scrim ---- */
+  .pp{background:#080604}
+  .pp3d{position:absolute;inset:0;z-index:0;overflow:hidden;background:#080604}
+  .pp3d-host{position:absolute;inset:0}
+  .pp3d-webgl{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;
+    transition:opacity .9s ease;pointer-events:none}
+  .pp3d-webgl.on{opacity:1}
+  .pp3d-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:opacity .9s ease}
+  .pp3d-scrim{position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(90deg,rgba(4,7,16,.97) 0%,rgba(4,7,16,.95) 30%,rgba(4,7,16,.74) 44%,rgba(4,7,16,.18) 60%,rgba(4,7,16,0) 70%),
+      linear-gradient(180deg,rgba(4,7,16,.88) 0%,rgba(4,7,16,.12) 20%,rgba(4,7,16,0) 46%),
+      linear-gradient(0deg,rgba(4,7,16,.5) 0%,rgba(4,7,16,0) 26%)}
+  .pp-bar{position:relative;z-index:3;border-bottom:0;
+    background:linear-gradient(180deg,rgba(4,7,16,.72),rgba(4,7,16,0))}
+  .pp-body{position:relative;z-index:2;display:block;
+    padding:clamp(18px,4vh,52px) clamp(18px,4vw,54px)}
+  .pp-copy{max-width:min(600px,44vw);position:relative}
+  .pp-copy p{color:#c3ccda}
+  .pp-feats li{color:rgba(226,232,245,.62)}
+  @media (max-width:860px){
+    .pp3d{position:relative;inset:auto;height:52vh;flex:0 0 auto}
+    .pp3d-scrim{background:linear-gradient(180deg,rgba(4,7,16,.35) 0%,rgba(4,7,16,0) 34%,rgba(4,7,16,.55) 78%,rgba(4,7,16,.96) 100%)}
+    .pp-body{padding-top:26px}
+    .pp-copy{max-width:none}
+  }
+
   /* type hierarchy pass: reference contrast - huge display, small tracked eyebrows, quiet body */
   .caps h2,.path h2,.contact h2,.work-head h2{font-size:clamp(34px,4.4vw,76px);line-height:.98;letter-spacing:-.038em;font-weight:600}
   .work-item h2{font-size:clamp(26px,2.9vw,46px);line-height:1.02;letter-spacing:-.035em;font-weight:600}
@@ -2278,6 +2306,43 @@
     return h + '</div>';
   }
 
+/* one desk scene for the whole site: a single WebGL context, moved into
+   whichever panel is open, its screen driven by that panel's own list */
+var DESK = { d: null, load: null, page: null };
+function deskFor(page, cfg, feats, views){
+  var host = page.querySelector('.pp3d-host');
+  function attach(d){
+    if (!d) return;
+    d.setHost(host);
+    d.setPanel({
+      title: cfg.title,
+      feats: feats.map(function(li){ return li.querySelector('span').textContent.trim(); }),
+      views: views || []
+    });
+    d.setCompact(innerWidth <= 860);
+    d.setView(page.__view || 0, false);
+    var still = page.querySelector('.pp3d-still');
+    if (still) still.style.opacity = '0';
+    DESK.page = page;
+    if (page.classList.contains('on')) d.show();
+  }
+  if (DESK.d) { attach(DESK.d); return; }
+  if (DESK.load) { DESK.load.then(attach); return; }
+  DESK.load = import('./assets/desk3d.js').then(function(mod){
+    return mod.init({
+      host: host,
+      compact: innerWidth <= 860,
+      panel: { title: cfg.title, feats: [], views: [] },
+      onView: function(i){ if (DESK.page && DESK.page.__mark) DESK.page.__mark(i); }
+    });
+  }).then(function(d){
+    if (!d) return null;
+    DESK.d = d;
+    attach(d);
+    return d;
+  }).catch(function(){ return null; });
+}
+
 function buildPage(cfg){
     var source = document.querySelector(cfg.source);
     var sceneEl = source && source.querySelector('.scene');
@@ -2299,46 +2364,39 @@ function buildPage(cfg){
         '<button class="pp-back" type="button">&#8592; Back</button>' +
         '<span class="pp-kicker">' + cfg.kicker + '</span>' +
       '</div>' +
+      '<div class="pp3d">' +
+        '<img class="pp3d-still" src="assets/desk-still.jpg" alt="" decoding="async">' +
+        '<div class="pp3d-host"></div>' +
+        '<div class="pp3d-scrim"></div>' +
+      '</div>' +
       '<div class="pp-body">' +
         '<div class="pp-copy">' +
           '<h2>' + cfg.title + '</h2>' +
           '<p>' + cfg.line + '</p>' +
           '<ul class="pp-feats" role="tablist" aria-label="Views">' + rows + '</ul>' +
         '</div>' +
-        '<div class="pp-stage"></div>' +
       '</div>';
 
-    var clone = sceneEl.cloneNode(true);
-    Array.prototype.forEach.call(clone.querySelectorAll('[id]'), function(node){ node.removeAttribute('id'); });
-    /* the row scene arrives already fitted to the row's quad: clear that before the page fits it again */
-    Array.prototype.forEach.call(clone.querySelectorAll('.scr,.lid,.stackwrap,.s3d'), function(node){
-      node.style.transform=''; node.style.width=''; node.style.height=''; node.style.left=''; node.style.top='';
-    });
-    page.querySelector('.pp-stage').appendChild(clone);
-
-    var scene = new Scene(clone);
     var feats = Array.prototype.slice.call(page.querySelectorAll('.pp-feats li'));
-    scene.bindRows(feats);
-    scene.show(0);
-
-    /* the panel's own list drives its own screen: each item swaps the drawn view */
     var views = PV[cfg.key] || null;
-    var screenEl = clone.querySelector('.scr') || clone.querySelector('.lid') || clone.querySelector('.stackwrap');
-    var pv = null;
-    if (views && screenEl){
-      Array.prototype.forEach.call(screenEl.querySelectorAll('.cyc'), function(n){ n.style.display = 'none'; });
-      pv = document.createElement('div'); pv.className = 'pv';
-      screenEl.appendChild(pv);
-    }
-    function selectView(i){
+
+    /* the panel's own list drives the monitor: each item swaps the app view */
+    function markFeat(i){
       feats.forEach(function(li, k){
         li.classList.toggle('on', k === i);
         var b = li.querySelector('button');
         if (b){ b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; }
       });
-      if (pv && views[i]) pv.innerHTML = renderPV(views[i]);
-      if (window.__fit3d) window.__fit3d();
     }
+    function selectView(i){
+      page.__view = i;
+      markFeat(i);
+      if (DESK.d) DESK.d.setView(i, false);
+      else if (DESK.load) DESK.load.then(function(d){ if (d) d.setView(i, false); });
+    }
+    page.__select = selectView;
+    page.__mark = markFeat;
+    page.__ensureDesk = function(){ deskFor(page, cfg, feats, views); };
     feats.forEach(function(li, i){
       var b = li.querySelector('button');
       if (!b) return;
@@ -2372,58 +2430,21 @@ function buildPage(cfg){
       if (other !== page) other.classList.remove('on', 'in');
     });
 
-    var sceneEl = page.querySelector('.scene');
-    var originScene = originRow && originRow.querySelector('.scene');
-    var from = originScene ? originScene.getBoundingClientRect() : null;
-
     document.body.classList.add('pp-open');
     page.classList.add('on');
-    /* the page now has its real size: fit the plate and the screen before the morph starts */
     void page.offsetWidth;
-    if (window.__fit3d) window.__fit3d();
-
-    if (from && !reduceMotion) {
-      var to = sceneEl.getBoundingClientRect();
-      var dx = from.left - to.left;
-      var dy = from.top - to.top;
-      var sx = from.width / to.width;
-      var sy = from.height / to.height;
-
-      sceneEl.style.transition = 'none';
-      sceneEl.style.transformOrigin = '0 0';
-      var flight = sceneEl.animate([
-        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')', opacity: .35 },
-        { transform: 'translate(0,0) scale(1,1)', opacity: 1 }
-      ], { duration: 1000, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
-      flight.onfinish = function(){
-        sceneEl.style.transition = '';
-        sceneEl.style.transform = '';
-        flight.cancel();
-        if (window.__fit3d) window.__fit3d();
-      };
-    }
-
-    requestAnimationFrame(function(){ page.classList.add('in'); window.__fit3d && window.__fit3d(); setTimeout(function(){ window.__fit3d && window.__fit3d(); },520); });
+    if (page.__ensureDesk) page.__ensureDesk();
+    requestAnimationFrame(function(){ page.classList.add('in'); });
     page.querySelector('.pp-back').focus({ preventScroll: true });
   }
 
   function closePage(page){
-    var sceneEl = page.querySelector('.scene');
     page.classList.remove('in');
-    if (reduceMotion) { page.classList.remove('on'); document.body.classList.remove('pp-open'); return; }
-    sceneEl.style.transition = 'none';
-    sceneEl.style.transformOrigin = '0 0';
-    var out = sceneEl.animate([
-      { transform: 'none', opacity: 1 },
-      { transform: 'scale(.96)', opacity: 0 }
-    ], { duration: 420, easing: 'cubic-bezier(.4,0,1,1)', fill: 'both' });
-    out.onfinish = function(){
+    if (page.__desk && page.__desk.hide) page.__desk.hide();
+    setTimeout(function(){
       page.classList.remove('on');
-      sceneEl.style.transition = '';
-      sceneEl.style.transform = '';
-      out.cancel();
       document.body.classList.remove('pp-open');
-    };
+    }, reduceMotion ? 0 : 240);
   }
 
   PAGES.forEach(buildPage);
