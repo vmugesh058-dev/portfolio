@@ -127,7 +127,7 @@ export class Screen {
     i = ((i % n) + n) % n;
     if (i === this.index && !this.dirty) return;
     this.index = i;
-    this.paint(!animate);
+    this.paint(true);   /* draw the whole frame now: a partial fade can leave the old view up */
   }
 
   /* draw the current view into the buffer, then composite into the texture canvas */
