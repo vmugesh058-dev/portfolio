@@ -270,12 +270,17 @@ export class DeskScene {
       });
     }, true);
 
+    let clockCanvas = null;
     const clock = tex(256, 80, c => {
+      clockCanvas = c.canvas;   /* the draw callback gets the 2d context, not the canvas */
       c.fillStyle = '#0c0c0c'; c.fillRect(0, 0, 256, 80);
       c.fillStyle = '#fff'; c.font = '56px ui-monospace, monospace'; c.textAlign = 'center';
       c.fillText(clockText(), 128, 60);
     }, false);
-    this.clockTex = clock;
+    /* tex() returns the material, so the texture is its map */
+    this.clockTex = clock.map || clock;
+    this.clockMat = clock;
+    this.clockCanvas = clockCanvas;
 
     /* ---- room, desk, chair (his layout) ---- */
     box(16, 22, 0.4, wall, 0, 9, -2.4);
@@ -515,13 +520,13 @@ export class DeskScene {
 
   /* once a minute: repaint just the little desk clock, not the whole screen */
   tickClock() {
-    const t = this.clockTex;
-    if (!t || !t.image || !t.image.getContext) return;
-    const c = t.image.getContext('2d');
+    const cv = this.clockCanvas || (this.clockTex && this.clockTex.image);
+    if (!cv || !cv.getContext) return;
+    const c = cv.getContext('2d');
     c.fillStyle = '#0c0c0c'; c.fillRect(0, 0, 256, 80);
     c.fillStyle = '#fff'; c.font = '56px ui-monospace, monospace'; c.textAlign = 'center';
     c.fillText(clockText(), 128, 60);
-    t.needsUpdate = true;
+    if (this.clockTex) { this.clockTex.needsUpdate = true; }
   }
 
   setScreenTextureDirty() {
