@@ -52,8 +52,28 @@ function rig(scene, warm) {
   scene.add(spot); scene.add(spot.target);
   const desk = new T.Mesh(new T.BoxGeometry(26, 0.6, 14), new T.MeshStandardMaterial({ color: PAL.wood, roughness: 0.9 }));
   desk.position.set(0, -0.3, 0); scene.add(desk);
-  const wall = new T.Mesh(new T.PlaneGeometry(26, 16), new T.MeshStandardMaterial({ color: PAL.wall, roughness: 1 }));
+  const wallTex = cv(256, 256, (c, w, h) => {
+    c.fillStyle = '#bfa084'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 5000; i++) { c.fillStyle = 'rgba(' + (150 + Math.random() * 60 | 0) + ',' + (110 + Math.random() * 40 | 0) + ',70,' + (Math.random() * 0.07).toFixed(3) + ')'; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+  });
+  wallTex.wrapS = wallTex.wrapT = T.RepeatWrapping; wallTex.repeat.set(2, 1.4);
+  const wall = new T.Mesh(new T.PlaneGeometry(26, 16), new T.MeshStandardMaterial({ map: wallTex, roughness: 1 }));
   wall.position.set(0, 7.4, -3.2); scene.add(wall);
+}
+
+
+/* a soft contact shadow so nothing floats: a dark radial blob just above the surface */
+const blobTex = () => cv(128, 128, (c, w, h) => {
+  const g = c.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+  g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(0.55, 'rgba(0,0,0,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+});
+let BLOB = null;
+function shadowBlob(scene, x, y, z, rx, rz) {
+  if (!BLOB) BLOB = blobTex();
+  const m = new T.Mesh(new T.PlaneGeometry(rx, rz), new T.MeshBasicMaterial({ map: BLOB, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); scene.add(m);
+  return m;
 }
 
 const paper = (tex, w, h) => new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex, roughness: 0.92 }));
@@ -77,20 +97,33 @@ function subject(name, scene) {
     cup.position.set(-3.4, 0.85, 1.2); add(cup);
   } else if (name === 'controlroom') {
     /* a place, not a prop: a plinth, the tower on it, desks around it, figures at work */
-    const floor = new T.Mesh(new T.BoxGeometry(30, 0.4, 22), new T.MeshStandardMaterial({ color: 0x2b2118, roughness: 0.95 }));
+    const floorTex = cv(512, 512, (c, w, h) => {
+      c.fillStyle = '#2b2118'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 9000; i++) { c.fillStyle = 'rgba(' + (120 + Math.random() * 60 | 0) + ',' + (90 + Math.random() * 40 | 0) + ',60,' + (Math.random() * 0.05).toFixed(3) + ')'; c.fillRect(Math.random() * w, Math.random() * h, 3, 2); }
+      c.strokeStyle = 'rgba(0,0,0,.16)'; c.lineWidth = 2;
+      for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(0, i * 58); c.lineTo(w, i * 58); c.stroke(); }
+    });
+    floorTex.wrapS = floorTex.wrapT = T.RepeatWrapping; floorTex.repeat.set(3, 2);
+    const floor = new T.Mesh(new T.BoxGeometry(30, 0.4, 22), new T.MeshStandardMaterial({ map: floorTex, color: 0xffffff, roughness: 0.95 }));
     floor.position.set(0, -0.2, 0); add(floor);
     const plinth = new T.Mesh(new T.BoxGeometry(9, 0.5, 9), new T.MeshStandardMaterial({ color: 0x3a2a1c, roughness: 0.85 }));
     plinth.position.set(0, 0.25, 0); add(plinth);
-    const lit = cv(256, 40, (c, w, h) => {
+    const litFor = f => cv(256, 40, (c, w, h) => {
       c.fillStyle = '#0f1720'; c.fillRect(0, 0, w, h);
-      for (let i = 0; i < 30; i++) { c.fillStyle = i % 5 ? '#ffcf8a' : '#8fb8ff'; c.fillRect(5 + i * 8.4, 12, 5, 18); }
+      let seed = 7 + f * 31;
+      const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+      for (let i = 0; i < 30; i++) {
+        const r = rnd();
+        c.fillStyle = r > 0.82 ? '#8fb8ff' : r > 0.28 ? '#ffcf8a' : '#1b2634';
+        c.fillRect(5 + i * 8.4, 12, 5, 18);
+      }
     });
     for (let f = 0; f < 12; f++) {
       const w = 5.2 - f * 0.14;
       const floorSlab = new T.Mesh(new T.BoxGeometry(w, 0.26, w), new T.MeshStandardMaterial({ color: 0x323a46, roughness: 0.65 }));
       floorSlab.position.set(0, 0.6 + f * 0.52, 0); add(floorSlab);
       for (const [dx, dz, ry] of [[0, w / 2 + 0.02, 0], [0, -w / 2 - 0.02, Math.PI], [w / 2 + 0.02, 0, Math.PI / 2], [-w / 2 - 0.02, 0, -Math.PI / 2]]) {
-        const band = new T.Mesh(new T.PlaneGeometry(w * 0.94, 0.26), new T.MeshBasicMaterial({ map: lit, toneMapped: false }));
+        const band = new T.Mesh(new T.PlaneGeometry(w * 0.94, 0.26), new T.MeshBasicMaterial({ map: litFor(f), toneMapped: false }));
         band.position.set(dx, 0.6 + f * 0.52, dz); band.rotation.y = ry; add(band);
       }
     }
@@ -99,15 +132,43 @@ function subject(name, scene) {
     const skin = new T.MeshStandardMaterial({ color: 0xe8cfae, roughness: 0.7 });
     const cloth = [0x6b7f9e, 0x8a5f4a, 0x5f7a63, 0x7a6b8e];
     const spots = [[-8, 2.5], [-7, -3], [7.5, 3], [8, -2.5], [-1.5, 7.5], [2, -7.5]];
+    const paperMat = new T.MeshStandardMaterial({ color: 0xe9e1d2, roughness: 0.9 });
+    const chairMat = new T.MeshStandardMaterial({ color: 0x3a2a1c, roughness: 0.85 });
     spots.forEach(([x, z], i) => {
-      const d = new T.Mesh(new T.BoxGeometry(2.6, 0.18, 1.5), wood);
-      d.position.set(x, 1.5, z); d.rotation.y = Math.atan2(-x, -z); add(d);
-      const leg = new T.Mesh(new T.BoxGeometry(0.18, 1.5, 0.18), wood);
-      leg.position.set(x, 0.75, z); add(leg);
-      const body = new T.Mesh(new T.CylinderGeometry(0.42, 0.5, 1.5, 12), new T.MeshStandardMaterial({ color: cloth[i % cloth.length], roughness: 0.8 }));
-      body.position.set(x, 2.35, z + 1.1); add(body);
-      const head = new T.Mesh(new T.SphereGeometry(0.36, 16, 12), skin);
-      head.position.set(x, 3.3, z + 1.1); add(head);
+      const ry = Math.atan2(-x, -z);
+      const top = new T.Mesh(new T.BoxGeometry(2.6, 0.16, 1.5), wood);
+      top.position.set(x, 1.5, z); top.rotation.y = ry; add(top);
+      [[-1.1, -0.6], [1.1, -0.6], [-1.1, 0.6], [1.1, 0.6]].forEach(([ox, oz]) => {
+        const leg = new T.Mesh(new T.BoxGeometry(0.16, 1.45, 0.16), wood);
+        leg.position.set(x + ox * Math.cos(ry) - oz * Math.sin(ry), 0.72, z + ox * Math.sin(ry) + oz * Math.cos(ry)); add(leg);
+      });
+      /* a sheet on the desk and a small lamp */
+      const sheet = new T.Mesh(new T.PlaneGeometry(0.9, 1.2), paperMat);
+      sheet.rotation.x = -Math.PI / 2; sheet.rotation.z = ry + 0.2; sheet.position.set(x - 0.6, 1.6, z); add(sheet);
+      const lampArm = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.9, 8), chairMat);
+      lampArm.position.set(x + 0.9, 1.95, z - 0.3); add(lampArm);
+      const lampHead = new T.Mesh(new T.ConeGeometry(0.34, 0.4, 14), chairMat);
+      lampHead.position.set(x + 0.9, 2.45, z - 0.3); lampHead.rotation.x = 0.5; add(lampHead);
+      /* chair behind the desk */
+      const seat = new T.Mesh(new T.BoxGeometry(1.1, 0.14, 1.1), chairMat);
+      seat.position.set(x, 1.15, z + 1.15); seat.rotation.y = ry; add(seat);
+      const back = new T.Mesh(new T.BoxGeometry(1.1, 1.1, 0.12), chairMat);
+      back.position.set(x, 1.7, z + 1.68); back.rotation.y = ry; add(back);
+      /* a figure: body, shoulders, arms, neck, head */
+      const bodyMat = new T.MeshStandardMaterial({ color: cloth[i % cloth.length], roughness: 0.8 });
+      const torso = new T.Mesh(new T.CylinderGeometry(0.38, 0.46, 1.1, 16), bodyMat);
+      torso.position.set(x, 2.0, z + 1.2); add(torso);
+      const shoulders = new T.Mesh(new T.SphereGeometry(0.44, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), bodyMat);
+      shoulders.position.set(x, 2.55, z + 1.2); shoulders.scale.set(1, 0.62, 0.8); add(shoulders);
+      [-1, 1].forEach(sg => {
+        const arm = new T.Mesh(new T.CylinderGeometry(0.1, 0.09, 0.95, 10), bodyMat);
+        arm.position.set(x + sg * 0.44, 2.15, z + 1.2); arm.rotation.z = sg * 0.22; add(arm);
+      });
+      const neck = new T.Mesh(new T.CylinderGeometry(0.11, 0.11, 0.16, 10), skin);
+      neck.position.set(x, 2.72, z + 1.2); add(neck);
+      const head = new T.Mesh(new T.SphereGeometry(0.33, 20, 16), skin);
+      head.position.set(x, 3.02, z + 1.2); head.scale.set(1, 1.08, 1); add(head);
+      shadowBlob(scene, x, 0.03, z, 4.2, 3.4);
     });
   } else if (name === 'design') {
     const s = paper(sheetTex('wire'), 7, 9); s.rotation.x = -Math.PI / 2 + 0.12; s.position.set(0, 0.06, 0); add(s);
