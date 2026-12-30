@@ -1438,6 +1438,7 @@
   .hero-copy .sub,.lede,.work-item p,.path .intro,.node p,.caplist p,.contact p,
   .pp-line,.kural .en,.hero-avail{font-weight:500}
   .idx,.label,.state,.node .yr,.pp-kicker{font-weight:600}
+  .clk-colon{font-style:normal;transition:none;display:inline-block}
   h1{font-weight:300}
   h1 .thin{font-weight:400}
 </style>
@@ -2437,18 +2438,30 @@ var DESK = { d: null, load: null, page: null };
 /* One timer for every clock on the page. It fires on each second boundary, reads
    the time fresh (it never adds a second, so a throttled tab cannot drift), and
    repaints the screen only when the minute text actually changes. */
-var CLOCK = { timer: 0, last: '' };
+var CLOCK = { timer: 0, last: '', colon: true };
 function liveHHMM(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
 function tickClocks(){
+  /* the colon blinks on the second boundary: on for the even second, off for the
+     odd one. Derived from the clock itself, so a hidden tab resumes in phase. */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sec = new Date().getSeconds();
+  window.__colonOn = reduce ? true : (sec % 2 === 0);
   var t = liveHHMM();
   try {
     var els = document.querySelectorAll('[data-clk], .p-top > span:first-child');
     for (var i=0;i<els.length;i++){
       var el = els[i];
-      if (el.hasAttribute('data-clk') || /^\d{1,2}:\d{2}$/.test(el.textContent.trim())) el.textContent = t;
+      var mine = el.hasAttribute('data-clk') || /^\d{1,2}[: ]\d{2}$/.test(el.textContent.trim());
+      if (!mine) continue;
+      var parts = t.split(':');
+      var html = parts[0] + '<i class="clk-colon">:</i>' + parts[1];
+      if (el.innerHTML !== html) el.innerHTML = html;
+      var c = el.querySelector('.clk-colon');
+      if (c) c.style.opacity = window.__colonOn ? '1' : '0';
     }
-    /* the canvas clocks are expensive to repaint, so they follow the minute only */
-    if (t !== CLOCK.last && DESK.d && DESK.d.tickClock) DESK.d.tickClock();
+    /* the canvas clocks repaint on the minute and on each colon change */
+    if ((t !== CLOCK.last || window.__colonOn !== CLOCK.colon) && DESK.d && DESK.d.tickClock) DESK.d.tickClock();
+    CLOCK.colon = window.__colonOn;
   } catch(e) { if (window.console && console.warn) console.warn('clock', e); }
   CLOCK.last = t;
 }
@@ -2485,7 +2498,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js?v=20261232g').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261232h').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,

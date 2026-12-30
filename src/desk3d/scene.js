@@ -76,7 +76,8 @@ function map(canvas, rx, ry) {
 /* -------------------------------------------------------------------- scene */
 const clockText = () => {
   const d = new Date();
-  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const sep = (typeof window !== 'undefined' && window.__colonOn === false) ? ' ' : ':';
+  return String(d.getHours()).padStart(2, '0') + sep + String(d.getMinutes()).padStart(2, '0');
 };
 
 export class DeskScene {

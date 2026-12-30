@@ -85,10 +85,13 @@ function cell(v) {
 }
 
 
-/* the real local time, same format the scene already used */
+/* the real local time, same format the scene already used. The colon blinks off
+   the second hand: the page timer sets window.__colonOn once per second, so every
+   clock on the page blinks together and none of them can drift. */
 export const hhmm = () => {
   const d = new Date();
-  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const sep = (typeof window !== 'undefined' && window.__colonOn === false) ? ' ' : ':';
+  return String(d.getHours()).padStart(2, '0') + sep + String(d.getMinutes()).padStart(2, '0');
 };
 
 export class Screen {
