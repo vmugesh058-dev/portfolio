@@ -2343,7 +2343,10 @@ function tickClocks(){
   if (DESK.d && DESK.d.tickClock) DESK.d.tickClock();
 }
 tickClocks();
-(function(){ var ms = (60 - new Date().getSeconds()) * 1000 + 60; setTimeout(function(){ tickClocks(); setInterval(tickClocks, 60000); }, ms); })();
+(function(){
+  var ms = (60 - new Date().getSeconds()) * 1000 + 20;
+  setTimeout(function(){ tickClocks(); setInterval(tickClocks, 15000); }, ms);
+})();
 function deskFor(page, cfg, feats, views){
   var host = page.querySelector('.pp3d-host');
   function attach(d){
@@ -2356,6 +2359,7 @@ function deskFor(page, cfg, feats, views){
     });
     d.setCompact(innerWidth <= 860);
     d.setView(page.__view || 0, false);
+    if (d.tickClock) d.tickClock();
     var still = page.querySelector('.pp3d-still');
     if (still) still.style.opacity = '0';
     DESK.page = page;
@@ -2363,7 +2367,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261231b').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,
