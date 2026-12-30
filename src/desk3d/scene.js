@@ -262,7 +262,7 @@ export class DeskScene {
     cyl(0.2, 0.2, 2.4, dark, 1.2, -0.5, 4.4);
     box(3, 0.2, 0.4, dark, 1.2, -1.6, 4.4);
     box(0.4, 0.2, 3, dark, 1.2, -1.6, 4.4);
-    box(2, 1.3, 1, track(new T.MeshStandardMaterial({ color: 0x7d6a58, roughness: 0.85 })), 3, 3.3, 5.9);
+    box(2, 1.3, 1, track(new T.MeshStandardMaterial({ color: 0x2b231c, roughness: 0.92 })), 3, 3.3, 5.9);
 
     /* ---- monitor: his bezel, the panel's own screen in it ---- */
     box(7, 4.42, 0.25, dark, 0, 6.9, -1.6);
