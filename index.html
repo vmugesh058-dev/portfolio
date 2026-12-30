@@ -309,7 +309,7 @@
   /* path */
   .path{padding:13vh 0}
   .path h2{font-family:var(--disp);font-weight:500;font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;margin:16px 0 18px;line-height:1.06;max-width:20ch}
-  .path .intro{color:#b3bfd1;font-size:16.5px;margin:0 0 40px;max-width:62ch}
+  .path .intro{color:#b3bfd1;font-size:16.5px;margin:0 0 40px;max-width:62ch;text-wrap:pretty}
   .track{border-top:1px solid var(--line)}
   .node{display:grid;grid-template-columns:150px 1fr;gap:26px;padding:22px 0;border-bottom:1px solid var(--line)}
   .node .yr{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#a8c8ff;padding-top:3px}
@@ -2453,7 +2453,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js?v=20261231z').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261232a').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,
