@@ -1484,14 +1484,14 @@
     <h2 class="rv d1">What I build</h2>
     <ol class="caplist rv">
       <li class="split" style="--i:0" id="c-evie">
-        <span class="idx">01</span>
+        <span class="idx">01 &middot; 2025</span>
         <div><h3>Personal AI Assistant</h3>
         <p>An Android assistant: chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets. Six tabs, from v0.1 to 1.20.190 across 215 builds.</p></div>
       
           <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="p-head"><div class="t">Personal AI Assistant</div><div class="s">Chat &middot; Tamil + English</div></div><div class="p-body"><div class="bub me">Log the fuel bill from today.</div><div class="bub ai">Read it. $84.00, GST 4.00.</div><div class="bub ai">Written to the sheet, row 12.</div></div></div></div></div></div></div></div></div></li>
       <li class="split" style="--i:1" id="c-board">
         <span class="idx">02</span>
-        <div><h3>Board Room (overview of the AI agents)</h3>
+        <div><h3>Multi Agent Control Room (overview of the AI agents)</h3>
         <p>A virtual office built in Godot where the agents are visible: 74 agents on 21 floors of a one-square-kilometre city. In progress, free assets only.</p></div>
       
           <div class="capart"><div class="scene"><div class="world"><div class="desk"></div><div class="props"><span class="kb"></span><span class="mug"></span><span class="cable"></span><span class="lamp"></span><span class="plant"></span></div><div class="dev"><div class="phone lap"><div class="scr"><div class="cyc on" data-n="1"><div class="flr"><div class="desks"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div><div class="flr-l"><span>21 floors</span><span>74 desks</span><span>shift 2</span></div></div></div></div></div></div></div></div></div></li>
@@ -1625,7 +1625,7 @@
       <div class="node rv"><span class="dot"></span><span class="yr">2023</span><div><h3>Accounting Software and Solutions</h3></div></div>
       <div class="node rv"><span class="dot"></span><span class="yr">2024</span><div><h3>ERP Software</h3></div></div>
       <div class="node rv"><span class="dot"></span><span class="yr">2025</span><div><h3>UI/UX Design</h3></div></div>
-      <div class="node rv"><span class="dot"></span><span class="yr">2026</span><div><h3>Personal AI Assistant, Board Room, AI Automation, AI Orchestration<span class="state line">Now</span></h3><p>v0.1 of the assistant shipped in September; 215 builds later it sits at 1.20.190. The Board Room office is still being built. This is where the work is now.</p></div></div>
+      <div class="node rv"><span class="dot"></span><span class="yr">2026</span><div><h3>Personal AI Assistant, Multi Agent Control Room, AI Automation, AI Orchestration</h3><p>v0.1 of the assistant shipped in September; 215 builds later it sits at 1.20.190. The Multi Agent Control Room office is still being built. This is where the work is now.</p></div></div>
     </div>
 
     <figure class="kural rv">
@@ -1893,7 +1893,7 @@
 </script>
 <div id="tpl" hidden aria-hidden="true"><article class="work-item" id="tpl-evie">
       <div class="rv stg">
-        <span class="idx">01 / ANDROID <span class="state">Shipped</span></span>
+        <span class="idx">01 / ANDROID &middot; UI/UX <span class="state">Shipped</span></span>
         <h2>Personal AI Assistant</h2>
         <p>Chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets. Six tabs, from v0.1 to 1.20.190 across 215 builds, each release passing more than a thousand automated checks first.</p>
         <ul class="feats">
@@ -1917,7 +1917,7 @@
     </article><article class="work-item rev" id="tpl-br">
       <div class="rv stg">
         <span class="idx">02 / 3D <span class="state line">In progress</span></span>
-        <h2>Board Room</h2>
+        <h2>Multi Agent Control Room</h2>
         <p>A private virtual office built from code in Godot: a 21-floor tower in a one-square-kilometre city, 74 agent desks on rotating shifts, a day and night cycle, traffic and people outside. Free assets only.</p>
         <ul class="feats">
           <li><b>21 floors, built from code</b><span>One square kilometre of city around it</span></li>
@@ -2095,11 +2095,11 @@
      Project pages: built once from a source scene, opened with a FLIP
      --------------------------------------------------------------- */
   var PAGES = [
-    { key: 'evie',  source: '#tpl-evie', kicker: '01 / Android / Shipped', title: 'Personal AI Assistant',
+    { key: 'evie',  source: '#tpl-evie', kicker: '01 / Android / UI/UX / Shipped', title: 'Personal AI Assistant',
       line: 'An assistant on Android: chat, two-way voice in English and Tamil, web research, and connectors into my own Drive and Sheets.',
       desc: ["One thread for typing and talking. Ask in English or Tamil, interrupt it mid-answer, and the reply carries on from where you stopped.", "It reads the pages itself and keeps the sources. Every answer arrives with the links and the date each one was read.", "It opens my own Drive and Sheets and writes into them. A bill becomes a row, with the file it came from still attached.", "Chat, voice, research, sheets, drive and notes live in one app. Switching tabs never starts the conversation over."],
       labels: ['Chat and two-way voice', 'Web research', 'Drive and Sheets connectors', 'Six tabs, one app'] },
-    { key: 'board', source: '#tpl-br', kicker: '02 / Godot / In progress', title: 'Board Room',
+    { key: 'board', source: '#tpl-br', kicker: '02 / Godot / In progress', title: 'Multi Agent Control Room',
       line: 'A private virtual office built from code: a 21-floor tower in a one-square-kilometre city, 74 agent desks on rotating shifts, a day and night cycle.',
       desc: ["Twenty-one floors generated from a seed, not modelled by hand. Change the seed and the tower rebuilds itself.", "Seventy-four desks on rotating shifts. Each agent has a job, a floor, and a reason to walk to another one.", "One clock drives the light, the windows and the shifts, so the building empties and fills without anyone scripting it.", "A free camera, or a jump straight to a floor from the bar. The bar keeps the tower's shape readable at a glance."],
       labels: ['Floors, built from code', 'Agents at work', 'Day and night cycle', 'Camera and floor bar'] },
@@ -2435,7 +2435,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js?v=20261231m').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261231n').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,
