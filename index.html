@@ -1547,7 +1547,7 @@
       entries.forEach(function(en){
         if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.target); }
       });
-    }, {rootMargin:'0px 0px -12% 0px', threshold:0.08});
+    }, {rootMargin:'0px 0px -12% 0px', threshold:0});
     els.forEach(function(e){ io.observe(e); });
   }
   // staged scenes: cycles run only while the scene is on screen
