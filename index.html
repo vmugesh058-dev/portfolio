@@ -101,6 +101,7 @@
   src: url(assets/noto-serif-tamil-400-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
 </style>
 <script>document.documentElement.classList.add("js");</script>
 <style>
@@ -1425,6 +1426,15 @@
     nav .brand{font-size:11px;letter-spacing:.11em}
     nav .avail{font-size:11px;letter-spacing:.04em;padding:6px 9px;gap:6px;white-space:nowrap}
   }
+  /* weight pass: the page reads solid again. Only the "Mugi." line stays light,
+     because that one was his explicit ask. Manrope ships 400/500/700/800, so a
+     section title has to sit at 700 to actually look like a title. */
+  .work-item h2,.caplist h3,.node h3,.path h2,.caps h2,.contact h2,.work-head h2{font-weight:700}
+  .hero-copy .sub,.lede,.work-item p,.path .intro,.node p,.caplist p,.contact p,
+  .pp-line,.kural .en,.hero-avail{font-weight:500}
+  .idx,.label,.state,.node .yr,.pp-kicker{font-weight:600}
+  h1{font-weight:300}
+  h1 .thin{font-weight:400}
 </style>
 </head>
 <body>
@@ -2135,12 +2145,12 @@
       labels: ['Bill capture', 'Approval columns', 'Reconciliation', 'The reports'] },
     { key: 'orch',  source: '#tpl-orch', kicker: '03 / Automation', title: 'AI Orchestration',
       line: 'Runs that finish without someone watching them: agents with tools, handoffs between them, and a step that fails saying so out loud instead of quietly carrying on.',
-      desc: ["One run is a list of steps with an order. It starts on a trigger and finishes without anyone watching it.", "Each agent gets the tools its step needs, and hands the result to the next one in a shape that one can read.", "A failed step stops the run and says so out loud, with the input that broke it, instead of carrying on quietly.", "Every run leaves a log: what started, what finished, what was retried, and what a person had to decide."],
+      desc: ["One run is a list of steps with an order. Each step hands its result to the next, and the run finishes without anyone watching it.", "Each agent gets the tools its step needs, and hands the result to the next one in a shape that one can read.", "A failed step stops the run and says so out loud, with the input that broke it, instead of carrying on quietly.", "Every run leaves a log: what started, what finished, what was retried, and what a person had to decide."],
       labels: ['The run', 'Tools and handoffs', 'When a step fails', 'The log'] },
     { key: 'erp',   source: '#tpl-erp', kicker: '04 / Systems', title: 'ERP Software',
-      line: 'Getting data into an ERP, getting reports back out, and taking the manual steps out of the middle.',
-      desc: ["Line items arrive as a sheet the team already knows how to read, with totals that recalculate as rows change.", "The form writes into the ERP's own tables, with the fields it insists on filled before anything posts.", "Reports come back out of the ERP in the shape finance asks for, not the shape the database stores.", "A supplier file is mapped, validated and posted, with the columns it could not map listed rather than guessed."],
-      labels: ['The sheet', 'The entry form', 'The reports', 'The import'] }
+      line: 'Getting data into an ERP, keeping stock honest, and taking the manual steps out of the middle.',
+      desc: ["Line items arrive as a sheet the team already knows how to read, with totals that recalculate as rows change.", "The form writes into the ERP's own tables, with the fields it insists on filled before anything posts.", "Quantities on hand move when a bill posts, so the reorder point is read off the same tables instead of a second spreadsheet.", "A supplier file is mapped, validated and posted, with the columns it could not map listed rather than guessed."],
+      labels: ['The sheet', 'The entry form', 'Stock on hand', 'The import'] }
   ];
 
   var pages = {};
@@ -2179,9 +2189,10 @@
         fields:[['Vendor','Bharat Fuels Pvt Ltd'],['Date','27 Dec 2026'],['Ref','INV-88412'],
                 ['Line 1','Diesel filter  FL-10   x12'],['Tax','5% GST  85.60'],
                 ['Total','$489.00'],['Posted to','1102 · Trade payables']] },
-      { head:'Reports', sub:'Quarter to date', tag:'Oct - Dec', kind:'report',
-        kpis:[['Revenue','412.8k'],['Costs','268.4k'],['Margin','35%']],
-        bars:[62,58,71,66,74,69,81,77,88,84,91,86] },
+      { head:'Stock', sub:'On hand', tag:'after Dec bills', kind:'table',
+        cols:['Item','In','Out','On hand'], num:[1,2,3],
+        rows:[['FL-10','12','9','27'],['BR-04','8','6','14'],['OL-05','18','12','31'],
+              ['TY-17','4','2','6'],['AF-01','21','17','38'],['CL-06','14','11','24']] },
       { head:'Import', sub:'Bills_Nov.csv', tag:'312 rows', kind:'import',
         steps:[['Map columns',1],['Validate',1],['Post',0]],
         log:[['1','File read, 312 rows, 14 columns'],
@@ -2330,48 +2341,43 @@
   /* the capabilities should not all be the same length: each row gets its own count,
      the extra features are real ones, and neighbours never match */
   var EXTRA = {
-    evie: [
-      ['Voice notes and files', 'A voice note becomes text, and the file it came from stays on the row. Tamil and English in the same note are fine.',
-        { head:'Voice notes', sub:'3 kept', tag:'0:06', kind:'list',
-          rows:[['1','Fuel receipt, 6 seconds','read'],['2','Parking slip, 11 seconds','read'],['3','Handwritten note, 20 seconds','read']] }]
-    ],
     board: [
-      ['Shifts and rotas', 'Agents change floors on a rota the building generates. Nobody moves them by hand at the start of a day.',
-        { head:'Shifts', sub:'Rota, week 12', tag:'74 agents', kind:'table', cols:['Agent','Floor','Shift'], num:[1],
-          rows:[['A-014','7','morning'],['A-031','3','evening'],['A-052','11','night'],['A-067','2','morning'],['A-073','9','evening']] }],
-      ['Seed and rebuild', 'The whole tower comes from one seed number. Change it, and the floors, desks and routes rebuild together.',
-        { head:'Seed', sub:'Tower 07', tag:'one number', kind:'cards',
-          cards:[['21','floors from seed 4417'],['74','desks placed'],['1 km²','city block'],['0','assets modelled by hand']] }]
+      ['Routes and stairs', 'Agents take the corridors and lifts that actually connect their floor to the one they are going to. Nobody walks through a wall, and a route that is blocked shows as blocked.',
+        { head:'Route', sub:'Floor 7 to 3', tag:'1:50', kind:'table', cols:['Step','Where','Time'], num:[2],
+          rows:[['1','Desk A-014','0:00'],['2','Lift, floor 7','0:40'],['3','Corridor 3B','1:10'],['4','Desk C-021','1:50']] }],
+      ['The block around it', 'The tower sits in a one-square-kilometre block that is generated too: streets, neighbouring buildings and the ground under it, so the building has a place around it instead of an empty plain.',
+        { head:'Block', sub:'Around the tower', tag:'1 km²', kind:'cards',
+          cards:[['41','buildings in the block'],['14','streets, drawn from the seed'],['220','trees placed'],['0','props modelled by hand']] }]
     ],
     auto: [
-      ['Retries and failures', 'A failed read is retried on the same page. If it fails twice the row is held, and a person is told which field broke.',
-        { head:'Retries', sub:'Today', tag:'4 held', kind:'log',
-          log:[['09:12','run 311: 31 rows posted'],['09:31','row 12 retried, blurred scan'],['09:33','row 12 held, field: total'],['09:40','run 312: 29 posted, 2 held']] }],
-      ['The sheet it writes', 'Rows land in a sheet the team already opens, with the file name and the page kept beside each one.',
-        { head:'Sheet', sub:'Bills, Dec', tag:'31 rows', kind:'table', cols:['Date','Vendor','Amount','Source'], num:[2],
-          rows:[['27 Dec','Bharat Fuels','84.00','p1'],['26 Dec','Falcon Supply','234.00','p2'],['24 Dec','City Utilities','198.50','p1'],['21 Dec','Deccan Auto','2,290.00','p4']] }],
-      ['Who it tells', 'When a run holds a row or misses a total, the person who owns that supplier hears about it that morning.',
-        { head:'Notices', sub:'Who hears what', tag:'3 rules', kind:'list',
-          rows:[['1','Held rows go to the buyer','same day'],['2','Missed totals go to finance','09:00'],['3','Everything else stays in the log','silent']] }]
+      ['Duplicates', 'A bill that arrives twice is caught before it posts. The file, the vendor and the amount are compared, and the second copy is set aside with a note saying which row it matched.',
+        { head:'Duplicates', sub:'Seen before', tag:'2 aside', kind:'table', cols:['File','Matched','Action'],
+          rows:[['FS-2291.jpg','row 12','first copy'],['FS-2291 (1).jpg','row 12','set aside'],['GF-8841.pdf','-','new']] }],
+      ['The review queue', 'Rows the checks could not clear wait in one queue, each with a crop of the field in question beside it, so a person answers a question instead of hunting for the page it came from.',
+        { head:'Queue', sub:'Held rows', tag:'4 waiting', kind:'list',
+          rows:[['1','Row 12, total unreadable','crop'],['2','Row 19, vendor not on the list','crop'],['3','Row 27, date is next year','crop'],['4','Row 31, tax does not add up','crop']] }],
+      ['Multi-page documents', 'A three-page bill, or a statement that is really a table, is split by page and by column before anything is read, so a value cannot land in the wrong field because of where it sat on the page.',
+        { head:'Pages', sub:'3-page bill', tag:'split', kind:'log',
+          log:[['p1','header, vendor and date read'],['p2','line items, 14 rows'],['p3','totals and tax read'],['all','3 pages, one entry']] }]
     ],
     acct: [
-      ['Month close', 'The month closes when every bill has a status and every bank line is matched or explained. What is left is the close.',
-        { head:'Close', sub:'December', tag:'4 open', kind:'report', kpis:[['Bills','31'],['Matched','28'],['Open','3']],
-          bars:[92,88,95,90,97,94,99,96,98,97,99,98] }]
+      ['GST returns', 'The same entries produce the return and the e-invoice, so nothing is typed a second time. A difference between the books and the return is named line by line instead of showing up as one figure.',
+        { head:'GST return', sub:'Dec 2026', tag:'filed', kind:'table', cols:['Head','Books','Return'], num:[1,2],
+          rows:[['Output tax','40.98','40.98'],['Input tax','18.20','18.20'],['Net payable','22.78','22.78'],['Difference','-','0.00']] }]
     ],
     orch: [
       ['Triggers', 'A run starts on a schedule, a new file, or a message. The trigger is one line, so it is easy to see what started what.',
         { head:'Triggers', sub:'3 active', tag:'all runs', kind:'list',
           rows:[['1','Every weekday, 08:00','31 runs'],['2','A file lands in the folder','212 runs'],['3','A message from the buyer','69 runs']] }],
-      ['Retries', 'A step that fails is retried twice with the same input before the run stops. The third failure is the one a person sees.',
-        { head:'Retries', sub:'Policy', tag:'2 tries', kind:'cards',
-          cards:[['2','retries before it stops'],['30s','between tries'],['1','person told'],['0','silent failures']] }],
-      ['Costs per run', 'Every run carries what it spent: tokens, minutes, and the calls it made to other systems, so a cheap run stays cheap.',
+      ['Parallel steps', 'Steps that do not depend on each other run at the same time. The run waits only where their results meet, so three reads cost one read of time.',
+        { head:'Parallel', sub:'Run 312', tag:'3 at once', kind:'flow',
+          nodes:[['Split','3 branches'],['Reader','pdf'],['Checker','rules'],['Writer','sheets'],['Join','one result']] }],
+      ['Approval gates', 'A step can be set to wait for a person. The run parks at that step instead of failing, and carries on from the same place when the answer comes back.',
+        { head:'Approval', sub:'Step 4 of 6', tag:'waiting', kind:'chat',
+          bubbles:[['ai','Step 4 needs a yes: post 31 rows to December.'],['me','Approve.'],['ai','Posted. The run carried on at step 5.']] }],
+      ['Costs per run', 'Every run carries what it spent: tokens, minutes, and the calls it made to other systems, so a cheap run stays cheap and an expensive one is easy to spot.',
         { head:'Cost', sub:'This week', tag:'312 runs', kind:'table', cols:['Run','Steps','Cost'], num:[1,2],
-          rows:[['311','14','0.42'],['312','12','0.38'],['313','21','0.71'],['314','9','0.29']] }],
-      ['Who gets told', 'Each run ends with one line to one person: what it did, what it held, and what still needs a decision.',
-        { head:'The note', sub:'End of run', tag:'one line', kind:'chat',
-          bubbles:[['ai','31 bills posted, 2 held for a missing vendor code.'],['me','Send the held ones to Priya.'],['ai','Sent, with the scans attached.']] }]
+          rows:[['311','14','0.42'],['312','12','0.38'],['313','21','0.71'],['314','9','0.29']] }]
     ]
   };
   Object.keys(EXTRA).forEach(function(k){
@@ -2385,7 +2391,7 @@
   });
 
   function renderPV(v){
-    var h = '<div class="pv-top"><b>' + v.head + '</b><i>' + (v.sub || '') + '</i><u>' + (v.tag || '') + '</u></div><div class="pv-body">';
+    var h = '<div class="pv-top"><b>' + v.head + '</b><i>' + (v.sub || '') + '</i><u' + (v.clock ? ' data-clk="1"' : '') + '>' + (v.clock ? liveHHMM() : (v.tag || '')) + '</u></div><div class="pv-body">';
     if (v.kind === 'table'){
       h += '<table><thead><tr>' + v.cols.map(function(c,i){ return '<th' + (v.num && v.num.indexOf(i) >= 0 ? ' class="num"' : '') + '>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
       v.rows.forEach(function(r){
@@ -2420,19 +2426,37 @@
 /* one desk scene for the whole site: a single WebGL context, moved into
    whichever panel is open, its screen driven by that panel's own list */
 var DESK = { d: null, load: null, page: null };
-/* every clock on screen reads the real local time and ticks once a minute */
+/* One timer for every clock on the page. It fires on each second boundary, reads
+   the time fresh (it never adds a second, so a throttled tab cannot drift), and
+   repaints the screen only when the minute text actually changes. */
+var CLOCK = { timer: 0, last: '' };
 function liveHHMM(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
 function tickClocks(){
   var t = liveHHMM();
-  var bars = document.querySelectorAll('.p-top > span:first-child');
-  for (var i=0;i<bars.length;i++) if (/^\d{1,2}:\d{2}$/.test(bars[i].textContent.trim())) bars[i].textContent = t;
-  if (DESK.d && DESK.d.tickClock) DESK.d.tickClock();
+  try {
+    var els = document.querySelectorAll('[data-clk], .p-top > span:first-child');
+    for (var i=0;i<els.length;i++){
+      var el = els[i];
+      if (el.hasAttribute('data-clk') || /^\d{1,2}:\d{2}$/.test(el.textContent.trim())) el.textContent = t;
+    }
+    /* the canvas clocks are expensive to repaint, so they follow the minute only */
+    if (t !== CLOCK.last && DESK.d && DESK.d.tickClock) DESK.d.tickClock();
+  } catch(e) { if (window.console && console.warn) console.warn('clock', e); }
+  CLOCK.last = t;
 }
+function clockStep(){
+  clearTimeout(CLOCK.timer);
+  CLOCK.timer = setTimeout(function(){
+    tickClocks();
+    if (!document.hidden) clockStep();
+  }, 1000 - (Date.now() % 1000) + 8);
+}
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden) { clearTimeout(CLOCK.timer); CLOCK.timer = 0; }
+  else { tickClocks(); clockStep(); }   /* back from a hidden tab: jump, do not resume */
+});
 tickClocks();
-(function(){
-  var ms = (60 - new Date().getSeconds()) * 1000 + 20;
-  setTimeout(function(){ tickClocks(); setInterval(tickClocks, 15000); }, ms);
-})();
+clockStep();
 function deskFor(page, cfg, feats, views){
   var host = page.querySelector('.pp3d-host');
   function attach(d){
@@ -2453,7 +2477,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js?v=20261232a').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261232c').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,
