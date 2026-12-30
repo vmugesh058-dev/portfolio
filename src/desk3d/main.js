@@ -79,6 +79,17 @@ export async function init(opts) {
   if (ro) ro.observe(host);
   window.addEventListener('resize', sizeTo, { passive: true });
 
+  /* ?fps=1 shows a small readout of the measured frame rate, for a real device */
+  const fpsOn = /[?&]fps=1/.test(location.search);
+  let fpsEl = null, fpsAcc = 0, fpsN = 0, fpsT = 0;
+  if (fpsOn) {
+    fpsEl = document.createElement('div');
+    fpsEl.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:99999;background:rgba(0,0,0,.72);color:#5cf07a;' +
+      'font:600 13px ui-monospace,monospace;padding:7px 10px;border-radius:7px;pointer-events:none;letter-spacing:.04em';
+    fpsEl.textContent = 'fps ...';
+    document.body.appendChild(fpsEl);
+  }
+
   function tick(now) {
     raf = requestAnimationFrame(tick);
     if (!visible) { last = now; return; }
@@ -93,6 +104,15 @@ export async function init(opts) {
       if (advanceTimer > hold) { advanceTimer = 0; setView(index + 1, true); }
     }
     scene.render();
+
+    if (fpsOn && fpsEl) {
+      fpsAcc += dt; fpsN++; fpsT += dt;
+      if (fpsT >= 1) {
+        const fps = fpsN / fpsAcc;
+        fpsEl.textContent = 'fps ' + fps.toFixed(0) + ' · ' + (1000 / Math.max(1e-3, fps)).toFixed(1) + 'ms';
+        fpsAcc = 0; fpsN = 0; fpsT = 0;
+      }
+    }
 
     /* drop resolution rather than frames if the device is struggling */
     frames++;
