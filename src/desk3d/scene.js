@@ -214,8 +214,10 @@ export class DeskScene {
       t.colorSpace = T.SRGBColorSpace;
       D.push(t);
       const m = lit
-        ? new T.MeshStandardMaterial({ map: t, roughness: 0.88, metalness: 0, emissive: 0xffe8cc, emissiveIntensity: 0.06 })
-        : new T.MeshBasicMaterial({ map: t, toneMapped: false });
+        ? new T.MeshStandardMaterial({ map: t, roughness: 0.88, metalness: 0, emissive: 0xffe8cc, emissiveIntensity: 0.06,
+            polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })
+        : new T.MeshBasicMaterial({ map: t, toneMapped: false,
+            polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
       D.push(m);
       return m;
     };
@@ -225,7 +227,7 @@ export class DeskScene {
       g.rotation.y = ry || 0;
       S.add(g);
       box(w, h, 0.2, f || dark, 0, 0, 0, g);
-      add(new T.PlaneGeometry(w - 0.3, h - 0.3), art, 0, 0, 0.11, g);
+      add(new T.PlaneGeometry(w - 0.3, h - 0.3), art, 0, 0, 0.17, g);
     };
 
     const ink = tex(256, 384, c => {
@@ -433,9 +435,9 @@ export class DeskScene {
       cyl(0.33, 0.33, 0.4, track(new T.MeshStandardMaterial({ color: 0x5a5550, roughness: 0.45, metalness: 0.5 })), 6.1, y + 0.55, 0.2).rotation.z = Math.PI / 2;
     });
     leaves(6.5, 13, 0.4, 26, 0.8, 1.4, leaf);
-    frame(7.1, 9.6, 2.6, 2.4, 2.8, hills, wood, -Math.PI / 2);
-    frame(7.1, 5, 1.4, 2, 2, ink, wood, -Math.PI / 2);
-    frame(7.1, 16, 1, 1.8, 2.4, sign, track(new T.MeshStandardMaterial({ color: 0x8e1d1a, roughness: 0.75 })), -Math.PI / 2);
+    frame(6.98, 9.6, 2.6, 2.4, 2.8, hills, wood, -Math.PI / 2);
+    frame(6.98, 5, 1.4, 2, 2, ink, wood, -Math.PI / 2);
+    frame(6.98, 16, 1, 1.8, 2.4, sign, track(new T.MeshStandardMaterial({ color: 0x8e1d1a, roughness: 0.75 })), -Math.PI / 2);
 
     /* ---- light: his rig, balanced darker so the copy sits over it ---- */
     S.add(new T.HemisphereLight(0xffe6c8, 0x2a1a10, 0.55));
@@ -445,8 +447,8 @@ export class DeskScene {
     sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 22, bottom: -8, near: 1, far: 60 });
     sun.shadow.camera.updateProjectionMatrix();
-    sun.shadow.bias = -0.0004;
-    sun.shadow.normalBias = 0.06;
+    sun.shadow.bias = -0.0009;
+    sun.shadow.normalBias = 0.14;
     S.add(sun);
 
     /* warm pools, his positions, retuned for the current light model */
