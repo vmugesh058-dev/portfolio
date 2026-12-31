@@ -75,6 +75,7 @@ function map(canvas, rx, ry) {
 
 /* -------------------------------------------------------------------- scene */
 const clockText = () => {
+  if (typeof window !== 'undefined' && window.__blankClock) return '  :  ';
   const d = new Date();
   const sep = (typeof window !== 'undefined' && window.__colonOn === false) ? ' ' : ':';
   return String(d.getHours()).padStart(2, '0') + sep + String(d.getMinutes()).padStart(2, '0');

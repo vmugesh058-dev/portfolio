@@ -1441,6 +1441,13 @@
   .clk-colon{font-style:normal;transition:none;display:inline-block}
   h1{font-weight:300}
   h1 .thin{font-weight:400}
+
+  /* one composed still per capability row: fixed box so nothing shifts when the
+     image arrives, and every row lines up on the same ratio */
+  .caplist .capart.rowimg{position:relative;width:100%;aspect-ratio:2880/2057;overflow:hidden;
+    border-radius:6px;background:#0a0f18;justify-content:flex-start;align-items:stretch}
+  .caplist .capart.rowimg .rowshot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  @media (max-width:860px){.caplist .capart.rowimg{aspect-ratio:2880/1800;margin-top:6px}}
 </style>
 </head>
 <body>
@@ -2498,7 +2505,7 @@ function deskFor(page, cfg, feats, views){
   }
   if (DESK.d) { attach(DESK.d); return; }
   if (DESK.load) { DESK.load.then(attach); return; }
-  DESK.load = import('./assets/desk3d.js?v=20261232i').then(function(mod){
+  DESK.load = import('./assets/desk3d.js?v=20261232j').then(function(mod){
     return mod.init({
       host: host,
       compact: innerWidth <= 860,
@@ -2649,5 +2656,32 @@ function buildPage(cfg){
 })();
 </script>
 
-</div></body>
+</div>
+<script>
+/* the seven capability rows each get their own composed still, in row order */
+(function(){
+  var KEYS = ['monitor','shelf','mug','keyboard','speaker','frames','lamp'];
+  function swap(){
+    var rows = document.querySelectorAll('.caplist > li');
+    for (var i = 0; i < rows.length && i < KEYS.length; i++){
+      var art = rows[i].querySelector('.capart');
+      if (!art || art.classList.contains('rowimg')) continue;
+      var k = KEYS[i];
+      var img = document.createElement('img');
+      img.className = 'rowshot';
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 2880; img.height = 2057;
+      img.src = 'assets/row-' + k + '.webp';
+      img.addEventListener('error', function(){ if (this.src.indexOf('.jpg') < 0) this.src = 'assets/row-' + k + '.jpg'; });
+      art.innerHTML = '';
+      art.appendChild(img);
+      art.classList.add('rowimg');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap); else swap();
+})();
+</script>
+</body>
 </html>
