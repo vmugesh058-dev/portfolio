@@ -363,12 +363,14 @@ export class DeskScene {
     box(7, 4.42, 0.25, dark, 0, 6.9, -1.6);
     this.screenMat = track(new T.MeshBasicMaterial({ map: new T.CanvasTexture(this.screenCanvas), toneMapped: false }));
     this.screenMat.map.colorSpace = T.SRGBColorSpace;
-    this.screenMat.map.minFilter = T.LinearFilter;
+    this.screenMat.map.minFilter = T.LinearMipmapLinearFilter;
     this.screenMat.map.magFilter = T.LinearFilter;
-    this.screenMat.map.anisotropy = 4;
+    this.screenMat.map.generateMipmaps = true;
+    this.screenMat.map.anisotropy = (this.renderer && this.renderer.capabilities && this.renderer.capabilities.getMaxAnisotropy) ? Math.min(8, this.renderer.capabilities.getMaxAnisotropy()) : 4;
     D.push(this.screenMat.map);
     const screenGeo = new T.PlaneGeometry(6.8, 4.25);
     const screenMesh = new T.Mesh(screenGeo, this.screenMat);
+    this.screenMesh = screenMesh;
     this.screenMesh = screenMesh;
     screenMesh.position.set(0, 6.9, -1.46);
     screenMesh.castShadow = false;
@@ -534,7 +536,9 @@ export class DeskScene {
   /* for the row stills: the monitor goes dark so a sliver of it never carries
      readable text in an image that is not the assistant row */
   dimScreen(on) {
-    if (this.screenMat) this.screenMat.color.set(on ? 0x10141c : 0xffffff);
+    if (!this.screenMesh || !this.screenMat) return;
+    if (!this._darkMat) this._darkMat = new T.MeshBasicMaterial({ color: 0x0b0f15, toneMapped: false });
+    this.screenMesh.material = on ? this._darkMat : this.screenMat;
   }
 
   setScreenTextureDirty() {

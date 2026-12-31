@@ -198,6 +198,11 @@ export class Screen {
 
   /* ---------------- the app UI ---------------- */
   drawView(ctx, view, panel) {
+    /* for the row stills: a plain dark panel with no app content at all */
+    if (typeof window !== 'undefined' && window.__blankScreen) {
+      ctx.fillStyle = '#0b0f15'; ctx.fillRect(0, 0, this.W, this.H);
+      return;
+    }
     ctx.fillStyle = C.page;
     ctx.fillRect(0, 0, this.W, this.H);
     if (this.compact) this.drawCompact(ctx, view, panel);
