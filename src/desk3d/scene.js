@@ -110,6 +110,20 @@ export class DeskScene {
 
     /* his camera: from the chair, a little left of the desk and above it */
     this.camera = new THREE.PerspectiveCamera(38, 1.6, 0.5, 200);
+    /* phones render without MSAA, so the long edges of the monitor stair-step.
+       A single cheap FXAA pass over the final frame cleans them for one extra
+       full-screen sample-free blit, and it is one flag to turn off. */
+    if (this.mobile) {
+      try {
+        const composer = new EffectComposer(R);
+        composer.addPass(new RenderPass(this.scene, this.camera));
+        const fx = new ShaderPass(FXAAShader);
+        composer.addPass(fx);
+        this.fxaa = composer;
+        this.fxaaPass = fx;
+      } catch (e) { this.fxaa = null; }
+    }
+
     this.target = new THREE.Vector3(0, 8.6, 0);
     this.base = new THREE.Vector3(-4, 12, 34);
     this.pan = 0;
@@ -630,7 +644,8 @@ export class DeskScene {
   }
 
   render() {
-    this.renderer.render(this.scene, this.camera);
+    if (this.fxaa) { this.fxaa.render(); }
+    else this.renderer.render(this.scene, this.camera);
   }
 
   /* where the monitor's screen lands in the rendered frame, as 0..1 fractions */
@@ -659,6 +674,13 @@ export class DeskScene {
 
   setSize(width, height, pixelRatio) {
     this.renderer.setPixelRatio(pixelRatio);
+    if (this.fxaa) {
+      this.fxaa.setSize(width, height);
+      if (this.fxaaPass && this.fxaaPass.material && this.fxaaPass.material.uniforms.resolution) {
+        const pr = this.renderer.getPixelRatio();
+        this.fxaaPass.material.uniforms.resolution.value.set(1 / (width * pr), 1 / (height * pr));
+      }
+    }
     this.renderer.setSize(width, height, false);
     this.canvas.style.width = width + 'px';
     this.canvas.style.height = height + 'px';
